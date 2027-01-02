@@ -71035,7 +71035,7 @@ COMMENT ON FUNCTION "public"."reserved_reason_of_name"("name" "text") IS 'Intern
 CREATE OR REPLACE FUNCTION "public"."reserved_reason_of_words"("matching_words" "text"[]) RETURNS "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
-    AS $_$
+    AS $$
   select reserved.reason
   from public.reserved_names as reserved
   where (reserved.match_rule = 'whole_name' and matching_words[1] = reserved.folded_name)
@@ -71045,12 +71045,16 @@ CREATE OR REPLACE FUNCTION "public"."reserved_reason_of_words"("matching_words" 
     -- A short title such as 公式 with only Latin letters or digits beside it.
     or (reserved.match_rule = 'whole_word' and public.is_title_without_spaces(reserved.name)
         and regexp_replace(matching_words[1], '[a-z0-9]', '', 'g') = reserved.folded_name)
-    -- 版主 (a forum's moderator) at the end, with or without Latin letters or digits after it: 小说版主.
-    -- In the middle it can be parts of two other words, as in 出版主编 (chief editor), so there it stays free.
-    or (reserved.name = '版主' and matching_words[1] ~ (reserved.folded_name || '[a-z0-9]*$'))
+    -- S1-E18-64: a title that counts at the start or the end of a word, letters a to z and digits
+    -- beside it left out.
+    or (reserved.at_edge and exists (
+      select 1 from unnest(matching_words) as part (word)
+      cross join lateral (select btrim(part.word, 'abcdefghijklmnopqrstuvwxyz0123456789') as text) as plain
+      where starts_with(plain.text, reserved.folded_name)
+        or right(plain.text, char_length(reserved.folded_name)) = reserved.folded_name))
   order by reserved.reason = 'staff' desc
   limit 1;
-$_$;
+$$;
 
 
 ALTER FUNCTION "public"."reserved_reason_of_words"("matching_words" "text"[]) OWNER TO "postgres";
@@ -96613,6 +96617,7 @@ CREATE TABLE IF NOT EXISTS "public"."reserved_names" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "with_digits" boolean DEFAULT false NOT NULL,
+    "at_edge" boolean DEFAULT false NOT NULL,
     CONSTRAINT "reserved_names_match_rule_is_known" CHECK (("match_rule" = ANY (ARRAY['anywhere'::"text", 'whole_word'::"text", 'whole_name'::"text"]))),
     CONSTRAINT "reserved_names_reason_is_known" CHECK (("reason" = ANY (ARRAY['staff'::"text", 'system'::"text"])))
 );
@@ -96627,6 +96632,10 @@ Words a username or pen name may not imitate: staff titles and app addresses (S1
 
 
 COMMENT ON COLUMN "public"."reserved_names"."with_digits" IS 'True for a clear staff title that also counts with only digits beside it. False for words that are everyday words too (S1-E18-64).';
+
+
+
+COMMENT ON COLUMN "public"."reserved_names"."at_edge" IS 'True for a title that counts at the start or the end of a word, in an alphabet without spaces (S1-E18-64).';
 
 
 

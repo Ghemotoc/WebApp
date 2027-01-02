@@ -9,7 +9,9 @@
  * 3. A clear staff title with only digits beside it counts as that title. The column
  *    with_digits of reserved_names says which titles these are. Words that are also everyday words,
  *    such as team or editor, stay free with a digit.
- * 4. The Chinese word for a forum's moderator counts at the end of a name too.
+ * 4. A title written without spaces can count at the start or the end of a word. The column at_edge
+ *    says which titles do. Today it is 版主 (forum moderator), so 小说版主 is refused and 出版主编
+ *    (editor in chief of a publisher) is accepted.
  * What stays: the saved form of a username (profiles.handle_skeleton). So no member's name changes,
  * and no two saved names can clash because of this file.
  * Who calls it: check_handle(), check_pen_name() and member_handle_problem(), through
@@ -88,6 +90,35 @@ where reason = 'staff' and name = any (array[
   'مشرف', 'المشرف', 'مشرفة', 'المشرفة', 'الدعم', 'أدمن', 'پشتیبانی', 'ادمین', 'ایڈمن', 'ناظر', 'منتظم',
   'אדמין', 'תמיכה', 'מודרטור', 'एडमिन', 'मॉडरेटर', 'অ্যাডমিন', 'মডারেটর']);
 
+alter table public.reserved_names add column at_edge boolean not null default false;
+comment on column public.reserved_names.at_edge is
+  'True for a title that counts at the start or the end of a word, in an alphabet without spaces (S1-E18-64).';
+
+update public.reserved_names set at_edge = true where reason = 'staff' and name = '版主';
+
+-- As before, with the titles that count at the edge of a word.
+create or replace function public.reserved_reason_of_words(matching_words text[]) returns text
+language sql stable security definer set search_path = '' as $$
+  select reserved.reason
+  from public.reserved_names as reserved
+  where (reserved.match_rule = 'whole_name' and matching_words[1] = reserved.folded_name)
+    or (reserved.match_rule <> 'whole_name' and reserved.folded_name = any (matching_words))
+    or (reserved.match_rule = 'anywhere' and strpos(matching_words[1], reserved.folded_name) > 0
+        and (char_length(reserved.folded_name) >= 6 or public.is_title_without_spaces(reserved.name)))
+    -- A short title such as 公式 with only Latin letters or digits beside it.
+    or (reserved.match_rule = 'whole_word' and public.is_title_without_spaces(reserved.name)
+        and regexp_replace(matching_words[1], '[a-z0-9]', '', 'g') = reserved.folded_name)
+    -- S1-E18-64: a title that counts at the start or the end of a word, letters a to z and digits
+    -- beside it left out.
+    or (reserved.at_edge and exists (
+      select 1 from unnest(matching_words) as part (word)
+      cross join lateral (select btrim(part.word, 'abcdefghijklmnopqrstuvwxyz0123456789') as text) as plain
+      where starts_with(plain.text, reserved.folded_name)
+        or right(plain.text, char_length(reserved.folded_name)) = reserved.folded_name))
+  order by reserved.reason = 'staff' desc
+  limit 1;
+$$;
+
 /**
  * words_without_edge_digits: a name without the digits at the start, at the end or on both sides of
  * each word, one text for each of the three.
@@ -109,32 +140,6 @@ $$;
 comment on function public.words_without_edge_digits(text) is
   'Internal: a name without the digits at the edges of its words, for staff titles with a number beside them (S1-E18-64).';
 revoke all on function public.words_without_edge_digits(text) from public, anon, authenticated;
-
-/**
- * reserved_reason_of_words: why a name can't be taken, from its folded words.
- *
- * Input: matching_words, from name_matching_words(): the whole name first. Returns: "staff" when it
- * holds a staff title, "system" when it is an address of the site, else null. Errors: none.
- * Who calls it: reserved_reason_of_name().
- * New here: the last rule, for the Chinese word for a forum's moderator at the end of a name.
- */
-create or replace function public.reserved_reason_of_words(matching_words text[]) returns text
-language sql stable security definer set search_path = '' as $$
-  select reserved.reason
-  from public.reserved_names as reserved
-  where (reserved.match_rule = 'whole_name' and matching_words[1] = reserved.folded_name)
-    or (reserved.match_rule <> 'whole_name' and reserved.folded_name = any (matching_words))
-    or (reserved.match_rule = 'anywhere' and strpos(matching_words[1], reserved.folded_name) > 0
-        and (char_length(reserved.folded_name) >= 6 or public.is_title_without_spaces(reserved.name)))
-    -- A short title such as 公式 with only Latin letters or digits beside it.
-    or (reserved.match_rule = 'whole_word' and public.is_title_without_spaces(reserved.name)
-        and regexp_replace(matching_words[1], '[a-z0-9]', '', 'g') = reserved.folded_name)
-    -- 版主 (a forum's moderator) at the end, with or without Latin letters or digits after it: 小说版主.
-    -- In the middle it can be parts of two other words, as in 出版主编 (chief editor), so there it stays free.
-    or (reserved.name = '版主' and matching_words[1] ~ (reserved.folded_name || '[a-z0-9]*$'))
-  order by reserved.reason = 'staff' desc
-  limit 1;
-$$;
 
 /**
  * reserved_reason_of_name: why the list of reserved names refuses a name, in any of its readings.

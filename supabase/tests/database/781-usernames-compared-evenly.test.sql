@@ -4,6 +4,7 @@
 --   are from, and names that are drawn differently stay free;
 -- - staff titles and listed words are found in every reading of a name;
 -- - a clear staff title with only digits beside it is refused, an everyday word with a digit isn't;
+-- - a title that counts at the edge of a word is refused there, and accepted inside another word;
 -- - ordinary names in one alphabet are accepted as before, and names that members have stay.
 -- Personas: adult_writer (…01), pending_check (…05), admin (…09). Test data: rolled back.
 begin;
@@ -82,6 +83,11 @@ from unnest(array['admin1', 'Admin2026', 'support24', '24support', 'suport1', 's
 select is(public.check_handle(name), 'ok', name || ' is accepted')
 from unnest(array['team7', 'editor99', 'owner1', 'safety1', 'trust5', 'system32', 'root7', 'legal1', 'modern1', 'model3',
   'staffan1', 'lia7', '7lia', 'Вера3', 'Маша2010', 'Νίκος7', 'Иван_Петров', 'Ελένη_Κ', 'Борис', 'محمد1', 'राम२', '12345']) as names (name);
+select is(public.check_handle(name), 'looks_like_staff', name || ' is refused')
+from unnest(array['版主', '小说版主', '版主小李', '小说版主7', 'lia版主', '小说_版主']) as names (name);
+select is(public.check_pen_name('小说版主 王伟'), 'looks_like_staff', 'each word of a pen name is looked at');
+select is(public.check_handle(name), 'ok', name || ' is accepted')
+from unnest(array['出版主编', '出版主任', '时间管理', '出版社']) as names (name);
 select is(public.check_pen_name(U&'\0410\0434M\0438\043D 7'), 'looks_like_staff', 'a pen name gets the same check');
 select pg_temp.as_postgres();
 select is(public.name_has_listed_word(U&'SHI\0422lord'), true, 'a listed word is found in every reading');
@@ -103,14 +109,6 @@ select throws_ok($$select public.latin_capitals('a')$$, '42501', null, 'a member
 select throws_ok($$select public.handle_is_taken('a', null)$$, '42501', null, 'a member can not call handle_is_taken');
 select throws_ok($$select public.reserved_reason_of_name('a')$$, '42501', null, 'a member can not call reserved_reason_of_name');
 select throws_ok($$select public.words_without_edge_digits('a')$$, '42501', null, 'a member can not call words_without_edge_digits');
-
-/* ---------- 5. The Chinese word for a forum's moderator at the end of a name ---------- */
-
-select pg_temp.sign_in('01');
-select is(public.check_handle(name), 'looks_like_staff', name || ' is refused')
-from unnest(array['小说版主', '小说版主1', '版主']) as names (name);
-select is(public.check_handle(name), 'ok', name || ' is accepted')
-from unnest(array['出版主编', '出版主义', '小说家']) as names (name);
 
 select * from finish();
 rollback;

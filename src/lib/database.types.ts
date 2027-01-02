@@ -10219,6 +10219,7 @@ export type Database = {
       };
       reserved_names: {
         Row: {
+          at_edge: boolean;
           created_at: string;
           folded_name: string;
           id: string;
@@ -10230,6 +10231,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          at_edge?: boolean;
           created_at?: string;
           folded_name?: string;
           id?: string;
@@ -10240,6 +10242,7 @@ export type Database = {
           with_digits?: boolean;
         };
         Update: {
+          at_edge?: boolean;
           created_at?: string;
           folded_name?: string;
           id?: string;

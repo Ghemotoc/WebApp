@@ -394,6 +394,7 @@ data class RegionsRow(
 /** A row of the reserved_names table. */
 @Serializable
 data class ReservedNamesRow(
+    @SerialName("at_edge") val atEdge: Boolean,
     @SerialName("created_at") val createdAt: String,
     @SerialName("folded_name") val foldedName: String,
     @SerialName("id") val id: String,
