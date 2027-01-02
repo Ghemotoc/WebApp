@@ -29,7 +29,12 @@ import tech.ghemotoc.ui.state.PageLoader
 data class QuotedPost(val id: String, val name: String, val words: String)
 
 /** What a line at the foot of the thread can say. */
-enum class ThreadNotice { VoteFailed, FollowFailed, MoreFailed, LinkCopied }
+enum class ThreadNotice {
+    VoteFailed, FollowFailed, MoreFailed, LinkCopied,
+
+    // Why "This answered it" did not work, as the website words it.
+    AnswerNotStarter, AnswerNotReply, AnswerGone, AnswerFailed,
+}
 
 /** Why a member can't reply though the thread is open. */
 enum class ReplyStop { NotActive, JoinSpace, Waiting, OtherAgeGroup, SpaceLocked }
@@ -243,6 +248,13 @@ class ThreadLoader(
         }
     }
 
+    /** Marks [post] as the reply that answered the thread, or takes the mark away from it. */
+    fun toggleAnswer(post: PostAnswer) = save {
+        val saved = forums.markAnswer(number, post.number.takeUnless { post.isAnswer })
+        // The mark may move from another reply, so the posts are read again rather than changed here.
+        if (saved is DataResult.Failure) act { it.copy(notice = answerNoticeFor(saved)) } else readAgain()
+    }
+
     /** Follows the thread, or stops. */
     fun toggleFollow() = save {
         val thread = loader.page?.thread ?: return@save
@@ -287,6 +299,14 @@ class ThreadLoader(
             act { it.copy(isSaving = false) }
         }
     }
+}
+
+/** What a refused "This answered it" means. The hints are mark_forum_thread_answer()'s. */
+private fun answerNoticeFor(failure: DataResult.Failure): ThreadNotice = when (failure.hint) {
+    "answer:not_starter" -> ThreadNotice.AnswerNotStarter
+    "answer:not_reply" -> ThreadNotice.AnswerNotReply
+    "thread:missing" -> ThreadNotice.AnswerGone
+    else -> ThreadNotice.AnswerFailed
 }
 
 /** The post after the member's vote became [vote]. */

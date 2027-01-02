@@ -511,6 +511,7 @@ class ScreenPicturesTest {
             newThread.copy(name = "forum-new-thread-problems", taps = listOf("New thread", "Post")),
             thread.copy(name = "thread-foot", isAtFoot = true),
             thread.copy(name = "thread-quote", taps = listOf("Reply")),
+            Shot("thread-mark-answer", route = AppRoute.Thread(OWN_THREAD, post = 1), taps = listOf("More for post 2")),
             Shot("thread-edit-first-post", route = AppRoute.Thread(OWN_THREAD, post = 1), taps = listOf("More for post 1", "Edit")),
             Shot("thread-in-a-space-to-join", route = AppRoute.Thread(SPACE_THREAD)),
             Shot("forum-search-nothing", route = AppRoute.ForumSearch(), searchFor = "tence"),

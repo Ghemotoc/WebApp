@@ -48,12 +48,14 @@ import tech.ghemotoc.ui.resources.appForums__followedThreads
 import tech.ghemotoc.ui.resources.common__nav__menu__forums
 import tech.ghemotoc.ui.resources.common__nav__together
 import tech.ghemotoc.ui.resources.forums__list__replies
+import tech.ghemotoc.ui.resources.forums__newForYou__count
 import tech.ghemotoc.ui.resources.forums__newForYou__heading
 import tech.ghemotoc.ui.resources.forums__search__title
 import tech.ghemotoc.ui.resources.recipes__contents__showMore
 import tech.ghemotoc.ui.resources.spaces__joinClassLink
 import tech.ghemotoc.ui.resources.spaces__title
 import tech.ghemotoc.ui.state.RepeatWhileInView
+import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAtEnd
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocIcons
@@ -100,7 +102,7 @@ private fun TogetherList(content: TogetherContent, navigator: AppNavigator) {
     var isReadUnfolded by rememberSaveable { mutableStateOf(false) }
     val open = { thread: FollowedThreadAnswer -> navigator.open(AppRoute.Thread(thread.number)) }
     PageList {
-        followedThreads(Res.string.forums__newForYou__heading, content.followedWithNews, isNewUnfolded, { isNewUnfolded = true }, open)
+        newThreads(content.news, isNewUnfolded, { isNewUnfolded = true }) { navigator.open(AppRoute.Thread(it.number)) }
         forumsAndSpaces(content, navigator)
         followedThreads(
             Res.string.appForums__followedThreads,
@@ -109,6 +111,25 @@ private fun TogetherList(content: TogetherContent, navigator: AppNavigator) {
             { isReadUnfolded = true },
             open,
         )
+    }
+}
+
+/** "New since the last visit": each thread with its forum and "3 new"; it opens at the first new post. */
+private fun LazyListScope.newThreads(
+    threads: List<NewThreadAnswer>,
+    isUnfolded: Boolean,
+    onUnfold: () -> Unit,
+    onOpen: (NewThreadAnswer) -> Unit,
+) {
+    if (threads.isEmpty()) return
+    val shown = if (isUnfolded) threads else threads.take(THREADS_AT_FIRST)
+    val hidden = threads.size - shown.size
+    section(key = "heading-new") { SectionTitle(stringResource(Res.string.forums__newForYou__heading)) }
+    pageRows(shown, key = { "new-${it.number}" }) { thread -> NewThreadRow(thread) { onOpen(thread) } }
+    if (hidden > 0) item(key = "more-new") {
+        PageSection(top = GhemotocSpace.none) {
+            LinkButton(pluralStringResource(Res.plurals.recipes__contents__showMore, hidden, hidden), onUnfold)
+        }
     }
 }
 
@@ -180,6 +201,15 @@ private fun FollowedThreadRow(thread: FollowedThreadAnswer, onOpen: () -> Unit) 
     val replies = if (count > 0) pluralStringResource(Res.plurals.forums__list__replies, count, count) else null
     RowTo(AppRoute.Thread(thread.number)) {
         ListRow(thread.title, replies, titleLook(), onOpen, end = timeAtEnd(thread.lastPostAt))
+    }
+}
+
+/** One thread with news: its title, then its forum and how many posts are new. */
+@Composable
+private fun NewThreadRow(thread: NewThreadAnswer, onOpen: () -> Unit) {
+    val count = pluralStringResource(Res.plurals.forums__newForYou__count, thread.newCount, thread.newCount)
+    RowTo(AppRoute.Thread(thread.number)) {
+        ListRow(thread.title, metaLine(thread.forumName, count), titleLook(), onOpen, end = timeAtEnd(thread.lastPostAt.orEmpty()))
     }
 }
 
