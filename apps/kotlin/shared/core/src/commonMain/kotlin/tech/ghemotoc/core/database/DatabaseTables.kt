@@ -401,6 +401,7 @@ data class ReservedNamesRow(
     @SerialName("name") val name: String,
     @SerialName("reason") val reason: String,
     @SerialName("updated_at") val updatedAt: String,
+    @SerialName("with_digits") val withDigits: Boolean,
 )
 
 /** A row of the settings table. */
