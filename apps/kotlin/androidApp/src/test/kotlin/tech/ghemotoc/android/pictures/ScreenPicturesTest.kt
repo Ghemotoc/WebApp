@@ -65,6 +65,7 @@ class ScreenPicturesTest {
         walkThroughTheFreeRoom()
         walkThroughTheTabletMenu()
         walkWithTheKeyboard()
+        walkPastALogOut()
         openTheSampleOfAnExercise()
         walkThroughLanguages()
         walkThroughThePlan()

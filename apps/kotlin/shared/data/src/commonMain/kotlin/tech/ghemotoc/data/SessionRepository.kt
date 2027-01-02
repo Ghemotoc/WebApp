@@ -24,6 +24,21 @@ enum class SignInState {
     SignedOut,
 }
 
+/** Whose app this is now (S1-E16-92). */
+sealed interface AccountHere {
+    /** Not sure: the saved session is still being read, or it can't be renewed without a connection. */
+    data object Unknown : AccountHere
+
+    /** Nobody: the person logged out, or the account is closed. */
+    data object Nobody : AccountHere
+
+    /** A member. @property key the same as [SessionRepository.accountKey], with the same rules. */
+    data class Member(val key: String) : AccountHere {
+        /** Without the key, so it never lands in a log. */
+        override fun toString(): String = "Member"
+    }
+}
+
 /** The sign-in state, and signing out. */
 interface SessionRepository {
     /** The sign-in state now and every change after it. */
@@ -34,6 +49,19 @@ interface SessionRepository {
      * apart on the phone itself: never show it, log it or put it in an address (CLAUDE.md rule 15).
      */
     val accountKey: String? get() = null
+
+    /**
+     * Whose app this is, now and after every change. Unlike [signInState] it tells a person who logged out
+     * from one whose connection is gone, so nobody loses the open pages in a tunnel.
+     */
+    val accountHere: Flow<AccountHere>
+        get() = signInState.map { state ->
+            when (state) {
+                SignInState.SignedIn -> AccountHere.Member(accountKey.orEmpty())
+                SignInState.SignedOut -> AccountHere.Nobody
+                SignInState.Checking -> AccountHere.Unknown
+            }
+        }
 
     /** Signs out on this device. */
     suspend fun signOut(): DataResult<Unit>
@@ -52,6 +80,15 @@ internal class SupabaseSessionRepository(private val client: SupabaseClient) : S
         }
 
     override val accountKey: String? get() = client.auth.currentUserOrNull()?.id
+
+    override val accountHere: Flow<AccountHere> =
+        client.auth.sessionStatus.map { status ->
+            when (status) {
+                is SessionStatus.Authenticated -> status.session.user?.id?.let(AccountHere::Member) ?: AccountHere.Unknown
+                is SessionStatus.NotAuthenticated -> AccountHere.Nobody
+                else -> AccountHere.Unknown
+            }
+        }
 
     override suspend fun signOut(): DataResult<Unit> = runCatchingData { client.auth.signOut() }
 }

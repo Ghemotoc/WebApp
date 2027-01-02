@@ -37,6 +37,10 @@ class NavHostAppNavigator(private val navController: NavHostController) : AppNav
     }
 
     override fun back() {
+        // A tab's first screen has nothing behind it. Settings asks to go back once the log-out is done, and
+        // by then its page is gone already (S1-E16-92).
+        val screenRoute = navController.currentBackStackEntry?.destination?.route
+        if (MenuPage.entries.any { it.rootRoute == screenRoute }) return
         // The same as the system back gesture: one screen back, never out of the app from here.
         navController.navigateUp()
     }

@@ -1,7 +1,7 @@
 /*
  * The last few searches, kept on this phone only (APPS-HUB-5; board A07; the website's
  * recentSearches.ts). They never reach the server (CLAUDE.md rule 12).
- * Who calls it: SearchLoader.
+ * Who calls it: SearchLoader, and PagesOwner, which forgets them when a member leaves (S1-E16-92).
  * What it calls next: DeviceNotes.
  */
 package tech.ghemotoc.ui.search
@@ -51,5 +51,10 @@ class RecentSearches(private val notes: DeviceNotes) {
         } catch (_: SerializationException) {
             emptyList()
         }
+    }
+
+    companion object {
+        /** Takes the searches off the phone: they are the last member's, not the next one's. */
+        fun forget(notes: DeviceNotes) = notes.write(NOTE_NAME, null)
     }
 }
