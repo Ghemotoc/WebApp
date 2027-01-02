@@ -114,6 +114,7 @@ private fun forumRoute(parts: List<String>, path: String): AppRoute? = when (par
 
 /** Story stats, or a story's settings or languages; the app opens the other pages for writers from Write. */
 private fun writeRoute(parts: List<String>): AppRoute? {
+    if (parts.size == 2 && parts[1] == "comments") return AppRoute.ReaderComments
     if (parts.getOrNull(1) == "stats" && parts.size <= STATS_PARTS) return AppRoute.StoryStats(parts.getOrNull(2))
     if (parts.size != SETTINGS_PARTS || parts[1] != "s") return null
     return when (parts.last()) {

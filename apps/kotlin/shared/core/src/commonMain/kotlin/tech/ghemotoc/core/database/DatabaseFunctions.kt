@@ -1963,6 +1963,24 @@ object MyCertificatesRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function my_chapter_comments(). */
+object MyChapterCommentsRpc {
+    /** The name to call it by. */
+    const val NAME = "my_chapter_comments"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("older_than") val olderThan: String? = null,
+        @SerialName("older_than_id") val olderThanId: String? = null,
+        @SerialName("only_story_slug") val onlyStorySlug: String? = null,
+        @SerialName("page_size") val pageSize: Double? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function my_chapter_last_state(). */
 object MyChapterLastStateRpc {
     /** The name to call it by. */

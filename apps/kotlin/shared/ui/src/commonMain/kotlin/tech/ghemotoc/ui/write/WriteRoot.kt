@@ -69,6 +69,7 @@ import tech.ghemotoc.ui.resources.common__nav__write
 import tech.ghemotoc.ui.resources.hub__hub__writingDays__heading
 import tech.ghemotoc.ui.resources.prompts__topic__back
 import tech.ghemotoc.ui.resources.storyStats__title
+import tech.ghemotoc.ui.resources.writing__allComments__heading
 import tech.ghemotoc.ui.resources.yourWriting__newStory
 import tech.ghemotoc.ui.signin.JoinFree
 import tech.ghemotoc.ui.signin.JoinOrLogIn
@@ -243,12 +244,13 @@ private fun LazyListScope.topOfPage(content: WriteContent, onSolved: () -> Unit)
     }
 }
 
-/** How the stories are read, the writing days, the deleted ones, the prompts, the names and the guides. */
+/** How the stories are read, what readers wrote, the writing days, the deleted ones, the prompts, the names and the guides. */
 @Composable
 internal fun WriterLinks(content: WriteContent) {
     val navigator = LocalAppNavigator.current
     Column {
         SettingRow(stringResource(Res.string.storyStats__title), onOpen = { navigator.open(AppRoute.StoryStats()) })
+        SettingRow(stringResource(Res.string.writing__allComments__heading), onOpen = { navigator.open(AppRoute.ReaderComments) })
         WritingDaysRow(content.writingDays)
         RecentlyDeletedRow(content.deleted)
         PromptsAndGuides()

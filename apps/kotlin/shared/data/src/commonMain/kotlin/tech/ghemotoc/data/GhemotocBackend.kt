@@ -186,6 +186,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The numbers of the member's own stories. */
     val storyStats: StoryStatsRepository = StoryStatsRepository(calls)
 
+    /** The comments readers wrote under the member's own chapters. */
+    val readerComments: ReaderCommentsRepository = ReaderCommentsRepository(calls)
+
     /** The member's writing days, the words of the month and the streak. */
     val writingDays: WritingDaysRepository = WritingDaysRepository(calls)
 

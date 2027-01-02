@@ -85,6 +85,7 @@ class ScreenPicturesTest {
         walkThroughTheDownloadWindow()
         walkThroughOwnFiles()
         walkThroughStoryStats()
+        walkThroughReaderComments()
         walkThroughWritingDays()
         walkThroughReadingDays()
         walkThroughWhatReadersSee()

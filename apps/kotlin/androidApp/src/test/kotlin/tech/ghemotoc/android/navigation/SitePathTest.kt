@@ -58,6 +58,7 @@ class SitePathTest {
     @Test
     fun `story stats open in the app, for every story or for one`() {
         assertEquals(AppRoute.StoryStats(), routeForSitePath("/write/stats"))
+        assertEquals(AppRoute.ReaderComments, routeForSitePath("/write/comments"))
         assertEquals(AppRoute.StoryStats("salt"), routeForSitePath("/write/stats/salt"))
         assertEquals(AppRoute.WritingDays, routeForSitePath("/settings#writing-days"))
     }
