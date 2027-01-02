@@ -78,6 +78,11 @@
     <string name="linkCards__card__actions__landing__contest">Participă la concurs</string>
     <string name="linkCards__card__actions__landing__campaign">Vezi campania</string>
     <string name="linkCards__card__actions__landing__information">Citește mai mult</string>
+    <string name="linkCards__card__piece__chapterTitle">Titlul capitolului</string>
+    <string name="linkCards__card__piece__startWriting">Începe să scrii aici.</string>
+    <string name="linkCards__card__piece__sayHello">Salută</string>
+    <string name="linkCards__card__piece__swapChapter">Fă schimb de capitole</string>
+    <string name="linkCards__card__piece__nowReading">Ce citești?</string>
     <!-- %1 = count -->
     <plurals name="linkCards__card__chapters">
         <item quantity="one">%1$s capitol</item>

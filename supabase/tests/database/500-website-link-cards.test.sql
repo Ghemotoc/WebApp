@@ -4,11 +4,11 @@
 -- What it proves:
 -- - the migration gives the site, join and invitation cards one card a language (Romanian and
 --   English), and every live guide its card;
--- - the site card's details carry the live home page's words and at most two covers; the
+-- - the site card's details carry the live home page's words and no books; the
 --   invitation card carries no home page words (it names no offer);
 -- - publishing a help page gives it a card, due for drawing; a draft gets none; its details carry
 --   the title and only the start of the text;
--- - a guide's details carry its title, minutes and its area's title;
+-- - a guide's details carry its title and its area's key;
 -- - publishing a landing page version gives it a card in each language; archiving the page
 --   withdraws the details;
 -- - a home page change makes the site and join cards due again; the hourly job makes drawn cards
@@ -43,8 +43,8 @@ select is(public.link_card_details('site', public.link_card_fixed_subject('ro'))
   'the Romanian site card is in Romanian');
 select isnt(public.link_card_details('site', public.link_card_fixed_subject('ro')) #>> '{home,headlineFirst}', null,
   'the site card carries the live home page''s headline');
-select ok(jsonb_array_length(public.link_card_details('site', public.link_card_fixed_subject('en')) -> 'covers') <= 2,
-  'the site card draws at most two covers');
+select is(public.link_card_details('site', public.link_card_fixed_subject('en')) -> 'covers', null,
+  'the site card shows no books beside its headline (S1-E18-65)');
 select is(public.link_card_details('invite', public.link_card_fixed_subject('en')) -> 'home', null,
   'the invitation card carries no home page words, so it names no offer');
 
@@ -79,7 +79,7 @@ select isnt((select pg_temp.card_stale('guide', id) from live_guide), null,
 select is((select public.link_card_details('guide', id) ->> 'title' from live_guide),
   (select content ->> 'title' from live_guide), 'the guide card names its guide');
 select isnt((select public.link_card_details('guide', id) ->> 'area' from live_guide), null,
-  'and its area, in the guide''s language');
+  'and its area');
 
 /* ---------- 4. Landing pages ---------- */
 

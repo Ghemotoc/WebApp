@@ -14,14 +14,10 @@
  * - a writer card shows no likes, reads or followers (numbers that move fast);
  * - every card has alt text.
  * Who calls it: worker.ts (cardTreeFor, cardAltText). What it calls: the cover palette in
- * server/link-preview-palette.ts, the website cards' words in website-words.ts and the fonts' signs in
- * drawable-signs.ts.
+ * server/link-preview-palette.ts.
  */
 import { anthemCoverColourName } from '../../../server/anthem-cover-colours.ts';
 import { linkPreviewPalette } from '../../../server/link-preview-palette.ts';
-
-import { fontsHold } from './drawable-signs.ts';
-import { websiteCardTexts } from './website-words.ts';
 
 import type { CoverPicture } from './cover-picture.ts';
 
@@ -159,16 +155,14 @@ export interface HomeWords {
   search?: unknown;
 }
 
-/** The site's own card (board P05 "Home"): the home page's words and two classics' covers. */
+/** The site's own card: the home page's words (S1-E18-65). */
 export interface SiteCardDetails {
   kind: 'site';
   language: CardLanguage;
   home: HomeWords;
-  /** Up to two Everyone classics' details, as link_card_story_details() gives them. */
-  covers: StoryCardDetails[] | null;
 }
 
-/** The sign-up page's card (board P05, raspberry): a call to join, with no offer line. */
+/** The sign-up page's card: the home page's words, with no offer line. */
 export interface JoinCardDetails {
   kind: 'join';
   language: CardLanguage;
@@ -188,7 +182,6 @@ export interface HelpCardDetails {
   title: unknown;
   /** The page's first 1,200 characters of Markdown. */
   body: string;
-  search: unknown;
 }
 
 /** A writing guide's card (board P05, pink), from its live version (link_card_guide_details()). */
@@ -196,22 +189,36 @@ export interface GuideCardDetails {
   kind: 'guide';
   language: CardLanguage;
   title: unknown;
+  /** The line under the title on the page, and the shorter one in the lists for a guide without it. */
+  subtitle: unknown;
   summary: unknown;
-  minutes: unknown;
-  search: unknown;
-  /** The guide's area's live title, or null. */
-  area: string | null;
+  /** The key of the guide's area, which gives the color. */
+  area: unknown;
+  /** The first two steps of "In this guide". */
+  headings: unknown;
 }
 
-/** A landing page's card in one language (board P05, the page's own colour). */
+/**
+ * A block of a landing page as link_card_landing_block() gives it: its settings, and its words in Romanian
+ * and English, and in the card's own language when it is another.
+ */
+export type LandingBlock = { kind?: unknown; tint?: unknown; showcase?: unknown } & Partial<
+  Record<CardLanguage, Record<string, unknown> | null>
+>;
+
+/** A landing page's card in one language (the hero's color, S1-E18-65). */
 export interface LandingCardDetails {
   kind: 'landing';
   language: CardLanguage;
   page_type: 'contest' | 'campaign' | 'information';
-  theme: unknown;
-  /** The hero's words in Romanian and English, and in the card's own language when it is another. */
-  hero: Partial<Record<CardLanguage, { title?: unknown; title_accent?: unknown; intro?: unknown } | null>>;
-  search: ({ hidden?: unknown } & Partial<Record<CardLanguage, unknown>>) | null;
+  /** The page's address after /c/ ('plans'). Older details leave it out. */
+  page?: string;
+  /** The hero, with its color ("tint") and what stands beside its words ("showcase"). */
+  hero: LandingBlock;
+  /** The tool under the hero, when the hero shows one ("showcase": "tool"). */
+  tool: LandingBlock | null;
+  /** Two Everyone classics, when the hero shows the wall of covers; as link_card_story_details() gives them. */
+  covers: StoryCardDetails[] | null;
 }
 
 /** The website's cards (13b part 3, board P05). */
@@ -272,6 +279,14 @@ export interface CardWords {
     /** The line under the invite card's title: "A member invited you to join." (Version 88). */
     inviteLine: string;
     acceptInvitation: string;
+    /** Words of the site's own pages that stand in a picture's piece (S1-E18-65). */
+    piece: {
+      chapterTitle: string;
+      startWriting: string;
+      sayHello: string;
+      swapChapter: string;
+      nowReading: string;
+    };
     /** The one call to action on every card (canvas Version 48). */
     actions: {
       startReading: string;
@@ -505,63 +520,6 @@ export function cardTitleSize(title: string): { fontSize: number; lineHeight: nu
   if (title.length <= 48) return { fontSize: 72, lineHeight: 78 };
   if (title.length <= 80) return { fontSize: 48, lineHeight: 54 };
   return { fontSize: 40, lineHeight: 46 };
-}
-
-/**
- * The letters the card fonts hold: Inter and Literata in their Latin, Cyrillic, Greek and
- * Vietnamese sets, plus digits, punctuation and joining marks. Anything else (Arabic, Hebrew,
- * Chinese, Japanese, Korean, Devanagari, emoji and so on) would draw as empty boxes.
- */
-const drawableText = /^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Common}\p{Script=Inherited}]*$/u;
-const pictographs = /\p{Extended_Pictographic}/u;
-
-/**
- * True when every word a card would show is in letters its fonts can draw. A card that fails
- * keeps no picture, and the page keeps today's colour square (DoD: a cover never shows a title
- * cut or garbled; board-fixes row for the scripts a later font set adds).
- *
- * @param details - what the card shows
- * @returns true when the card can be drawn
- */
-export function canDrawCard(details: CardDetails): boolean {
-  return cardTexts(details).every(
-    (text) => drawableText.test(text) && !pictographs.test(text) && fontsHold(text),
-  );
-}
-
-/**
- * Every word a card draws from its details (the card's own words come from the locale files,
- * which the fonts always hold).
- *
- * @param details - what the card shows
- * @returns the texts
- */
-function cardTexts(details: CardDetails): string[] {
-  if (details.kind === 'writer') return [details.name, details.line ?? ''];
-  if (isStoryCard(details)) return [details.title, details.writer, details.blurb ?? '', details.genre ?? ''];
-  if (isWebsiteCard(details)) return websiteCardTexts(details);
-  return moreCardTexts(details);
-}
-
-/**
- * The words a chapter, space, thread or no-name card draws from its details.
- *
- * @param details - what the card shows
- * @returns the texts
- */
-function moreCardTexts(
-  details: Exclude<CardDetails, StoryCardDetails | WriterCardDetails | WebsiteCardDetails>,
-): string[] {
-  switch (details.kind) {
-    case 'chapter':
-      return [details.story_title, details.writer, details.title ?? '', details.genre ?? ''];
-    case 'space':
-      return [details.name];
-    case 'thread':
-      return [details.title, details.space_name];
-    default:
-      return [];
-  }
 }
 
 /**

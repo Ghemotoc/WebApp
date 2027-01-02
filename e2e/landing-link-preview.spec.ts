@@ -4,7 +4,7 @@
  *
  * Who runs it: `npm run test:e2e` (Supabase started first).
  * What it proves: the HTML of /ro/c/<name> carries the hero's title and introduction and the
- * theme's picture as Open Graph tags, and is indexable; the plain /c/<name> is the English page
+ * site's own picture as Open Graph tags (none is drawn in the tests), and is indexable; the plain /c/<name> is the English page
  * and names itself canonical (LANG-1); an unknown address carries noindex; the page still opens
  * in the browser.
  * Test data: the page /c/preview-e2e, published straight into the database, deleted afterwards.
@@ -42,7 +42,7 @@ test.describe('Landing page link previews (S1-E11-14)', () => {
     expect(html).toContain('<meta property="og:title" content="Săptămâna poeziei">');
     expect(html).toContain('<meta property="og:description" content="Scrie un poem pe zi.">');
     expect(html).toMatch(
-      /<meta property="og:image" content="http[^"]+\/link-previews\/gold\.png">/,
+      /<meta property="og:image" content="http[^"]+\/link-previews\/pages\/general-ro-[^"]+\.png">/,
     );
     expect(html).not.toContain('<meta name="robots" content="noindex">');
     expect(response.headers()['x-robots-tag']).toBeUndefined();

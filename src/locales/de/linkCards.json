@@ -85,6 +85,13 @@
         "campaign": "Kampagne ansehen",
         "information": "Mehr lesen"
       }
+    },
+    "piece": {
+      "chapterTitle": "Kapiteltitel",
+      "startWriting": "Fang hier an zu schreiben.",
+      "sayHello": "Sag Hallo",
+      "swapChapter": "Tausch ein erstes Kapitel",
+      "nowReading": "Was liest du gerade?"
     }
   },
   "alt": {

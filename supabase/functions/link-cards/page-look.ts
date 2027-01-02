@@ -6,7 +6,7 @@
  * color for each area. A guide's area without a color yet, and the list of guides, are ink and yellow.
  *
  * Who calls it: page-content.ts and scripts/link-cards/page-pictures.ts. What it calls: the cover palette.
- * page-look.test.ts measures every row: 4.5 or more (WCAG 2.2, 1.4.3).
+ * page-card.test.ts measures every row: 4.5 or more (WCAG 2.2, 1.4.3).
  */
 import { linkPreviewPalette as palette } from '../../../server/link-preview-palette.ts';
 

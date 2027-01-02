@@ -25,7 +25,7 @@
  * drawing and a fake fetch.
  */
 import { cardAltText, cardTreeFor } from './drawings.ts';
-import { canDrawCard } from './cards.ts';
+import { canDrawCard } from './can-draw.ts';
 import { drawableSigns } from './drawable-signs.ts';
 import { ownCoverPath, withOwnCover, type OwnCoverOptions } from './own-cover.ts';
 import type { CardBrand, CardDetails, CardNode, CardWordsByLanguage } from './cards.ts';

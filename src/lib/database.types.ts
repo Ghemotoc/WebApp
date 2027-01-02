@@ -21076,6 +21076,7 @@ export type Database = {
       link_card_has_rare_signs: { Args: { details: Json }; Returns: boolean };
       link_card_help_details: { Args: { version_id: string }; Returns: Json };
       link_card_home_words: { Args: { card_language: string }; Returns: Json };
+      link_card_landing_block: { Args: { block: Json; card_language: string }; Returns: Json };
       link_card_landing_details: { Args: { subject: string }; Returns: Json };
       link_card_landing_languages: { Args: { content: Json }; Returns: string[] };
       link_card_landing_subject: {

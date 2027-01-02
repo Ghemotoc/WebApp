@@ -16,6 +16,7 @@ import {
   fitQuote,
   fitPageTitle,
   fitTitle,
+  wrapWords,
   fitTitleInLines,
   fitWriter,
   QUOTE_MOST_LETTERS,
@@ -27,6 +28,18 @@ import {
 const TITLE_ROOM = 692;
 /** A story card's words column, clear of the cat. */
 const COLUMN = 522;
+
+describe('a line in French', () => {
+  it('never starts with a question mark, and never ends with an opening quotation mark', () => {
+    const style = { font: 'literata-600', fontSize: 42 } as const;
+    for (const text of ['Quelle longueur pour un chapitre\u00A0?', 'Demande «\u00A0et si\u00A0», puis «\u00A0à qui\u00A0»']) {
+      for (const width of [150, 250, 336, 420]) {
+        const lines = wrapWords(text, style, width);
+        expect(lines.some((line) => /^[?»]|«$/u.test(line)), lines.join(' / ')).toBe(false);
+      }
+    }
+  });
+});
 
 describe('measuring words with the card fonts', () => {
   it('measures wide letters wider than narrow ones', () => {

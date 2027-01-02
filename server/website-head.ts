@@ -454,6 +454,12 @@ function withFilledWords(head: WebsiteHead, siteName: string): WebsiteHead {
 }
 
 /**
+ * Help pages whose title is an offer. Offers change and no picture carries one (Robert, 12 December 2026),
+ * so they show the picture of Help itself (Sasha, 2 January 2027).
+ */
+const helpPagesWithHelpPicture: ReadonlySet<string> = new Set(['plans-and-free-pro']);
+
+/**
  * Asks the database for a website page's head.
  *
  * @param settings - the Supabase address and public anon key
@@ -470,6 +476,10 @@ export async function fetchWebsiteHead(
   // Step 1: the Help front page has a picture of its own and needs nothing from the database. Any other
   // page reads its words and its drawn card at once, so it waits for one trip (SPEED-2).
   if (address.kind === 'help_home') return fetchPageHead(settings, address, place);
+  if (address.kind === 'help_page' && helpPagesWithHelpPicture.has(address.entryKey)) {
+    const offerPage = await fetchPageHead(settings, address, place);
+    return offerPage === null ? null : { ...offerPage, picture: 'help' };
+  }
   const [head, card] = await Promise.all([
     fetchPageHead(settings, address, place),
     websiteLinkCardOrNull(settings, address, place.language),

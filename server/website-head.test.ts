@@ -2,10 +2,11 @@
  * Tests for the website pages' search and share tags (story S1-E11-37; bundle SEO-1b), at the
  * addresses with a country and language and at the older ones (bundle LOCALISE-1).
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import {
   documentTitleOf,
+  fetchWebsiteHead,
   handleWebsitePage,
   homeExtraTags,
   homeQuestionsOf,
@@ -433,6 +434,26 @@ describe('link cards (NEWLOOK-13b, board P05)', () => {
     expect(tags).toContain('<meta property="og:image:alt" content="Example: read and write.">');
     expect(tags).toContain('<meta name="twitter:card" content="summary_large_image">');
     expect(tags.join('')).not.toContain('/link-previews/');
+  });
+
+  it('shows the picture of Help for the help page about plans, and asks for no card', async () => {
+    const asked: string[] = [];
+    vi.stubGlobal('fetch', async (address: string | URL) => {
+      asked.push(String(address));
+      const content = { title: 'Plans and free Pro', body: 'How plans work.' };
+      return Response.json([{ entry_key: 'plans-and-free-pro', language_code: 'en', content }]);
+    });
+    const settings = { supabaseUrl: 'https://db.example.test', anonKey: 'anon' };
+    const address = { kind: 'help_page', entryKey: 'plans-and-free-pro', place: null } as const;
+    const head = await fetchWebsiteHead(settings, address, { country: 'ro', language: 'en' });
+    vi.unstubAllGlobals();
+    expect(asked.filter((one) => one.includes('website_link_card'))).toEqual([]);
+    expect(head?.title).toBe('Plans and free Pro');
+    expect(
+      head === null
+        ? ''
+        : pictureTagsOf(head, { siteName: 'Brand', origin: 'https://example.test' })[0],
+    ).toContain('/link-previews/pages/help-en-');
   });
 
   it('shows the general picture in the page’s language while no card is drawn', () => {

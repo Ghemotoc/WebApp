@@ -42,17 +42,15 @@ describe('parseLandingAddress', () => {
 });
 
 describe('landingPreviewFrom', () => {
-  it('takes the hero’s Romanian title and introduction and the theme’s colour', () => {
+  it('takes the hero’s Romanian title and introduction', () => {
     const preview = landingPreviewFrom({
       content: {
-        theme: 'sage',
         blocks: [{ kind: 'hero', ro: { title: 'Săptămâna poeziei', intro: 'Un poem pe zi.' } }],
       },
     });
     expect(preview).toEqual({
       title: 'Săptămâna poeziei',
       description: 'Un poem pe zi.',
-      colour: 'sage',
       isHidden: false,
       visible: { heading: 'Săptămâna poeziei', intro: 'Un poem pe zi.', parts: [] },
     });
@@ -61,7 +59,6 @@ describe('landingPreviewFrom', () => {
   it('uses the Romanian search words staff wrote, and their "hide" switch (S1-E11-38)', () => {
     const preview = landingPreviewFrom({
       content: {
-        theme: 'sage',
         blocks: [{ kind: 'hero', ro: { title: 'Săptămâna poeziei', intro: 'Un poem pe zi.' } }],
         search: { hidden: true, ro: { title: 'Concurs de poezie', description: '' } },
       },
@@ -69,7 +66,6 @@ describe('landingPreviewFrom', () => {
     expect(preview).toEqual({
       title: 'Concurs de poezie',
       description: 'Un poem pe zi.',
-      colour: 'sage',
       isHidden: true,
       // The page's own words, never the search title, go into the first HTML.
       visible: { heading: 'Săptămâna poeziei', intro: 'Un poem pe zi.', parts: [] },
@@ -79,7 +75,6 @@ describe('landingPreviewFrom', () => {
   it('reads the English hero and search words for English, and Romanian when English is empty', () => {
     const row = {
       content: {
-        theme: 'sage',
         blocks: [
           {
             kind: 'hero',
@@ -104,7 +99,6 @@ describe('landingPreviewFrom', () => {
   it('shortens a long introduction at a word', () => {
     const preview = landingPreviewFrom({
       content: {
-        theme: 'plum',
         blocks: [{ kind: 'hero', ro: { title: 'T', intro: 'cuvânt '.repeat(60) } }],
       },
     });
@@ -113,7 +107,7 @@ describe('landingPreviewFrom', () => {
   });
 
   it('a page without a hero title has no preview', () => {
-    expect(landingPreviewFrom({ content: { theme: 'plum', blocks: [] } })).toBeNull();
+    expect(landingPreviewFrom({ content: { blocks: [] } })).toBeNull();
   });
 });
 
@@ -122,7 +116,7 @@ describe('handleLandingLink', () => {
     const card = { url: 'https://db.example.test/landing-ro.png', alt: 'Poezie pe Example.' };
     const response = await handleLandingLink(
       new Request('https://example.test/ro/c/poezie'),
-      fakeHost({ title: 'Poezie', description: '', colour: 'gold', isHidden: false, card }),
+      fakeHost({ title: 'Poezie', description: '', isHidden: false, card }),
     );
     const html = await response.text();
     expect(html).toContain(
@@ -131,16 +125,15 @@ describe('handleLandingLink', () => {
     expect(html).toContain('<meta property="og:image:width" content="1200">');
     expect(html).toContain('<meta property="og:image:alt" content="Poezie pe Example.">');
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
-    expect(html).not.toContain('/link-previews/gold.png');
+    expect(html).not.toContain('/link-previews/pages/');
   });
 
-  it('a live page gets its title, the Open Graph tags and the theme’s picture, all escaped', async () => {
+  it('a live page gets its title, the Open Graph tags and the site’s own picture, all escaped', async () => {
     const response = await handleLandingLink(
       new Request('https://example.test/c/poezie?utm=x'),
       fakeHost({
         title: 'Poezie <script>',
         description: 'Scrie "azi".',
-        colour: 'gold',
         isHidden: false,
       }),
     );
@@ -149,9 +142,11 @@ describe('handleLandingLink', () => {
     expect(html).toContain('<title>Poezie &lt;script&gt; · Brand</title>');
     // SEO-FIX-1: the older address names the page with its place, for visitors from anywhere.
     expect(html).toContain('<meta property="og:url" content="https://example.test/c/poezie">');
-    expect(html).toContain('/link-previews/gold.png');
-    // S1-E11-39: the colour card's alt text names the page it stands for.
-    expect(html).toContain('<meta property="og:image:alt" content="Poezie &lt;script&gt;">');
+    // S1-E18-65: until the page's picture is drawn, the site's headline stands in, in English here.
+    expect(html).toMatch(
+      /og:image" content="https:\/\/example\.test\/link-previews\/pages\/general-en-/,
+    );
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
     expect(html).toContain('content="Scrie &quot;azi&quot;."');
     expect(html).toContain('<meta property="og:site_name" content="Brand">');
     // The page's one address, without the tracking query (S1-E11-38).
@@ -163,7 +158,7 @@ describe('handleLandingLink', () => {
   it('a page staff hid from search engines still previews, with noindex (S1-E11-38)', async () => {
     const response = await handleLandingLink(
       new Request('https://example.test/c/poezie'),
-      fakeHost({ title: 'Poezie', description: '', colour: 'gold', isHidden: true }),
+      fakeHost({ title: 'Poezie', description: '', isHidden: true }),
     );
     expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
     const html = await response.text();
@@ -197,7 +192,6 @@ describe('handleLandingLink', () => {
         return {
           title: 'Aplicațiile',
           description: 'Pe telefon.',
-          colour: 'plum',
           isHidden: false,
           visible: { heading: 'Aplicațiile', intro: 'Pe telefon <azi>.' },
         };
@@ -241,7 +235,7 @@ describe('handleLandingLink', () => {
       fetchIndexHtml: async () => new Response(indexHtml),
       findPreview: async (_slug, language) => {
         asked.push(language);
-        return { title: 'The apps', description: '', colour: 'plum', isHidden: false };
+        return { title: 'The apps', description: '', isHidden: false };
       },
     };
     const english = await handleLandingLink(new Request('https://example.test/c/partners'), host);
@@ -262,7 +256,6 @@ describe('handleLandingLink', () => {
       {
         languages: ['en', 'ro', 'sv'],
         content: {
-          theme: 'plum',
           blocks: [
             {
               kind: 'hero',
@@ -292,7 +285,6 @@ describe('landingPreviewWithSiteName (ABOUT-3)', () => {
     const preview: LandingPreview = {
       title: 'About {{productName}}',
       description: 'Who makes {{productName}} and why.',
-      colour: 'plum',
       isHidden: false,
       visible: { heading: 'About {{productName}}', intro: 'Why {{productName}} exists.' },
     };
@@ -311,7 +303,6 @@ describe('landingPreviewWithSiteName (ABOUT-3)', () => {
 describe('the page’s own text in the first HTML (S1-E11-92)', () => {
   const row = {
     content: {
-      theme: 'plum',
       blocks: [
         { kind: 'hero', en: { title: 'Plays', intro: 'Type a name.' } },
         {

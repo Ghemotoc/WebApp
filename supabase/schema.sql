@@ -50282,33 +50282,29 @@ CREATE OR REPLACE FUNCTION "public"."link_card_guide_details"("version_id" "uuid
     AS $$
 declare
   version_row public.cms_versions;
-  area_title text;
 begin
   select * into version_row from public.cms_versions
   where cms_versions.id = version_id and cms_versions.content_kind = 'guide';
   if not found or not public.link_card_cms_version_counts(version_row) then
     return null;
   end if;
-  -- The area's title as visitors read it today, only in the guide's own language: a Romanian
-  -- card never mixes in an English area name (areas staff haven't translated stay off the card).
-  select live.content ->> 'title' into area_title
-  from public.cms_live_versions('guide_area') as live
-  where live.entry_key = version_row.content ->> 'area' and live.market_code is null
-    and live.language_code = version_row.language_code
-  limit 1;
   return jsonb_build_object(
     'kind', 'guide',
     'language', version_row.language_code,
     'title', version_row.content -> 'title',
+    'subtitle', version_row.content -> 'subtitle',
     'summary', version_row.content -> 'summary',
-    'minutes', version_row.content -> 'minutes',
-    'search', version_row.content -> 'search',
-    'area', area_title);
+    'area', version_row.content -> 'area',
+    'headings', jsonb_build_array(version_row.content #> '{steps,0,heading}', version_row.content #> '{steps,1,heading}'));
 end;
 $$;
 
 
 ALTER FUNCTION "public"."link_card_guide_details"("version_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_guide_details"("version_id" "uuid") IS 'Internal: what a live writing guide''s link picture shows: title, line, the key of its area and its first two steps (S1-E18-65).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_has_rare_signs"("details" "jsonb") RETURNS boolean
@@ -50381,6 +50377,23 @@ $$;
 ALTER FUNCTION "public"."link_card_home_words"("card_language" "text") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."link_card_landing_block"("block" "jsonb", "card_language" "text") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_object_agg(parts.key, parts.value)
+  from jsonb_each(case when jsonb_typeof(block) = 'object' then block else '{}'::jsonb end) as parts
+  where parts.key in ('kind', 'tint', 'showcase', 'ro', 'en', card_language);
+$$;
+
+
+ALTER FUNCTION "public"."link_card_landing_block"("block" "jsonb", "card_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_landing_block"("block" "jsonb", "card_language" "text") IS 'Internal: the parts of a landing page''s block that its link picture shows, in the picture''s language with Romanian and English behind it (S1-E18-65).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."link_card_landing_details"("subject" "uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -50390,7 +50403,10 @@ declare
   found_version_id uuid;
   card_language text;
   page_type text;
+  page_slug text;
+  blocks jsonb;
   hero jsonb;
+  tool jsonb;
 begin
   -- Step 1: which version and language the made-up ID stands for (published versions are few).
   -- PL/pgSQL takes a row variable only on its own in an INTO list, so the row is read after.
@@ -50405,7 +50421,7 @@ begin
   end if;
   select * into version_row from public.landing_page_versions where id = found_version_id;
   -- Step 2: the page is live (or waiting) with this version, and not taken down.
-  select pages.page_type into page_type from public.landing_pages as pages
+  select pages.page_type, pages.slug into page_type, page_slug from public.landing_pages as pages
   where pages.id = version_row.page_id and pages.archived_at is null;
   if page_type is null
      or (version_row.take_down_on is not null and version_row.take_down_on <= public.romania_today())
@@ -50413,26 +50429,32 @@ begin
              or (public.landing_page_live_version(version_row.page_id)).id = version_row.id) then
     return null;
   end if;
-  -- Step 3: the hero block, the one the page's words come from.
-  select block into hero
-  from jsonb_array_elements(case when jsonb_typeof(version_row.content -> 'blocks') = 'array'
-                                 then version_row.content -> 'blocks' else '[]'::jsonb end) as block
-  where block ->> 'kind' = 'hero'
+  -- Step 3: the hero, which gives the color and the words, and the tool under it when the hero shows one.
+  blocks := case when jsonb_typeof(version_row.content -> 'blocks') = 'array'
+                 then version_row.content -> 'blocks' else '[]'::jsonb end;
+  select found.block into hero
+  from jsonb_array_elements(blocks) with ordinality as found(block, place)
+  where found.block ->> 'kind' = 'hero'
+  order by found.place
   limit 1;
-  -- Step 4: the card's words: the hero in Romanian and English (the page's own fallback) and in the
-  -- card's language. The headline is the title and, when the page has one, its colored end.
+  if hero ->> 'showcase' = 'tool' then
+    select found.block into tool
+    from jsonb_array_elements(blocks) with ordinality as found(block, place)
+    where found.block ->> 'kind' in ('try_reader', 'try_editor', 'try_play', 'try_recipe', 'try_atlas',
+                                     'try_space', 'try_comments', 'class_room')
+    order by found.place
+    limit 1;
+  end if;
   return jsonb_build_object(
     'kind', 'landing',
     'language', card_language,
     'page_type', page_type,
-    'theme', version_row.content -> 'theme',
-    'hero', (
-      select jsonb_object_agg(wanted.code,
-        jsonb_build_object('title', hero #> array[wanted.code, 'title'], 'intro', hero #> array[wanted.code, 'intro'])
-        || case when coalesce(hero #>> array[wanted.code, 'title_accent'], '') = '' then '{}'::jsonb
-                else jsonb_build_object('title_accent', hero #> array[wanted.code, 'title_accent']) end)
-      from (select 'ro' as code union select 'en' union select card_language) as wanted),
-    'search', version_row.content -> 'search');
+    -- The plans page's picture leaves its offers out.
+    'page', page_slug,
+    'hero', coalesce(public.link_card_landing_block(hero, card_language), '{}'::jsonb),
+    'tool', public.link_card_landing_block(tool, card_language),
+    -- Step 4: the wall of covers on About us shows classics for everyone.
+    'covers', case when hero ->> 'showcase' = 'cover_wall' then public.link_card_site_covers(card_language) end);
 end;
 $$;
 
@@ -50440,7 +50462,7 @@ $$;
 ALTER FUNCTION "public"."link_card_landing_details"("subject" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."link_card_landing_details"("subject" "uuid") IS 'Internal: what the link picture of a landing page may show, with the colored end of its headline; null when the page isn''t live or waiting (NEWLOOK-13b, S1-E18-41).';
+COMMENT ON FUNCTION "public"."link_card_landing_details"("subject" "uuid") IS 'Internal: what a live landing page''s link picture shows in one language: its hero, the tool under it and, for a wall of covers, two classics for everyone (S1-E18-65).';
 
 
 
@@ -50847,24 +50869,25 @@ begin
   if card_language is null then
     return null;
   end if;
-  -- The invitation card's words are the card's own (the locale files): it names no offer.
+  -- The invitation's words are the picture's own (the locale files): it names no offer.
   if kind = 'invite' then
     return jsonb_build_object('kind', kind, 'language', card_language);
   end if;
+  -- The home page's headline is the whole picture, so no books stand beside it.
   home := public.link_card_home_words(card_language);
   if home is null then
     return null;
   end if;
-  if kind = 'join' then
-    return jsonb_build_object('kind', kind, 'language', card_language, 'home', home);
-  end if;
-  return jsonb_build_object('kind', kind, 'language', card_language, 'home', home,
-    'covers', public.link_card_site_covers(card_language));
+  return jsonb_build_object('kind', kind, 'language', card_language, 'home', home);
 end;
 $$;
 
 
 ALTER FUNCTION "public"."link_card_one_a_language_details"("kind" "text", "subject" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_one_a_language_details"("kind" "text", "subject" "uuid") IS 'Internal: what the link picture of the home page, sign-up or an invitation shows in one language (S1-E18-65).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_own_cover"("story" "public"."stories") RETURNS "jsonb"
@@ -115770,6 +115793,10 @@ REVOKE ALL ON FUNCTION "public"."link_card_help_details"("version_id" "uuid") FR
 
 
 REVOKE ALL ON FUNCTION "public"."link_card_home_words"("card_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_landing_block"("block" "jsonb", "card_language" "text") FROM PUBLIC;
 
 
 

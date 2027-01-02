@@ -85,6 +85,13 @@
         "campaign": "See campaign",
         "information": "Read more"
       }
+    },
+    "piece": {
+      "chapterTitle": "Chapter title",
+      "startWriting": "Start writing here.",
+      "sayHello": "Say hello",
+      "swapChapter": "Swap a first chapter",
+      "nowReading": "What are you reading?"
     }
   },
   "alt": {

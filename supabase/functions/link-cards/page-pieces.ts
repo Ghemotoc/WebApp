@@ -7,7 +7,7 @@
  */
 import { READING_FONT, RASPBERRY, INTERFACE_FONT } from './card-parts.ts';
 import { box, cardColours, words, type CardNode } from './cards.ts';
-import { textWidth, wrapWords, type CardFont, type TextStyle } from './fit.ts';
+import { LINE_MAY_END, textWidth, wrapWords, type CardFont, type TextStyle } from './fit.ts';
 import { heroColours } from './page-look.ts';
 import { INSIDE_HEIGHT, PIECE_WIDTH } from './page-fit.ts';
 import { sentencesOf } from '../../../src/lib/sentences.ts';
@@ -78,7 +78,7 @@ const fontStyles: Record<CardFont, Record<string, string | number>> = {
  */
 function fittingWords<Style extends TextStyle>(text: string, style: Style, room: number): Style {
   const widest = Math.max(
-    ...text.split(/\s+/u).map((word) => textWidth(word, style.font, style.fontSize, style.letterSpacing ?? 0)),
+    ...text.split(LINE_MAY_END).map((word) => textWidth(word, style.font, style.fontSize, style.letterSpacing ?? 0)),
   );
   if (widest <= room) return style;
   return { ...style, fontSize: Math.max(Math.floor((style.fontSize * room) / widest), 20) };
@@ -162,16 +162,45 @@ function wholeSentences(text: string, style: ParagraphStyle, room: number, heigh
   return kept;
 }
 
-/** The first two headings of a guide, each under its number. */
+/**
+ * The biggest of some sizes at which texts fit a height together.
+ *
+ * @param texts - the texts, each a paragraph of its own
+ * @param style - their style; its size is the biggest
+ * @param sizes - the smaller sizes, the biggest first
+ * @param room - the width and height
+ * @returns the style at that size, or at the last one when none fits
+ */
+function fittingHeight(
+  texts: string[],
+  style: ParagraphStyle,
+  sizes: readonly number[],
+  room: { width: number; height: number },
+): ParagraphStyle {
+  const heightAt = (wanted: ParagraphStyle) =>
+    texts.reduce((total, text) => total + paragraph(text, wanted, room.width).height, 0);
+  const styles = [style, ...sizes.map((fontSize) => ({ ...style, fontSize }))];
+  return styles.find((wanted) => heightAt(wanted) <= room.height) ?? styles.at(-1) ?? style;
+}
+
+/** The first two headings of a guide, each under its number: smaller when they are long, never cut. */
 function guidePiece(headings: string[]): CardNode {
-  const style: ParagraphStyle = { font: 'literata-600', fontSize: 42, lineHeight: 1.18 };
-  const steps = headings.slice(0, 2).map((heading, index) =>
-    box({ flexDirection: 'column', gap: 16 }, [
-      initialsCircle(String(index + 1), { size: 72, fontSize: 38, background: cardColours.ink, colour: cardColours.white }),
-      paragraph(heading, style, PIECE_WIDTH - 2 * 32).node,
-    ]),
-  );
-  return sheet(steps, { padding: 32, gap: 34 });
+  const [side, circle, gapUnderCircle, gapBetween] = [32, 72, 16, 34];
+  const shown = headings.slice(0, 2);
+  const width = PIECE_WIDTH - 2 * side;
+  const inside = INSIDE_HEIGHT - 2 * side;
+  // What the numbers and the gaps leave for the words.
+  const height = inside - shown.length * (circle + gapUnderCircle) - (shown.length - 1) * gapBetween;
+  const biggest: ParagraphStyle = { font: 'literata-600', fontSize: 42, lineHeight: 1.18 };
+  const style = fittingHeight(shown, biggest, [38, 34, 30], { width, height });
+  const steps = shown.map((heading, index) => {
+    const look = { size: circle, fontSize: 38, background: cardColours.ink, colour: cardColours.white };
+    const text = paragraph(heading, style, width);
+    const node = box({ flexDirection: 'column', gap: gapUnderCircle }, [initialsCircle(String(index + 1), look), text.node]);
+    return { node, height: circle + gapUnderCircle + text.height };
+  });
+  // Two very long headings: the first one alone.
+  return sheet(wholeParts(steps, gapBetween, inside), { padding: side, gap: gapBetween });
 }
 
 /**
@@ -324,7 +353,9 @@ function storyPagePiece(piece: Extract<PagePiece, { kind: 'page' }>): CardNode {
   // The title keeps clear of the bookmark.
   const titleRoom = hasBookmark ? INSIDE_WIDTH - 46 : INSIDE_WIDTH;
   const title = paragraph(piece.title, { font: 'literata-600', fontSize: 46, lineHeight: 1.15 }, titleRoom);
-  const style: ParagraphStyle = { font: 'literata-600', fontSize: 38, lineHeight: 1.45 };
+  const biggest: ParagraphStyle = { font: 'literata-600', fontSize: 38, lineHeight: 1.45 };
+  const room = { width: INSIDE_WIDTH, height: INSIDE_HEIGHT - 2 * PADDING - 8 - title.height - 22 };
+  const style = fittingHeight([piece.text], biggest, [34, 30, 26], room);
   const fitted = fittingWords(piece.text, style, INSIDE_WIDTH);
   const rows = wrapWords(piece.text, fitted, INSIDE_WIDTH);
   const lineNodes = rows.map((row, index) => {
@@ -481,9 +512,17 @@ function peoplePiece(names: string[]): CardNode {
 /** A reading club: its banner, its name and what it does. */
 function clubPiece(name: string, text: string): CardNode {
   const room = PIECE_WIDTH - 2 * 32;
-  const title = paragraph(name, { font: 'literata-600', fontSize: 48, lineHeight: 1.15 }, room);
-  const style: ParagraphStyle = { font: 'inter-400', fontSize: 30, lineHeight: 1.4, colour: cardColours.body };
-  const kept = wholeSentences(text, style, room, INSIDE_HEIGHT - 170 - 30 - title.height - 14 - 24);
+  // The biggest pair of sizes at which the whole text stands under the name, else the smallest pair.
+  const sizes = [[48, 30], [48, 27], [42, 27], [38, SMALLEST_WORDS]] as const;
+  const fitted = sizes.map(([nameSize, textSize]) => {
+    const title = paragraph(name, { font: 'literata-600', fontSize: nameSize, lineHeight: 1.15 }, room);
+    const style: ParagraphStyle = { font: 'inter-400', fontSize: textSize, lineHeight: 1.4, colour: cardColours.body };
+    const height = INSIDE_HEIGHT - 170 - 30 - title.height - 14 - 24;
+    return { title, style, kept: wholeSentences(text, style, room, height), isWhole: paragraph(text, style, room).height <= height };
+  });
+  const best = fitted.find(({ isWhole }) => isWhole) ?? fitted.at(-1);
+  if (best === undefined) return sheet([]);
+  const { title, style, kept } = best;
   const parts = [box({ height: 170, width: PIECE_WIDTH, flexShrink: 0, background: '#D9C8FA' }), box({ margin: '30px 32px 0' }, [title.node])];
   if (kept !== '') parts.push(box({ margin: '14px 32px 0' }, [paragraph(kept, style, room).node]));
   return sheet(parts, { padding: 0 });

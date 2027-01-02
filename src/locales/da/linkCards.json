@@ -85,6 +85,13 @@
         "campaign": "Se kampagnen",
         "information": "Læs mere"
       }
+    },
+    "piece": {
+      "chapterTitle": "Kapitlets titel",
+      "startWriting": "Begynd at skrive her.",
+      "sayHello": "Sig hej",
+      "swapChapter": "Byt et første kapitel",
+      "nowReading": "Hvad læser du?"
     }
   },
   "alt": {

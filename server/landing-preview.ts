@@ -8,8 +8,8 @@
  * sees (only the live version, never a draft) and writes into the page's <head> the title, the
  * description and the Open Graph and Twitter tags: the hero's title and introduction, in Romanian
  * (the interface opens in Romanian for everyone, decided 17 Oct 2026), and the page's drawn link
- * card (NEWLOOK-13b, board P05, from landing_link_card()) or, while none is drawn, a plain picture
- * in the page's theme colour. Staff's search title and description (S1-E11-38) win over the hero's words,
+ * card (NEWLOOK-13b, board P05, from landing_link_card()) or, while none is drawn, the site's own
+ * picture with its headline (S1-E18-65). Staff's search title and description (S1-E11-38) win over the hero's words,
  * and a canonical link names the page's one address. A live page is indexable unless staff hid it
  * from search engines; an unknown, archived or not yet live address gets noindex. If the database can't be reached, the page goes out unchanged.
  * LANG-1 (Robert, 17 Dec 2026): the address names only its language. "/c/<name>" is the English
@@ -43,7 +43,7 @@ import {
 import { appPageAlternates } from './app-page-language.ts';
 import { landingPartsHtml, landingTextParts, type LandingTextPart } from './landing-words.ts';
 import { missingPageAnswer } from './missing-page.ts';
-import { linkPreviewPalette } from './link-preview-palette.ts';
+import { pagePicture } from './page-pictures.ts';
 import { readForPage, standInPage } from './page-read.ts';
 import { fetchClassicsCount, withoutTokens } from './website-head.ts';
 import {
@@ -71,8 +71,6 @@ import { interfaceLanguageOf, isInterfaceLanguage } from '../src/schemas/interfa
 export interface LandingPreview {
   title: string;
   description: string;
-  /** One of the link preview colours: the page's theme. */
-  colour: string;
   /** True when staff asked search engines not to list the page (S1-E11-38). */
   isHidden: boolean;
   /**
@@ -83,7 +81,7 @@ export interface LandingPreview {
   visible?: { heading: string; intro: string; parts?: LandingTextPart[] };
   /**
    * The page's drawn link card in this language (NEWLOOK-13b, board P05), or null (or left out)
-   * while none is drawn, and the preview keeps the plain colour square.
+   * while none is drawn, and the preview shows the site's own picture.
    */
   card?: LinkCard | null;
   /**
@@ -100,9 +98,6 @@ export interface LandingLinkHost {
   /** The preview for a page's name in one of its languages, or null when there is none. */
   findPreview: (slug: string, language: LandingLanguage) => Promise<LandingPreview | null>;
 }
-
-/** The size of the pictures in public/link-previews/ (scripts/make-link-preview-images.ts). */
-const PREVIEW_IMAGE_SIDE = 400;
 
 /** Landing page names: lower-case letters, digits and hyphens (landing_page_slug_problem()). */
 const landingSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -127,7 +122,6 @@ interface LandingRow {
   /** The languages the page is complete in and staff have opened (S1-E18-21). */
   languages?: string[];
   content: {
-    theme?: string;
     blocks?: LandingBlockForWords[];
     /** The search fields (S1-E11-38), in each of the page's languages. */
     search?: { hidden?: boolean } & Partial<
@@ -138,8 +132,7 @@ interface LandingRow {
 
 /**
  * Turns landing_page()'s answer into the preview: the hero's title and introduction in the wanted
- * language (Romanian by default), and the theme's colour (plum when the theme isn't one of the
- * pictures).
+ * language (Romanian by default).
  *
  * @param row - the page as the database answered it
  * @param language - which of the page's languages to read ("ro" when left out)
@@ -160,11 +153,10 @@ export function landingPreviewFrom(
     textOf(heroWords?.intro),
   );
   const intro = intros.find((text) => text !== '') ?? '';
-  // Step 3: the other blocks' text, and the theme's colour, plum when the theme isn't one of the pictures.
+  // Step 3: the other blocks' text.
   return {
     title: words.title,
     description: words.description,
-    colour: landingPreviewColour(row.content.theme),
     isHidden: words.isHidden,
     languages: row.languages,
     visible: {
@@ -219,17 +211,6 @@ export function landingVisibleHtml(preview: LandingPreview, language: LandingLan
 }
 
 /**
- * The link preview picture's colour for a landing page's theme.
- *
- * @param theme - the page's theme, as stored
- * @returns one of the colours in public/link-previews/, plum when the theme isn't one of them
- */
-export function landingPreviewColour(theme: string | undefined): string {
-  const wanted = theme ?? '';
-  return Object.keys(linkPreviewPalette).includes(wanted) ? wanted : 'plum';
-}
-
-/**
  * Puts the site's name into a landing page's preview where staff wrote "{{productName}}" (the
  * name is a setting, never typed into page text; CLAUDE.md, names and domains). The site's name
  * comes from index.html's title, which the build fills from src/config/brand.ts.
@@ -280,7 +261,7 @@ export async function fetchLandingPreview(
   language: LandingLanguage = 'ro',
 ): Promise<LandingPreview | null> {
   // Step 1: ask for the drawn card at the same time, so the page waits for one trip (SPEED-2). It
-  // never rejects: without a card the colour square stays.
+  // never rejects: without a card the site's own picture stands in.
   const drawnCard = landingLinkCardOrNull(settings, slug, language);
   // Step 2: call the public read through Supabase's REST endpoint, as a visitor (the anon key).
   const response = await readForPage(settings, `${settings.supabaseUrl}/rest/v1/rpc/landing_page`, {
@@ -338,7 +319,7 @@ async function fillClassicsCountIn(
  * @param slug - the page's name
  * @param language - the language the address reads the page in
  * @returns the card, or null while none is drawn or when the database can't answer (the preview
- *   then keeps the colour square: the card is a nicety)
+ *   then shows the site's own picture)
  */
 export async function landingLinkCardOrNull(
   settings: DatabaseSettings,
@@ -363,29 +344,35 @@ export async function landingLinkCardOrNull(
     const card = (await response.json()) as { path: string; alt: string } | null;
     return linkCardFrom(settings.supabaseUrl, card);
   } catch {
-    console.warn('Landing preview: the link card could not be read; the colour square stays.');
+    console.warn(
+      'Landing preview: the link card could not be read; the general picture stands in.',
+    );
     return null;
   }
 }
 
+/** A landing page's address and language, the site's name and the site's origin. */
+export interface LandingHeadPage {
+  url: string;
+  siteName: string;
+  origin: string;
+  /** The language the page's words are in. */
+  language: LandingLanguage;
+}
+
 /**
- * The preview's picture tags: the drawn card when there is one (NEWLOOK-13b), otherwise the plain
- * square in the page's theme colour, whose alt text names the page it stands for (S1-E11-39).
+ * The preview's picture tags: the drawn card when there is one (NEWLOOK-13b), otherwise the site's own
+ * picture with its headline in the page's language (S1-E18-65).
  *
  * @param preview - the page's preview
- * @param origin - the site's origin
+ * @param page - the page's language, the site's name and the site's origin
  * @returns the og:image and twitter:card tags
  */
-export function landingPictureTags(preview: LandingPreview, origin: string): string[] {
-  if (preview.card !== null && preview.card !== undefined) return linkCardTags(preview.card);
-  const image = `${origin}/link-previews/${preview.colour}.png`;
-  return [
-    `<meta property="og:image" content="${escapeHtml(image)}">`,
-    `<meta property="og:image:width" content="${PREVIEW_IMAGE_SIDE}">`,
-    `<meta property="og:image:height" content="${PREVIEW_IMAGE_SIDE}">`,
-    `<meta property="og:image:alt" content="${escapeHtml(preview.title)}">`,
-    `<meta name="twitter:card" content="summary">`,
-  ];
+export function landingPictureTags(
+  preview: LandingPreview,
+  page: Omit<LandingHeadPage, 'url'>,
+): string[] {
+  return linkCardTags(preview.card ?? pagePicture('general', page.language, page));
 }
 
 /**
@@ -409,13 +396,10 @@ function landingAlternateTags(languages: string[], url: string, origin: string):
  * Everything the preview adds to the page's <head>.
  *
  * @param preview - the page's preview
- * @param page - the page's address, the site's name and the site's origin
+ * @param page - the page's address and language, the site's name and the site's origin
  * @returns the tags as one HTML text
  */
-export function landingHeadTags(
-  preview: LandingPreview,
-  page: { url: string; siteName: string; origin: string },
-): string {
+export function landingHeadTags(preview: LandingPreview, page: LandingHeadPage): string {
   const tags = [
     `<link rel="canonical" href="${escapeHtml(page.url)}">`,
     ...landingAlternateTags(preview.languages ?? ['en', 'ro'], page.url, page.origin),
@@ -423,7 +407,7 @@ export function landingHeadTags(
     `<meta property="og:site_name" content="${escapeHtml(page.siteName)}">`,
     `<meta property="og:title" content="${escapeHtml(preview.title)}">`,
     `<meta property="og:url" content="${escapeHtml(page.url)}">`,
-    ...landingPictureTags(preview, page.origin),
+    ...landingPictureTags(preview, page),
     `<meta name="twitter:title" content="${escapeHtml(preview.title)}">`,
   ];
   // The description only when the hero has an introduction.
@@ -505,6 +489,7 @@ export async function handleLandingLink(
     url: landingCanonicalOf(url, language),
     siteName: siteNameOf(html),
     origin: url.origin,
+    language,
   });
   // Step 5: the page's language and the hero's words as real text in the first HTML (SEO-FIX-1).
   const withLanguage = html.replace(/<html lang="[^"]*">/, `<html lang="${language}">`);

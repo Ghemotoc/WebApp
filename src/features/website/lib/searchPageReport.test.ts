@@ -37,7 +37,7 @@ describe('a page on the Search and sharing screen', () => {
     expect(report?.warnings).not.toContain('main_heading_count');
   });
 
-  it('gives a landing page its theme’s card and flags a picture without alt text in one language', () => {
+  it('gives a landing page the site’s own picture and flags a picture without alt text in one language', () => {
     const report = searchPageReportOf({
       page_kind: 'landing_page',
       market_code: null,
@@ -55,12 +55,12 @@ describe('a page on the Search and sharing screen', () => {
         ],
       },
     });
-    expect(report?.sharePicture).toBe('/link-previews/sage.png');
+    expect(report?.sharePicture).toContain('/link-previews/pages/general-ro-');
     expect(report?.resultTitle).toBe(`Concursul de toamnă · ${brand.productName}`);
     expect(report?.warnings).toContain('picture_without_alt');
   });
 
-  it('flags a landing page with no hero title for its missing main heading, and uses plum for an unknown theme', () => {
+  it('flags a landing page with no hero title for its missing main heading', () => {
     const report = searchPageReportOf({
       page_kind: 'landing_page',
       market_code: null,
@@ -68,7 +68,7 @@ describe('a page on the Search and sharing screen', () => {
       address: '/c/gol',
       content: { theme: 'neon', blocks: [] },
     });
-    expect(report?.sharePicture).toBe('/link-previews/plum.png');
+    expect(report?.sharePicture).toContain('/link-previews/pages/general-ro-');
     expect(report?.warnings).toContain('main_heading_count');
   });
 
@@ -102,7 +102,7 @@ describe('stored content that is broken', () => {
         address: '/c/broken',
         content,
       });
-      expect(report?.sharePicture).toBe('/link-previews/plum.png');
+      expect(report?.sharePicture).toContain('/link-previews/pages/general-ro-');
       expect(report?.warnings).toContain('main_heading_count');
     }
   });

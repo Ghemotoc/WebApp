@@ -78,6 +78,11 @@
     <string name="linkCards__card__actions__landing__contest">Enter contest</string>
     <string name="linkCards__card__actions__landing__campaign">See campaign</string>
     <string name="linkCards__card__actions__landing__information">Read more</string>
+    <string name="linkCards__card__piece__chapterTitle">Chapter title</string>
+    <string name="linkCards__card__piece__startWriting">Start writing here.</string>
+    <string name="linkCards__card__piece__sayHello">Say hello</string>
+    <string name="linkCards__card__piece__swapChapter">Swap a first chapter</string>
+    <string name="linkCards__card__piece__nowReading">What are you reading?</string>
     <!-- %1 = count -->
     <plurals name="linkCards__card__chapters">
         <item quantity="one">%1$s chapter</item>
