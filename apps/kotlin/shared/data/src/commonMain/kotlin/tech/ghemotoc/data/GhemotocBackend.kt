@@ -118,6 +118,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The help pages and questions. */
     val help: HelpRepository = HelpRepository(calls, services.connection)
 
+    /** The notices staff put over every page. */
+    val siteNotices: SiteNotices = SiteNotices(calls, services.connection)
+
     /** What is checked before a member's words go out. */
     val postingRules: PostingRulesRepository = PostingRulesRepository(calls, services.tables)
 

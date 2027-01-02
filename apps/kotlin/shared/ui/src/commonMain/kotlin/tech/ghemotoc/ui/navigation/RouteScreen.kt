@@ -89,10 +89,11 @@ import tech.ghemotoc.ui.writer.WriterShelvesScreen
 fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
     // Logging in as someone else stays possible while an account is closing.
     if (route.isWayIn) {
-        ScreenOf(route, modifier)
+        NoticeOverPage(modifier) { page -> ScreenOf(route, page) }
     } else {
-        val noted = modifier.noteBeingHere(isReading = route is AppRoute.Chapter)
-        AccountClosingGate(noted) { ScreenOf(route, noted) }
+        NoticeOverPage(modifier.noteBeingHere(isReading = route is AppRoute.Chapter)) { page ->
+            AccountClosingGate(page) { ScreenOf(route, page) }
+        }
     }
 }
 

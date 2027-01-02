@@ -40,6 +40,7 @@ class ScreenPicturesTest {
     @Test
     fun `every screen opens for a visitor and a member, on each size, at night and in other languages`() {
         photograph(person = null, visitorShots() + partsShots())
+        photograph(person = null, noticeShots(), liveNotice("important", REPAIRS_NOTICE))
         photograph("newcomer", newcomerShots())
         stepsBeforeWriting().forEach { (answers, shots) -> photograph("newcomer", shots, answers) }
         photograph("story-pages", storyPageShots())
