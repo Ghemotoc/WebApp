@@ -43,7 +43,6 @@ const numberingLanguage = 'en';
  */
 export const websiteOnlyFiles: readonly string[] = [
   'accountCopy',
-  'authorPages',
   'canva',
   // A card that loads or didn't load, on the website; the apps use appStates (S1-E20-08a).
   'cards',
@@ -117,6 +116,7 @@ export const appFiles: readonly string[] = [
   'atlas',
   'auth',
   'authorNames',
+  'authorPages',
   'avatars',
   'certificates',
   'chapterEndAbout',

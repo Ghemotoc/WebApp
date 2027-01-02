@@ -1,4 +1,159 @@
 {
+    "browse_stories {\"list_key\":\"00000000-0000-4000-9600-000000000001\",\"list_kind\":\"classic_author\",\"page_offset\":0,\"page_size\":20}": {
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9700-000000000001",
+                "slug": "cantece-de-balta",
+                "title": "Cântece de baltă",
+                "writer": {
+                    "handle": "ghemotoc",
+                    "display_name": "Ana Vesper",
+                    "classic_author": {
+                        "name": "Ana Vesper",
+                        "slug": "ana-vesper"
+                    }
+                },
+                "cover": {},
+                "category_slug": "poetry",
+                "language_code": "ro",
+                "rating": "all_ages",
+                "completion_status": "completed",
+                "chapter_count": 12,
+                "last_chapter_published_at": "2026-12-22T21:55:43+00:00",
+                "blurb": "Poeme scurte despre iarnă, apă și drumul spre casă."
+            },
+            {
+                "id": "00000000-0000-4000-9700-000000000002",
+                "slug": "luntrea",
+                "title": "Luntrea",
+                "writer": {
+                    "handle": "ghemotoc",
+                    "display_name": "Ana Vesper",
+                    "classic_author": {
+                        "name": "Ana Vesper",
+                        "slug": "ana-vesper"
+                    }
+                },
+                "cover": {},
+                "category_slug": "poetry",
+                "language_code": "ro",
+                "rating": "all_ages",
+                "completion_status": "completed",
+                "chapter_count": 12,
+                "last_chapter_published_at": "2026-12-22T21:55:43+00:00",
+                "blurb": ""
+            },
+            {
+                "id": "00000000-0000-4000-9700-000000000003",
+                "slug": "fereastra-de-sare",
+                "title": "Fereastra de sare",
+                "writer": {
+                    "handle": "ghemotoc",
+                    "display_name": "Ana Vesper",
+                    "classic_author": {
+                        "name": "Ana Vesper",
+                        "slug": "ana-vesper"
+                    }
+                },
+                "cover": {},
+                "category_slug": "poetry",
+                "language_code": "ro",
+                "rating": "all_ages",
+                "completion_status": "completed",
+                "chapter_count": 12,
+                "last_chapter_published_at": "2026-12-22T21:55:43+00:00",
+                "blurb": ""
+            },
+            {
+                "id": "00000000-0000-4000-9700-000000000004",
+                "slug": "povestea-stufului",
+                "title": "Povestea stufului",
+                "writer": {
+                    "handle": "ghemotoc",
+                    "display_name": "Ana Vesper",
+                    "classic_author": {
+                        "name": "Ana Vesper",
+                        "slug": "ana-vesper"
+                    }
+                },
+                "cover": {},
+                "category_slug": "poetry",
+                "language_code": "ro",
+                "rating": "all_ages",
+                "completion_status": "completed",
+                "chapter_count": 12,
+                "last_chapter_published_at": "2026-12-22T21:55:43+00:00",
+                "blurb": ""
+            }
+        ],
+        "total": 4
+    },
+    "classic_author_page {\"author_slug\":\"ana-vesper\"}": {
+        "id": "00000000-0000-4000-9600-000000000001",
+        "slug": "ana-vesper",
+        "name": "Ana Vesper",
+        "birth_year": 1839,
+        "died_year": 1889,
+        "pronoun": "she",
+        "texts": {
+            "en": {
+                "lede": "Poet of the marsh.",
+                "hook": "She wrote her first poem on the back of a ferry ticket.",
+                "bio": "Ana Vesper grew up beside a slow river and wrote about it all her life.\n\nHer poems are short, plain and often about winter. Readers still learn them by heart.",
+                "fun_fact": "She never saw the sea, although three of her poems describe it."
+            },
+            "ro": {
+                "lede": "Poeta bălții.",
+                "hook": "Și-a scris primul poem pe spatele unui bilet de bac.",
+                "bio": "Ana Vesper a crescut lângă un râu lin și a scris despre el toată viața.\n\nPoemele ei sunt scurte, simple și adesea despre iarnă."
+            }
+        },
+        "source_links": [
+            {
+                "label": "Invented encyclopedia",
+                "url": "https://example.org/ana-vesper"
+            }
+        ],
+        "portrait": null,
+        "works_count": 4,
+        "kinds": [
+            {
+                "kind": "poem",
+                "count": 2
+            },
+            {
+                "kind": "fairy_tale",
+                "count": 1
+            }
+        ],
+        "languages": [
+            {
+                "code": "ro",
+                "count": 4
+            }
+        ],
+        "best": {
+            "id": "00000000-0000-4000-9700-000000000001",
+            "slug": "cantece-de-balta",
+            "title": "Cântece de baltă",
+            "writer": {
+                "handle": "ghemotoc",
+                "display_name": "Ana Vesper",
+                "classic_author": {
+                    "name": "Ana Vesper",
+                    "slug": "ana-vesper"
+                }
+            },
+            "cover": {},
+            "category_slug": "poetry",
+            "language_code": "ro",
+            "rating": "all_ages",
+            "completion_status": "completed",
+            "chapter_count": 12,
+            "last_chapter_published_at": "2026-12-22T21:55:43+00:00",
+            "blurb": "Poeme scurte despre iarnă, apă și drumul spre casă."
+        }
+    },
     "browse_stories {\"language\":\"en\",\"list_kind\":\"completed\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
         "popular_in": null,
         "stories": [

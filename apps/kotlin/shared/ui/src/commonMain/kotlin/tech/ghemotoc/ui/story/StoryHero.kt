@@ -126,17 +126,18 @@ private fun HeroWords(story: StoryPageAnswer, onOpenWriter: () -> Unit, align: T
 
 /**
  * "Lia · 15 chapters · All ages · In 21 libraries". The writer's name is underlined and the whole line opens their
- * page, because a name alone is too low to tap (48 dp). A classic's author has no page here.
+ * page, because a name alone is too low to tap (48 dp). A classic whose author has no page can't be tapped.
  */
 @Composable
 private fun HeroFacts(story: StoryPageAnswer, onOpenWriter: () -> Unit, align: TextAlign) {
     val rating = stringResource(ratingName(story.labels.rating)).keptTogether()
     val facts = metaLine(chapterCountLine(story), rating, libraryCountLine(story)?.keptTogether())
+    val hasPage = !story.isClassic || story.writer.classicAuthor?.slug != null
     val line = buildAnnotatedString {
-        if (story.isClassic) append(story.shownWriter) else withStyle(WriterName) { append(story.shownWriter) }
+        if (hasPage) withStyle(WriterName) { append(story.shownWriter) } else append(story.shownWriter)
         append(FACT_DOT + facts)
     }
-    val tap = if (story.isClassic) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpenWriter)
+    val tap = if (hasPage) Modifier.clickable(role = Role.Button, onClick = onOpenWriter) else Modifier
     // Beside a cover the line starts exactly under the title.
     val room = if (align == TextAlign.Center) GhemotocSpace.small else GhemotocSpace.none
     Box(tap.heightIn(min = GhemotocSize.touch).padding(horizontal = room), contentAlignment = Alignment.Center) {

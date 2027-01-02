@@ -62,6 +62,7 @@ fun routeForSitePath(path: String): AppRoute? {
         // A place the app can't show inside a chapter, such as "#paragraph-4", still opens the chapter.
         "s" -> commentRoute(parts, place) ?: storyRoute(parts)
         "u" -> parts.getOrNull(1)?.takeIf { parts.size == 2 }?.let { AppRoute.Writer(it) }
+        "authors" -> parts.getOrNull(1)?.takeIf { parts.size == 2 }?.let { AppRoute.Author(it) }
         "series" -> parts.getOrNull(1)?.takeIf { parts.size == 2 }?.let { AppRoute.Series(it) }
         "discover" -> AppRoute.Browse.takeIf { parts.size == 1 && place.isEmpty() }
         "forums" -> forumRoute(parts, path.substringBefore('#'))
