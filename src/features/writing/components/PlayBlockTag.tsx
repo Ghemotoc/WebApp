@@ -38,7 +38,9 @@ function blockElement(editor: Editor, blockPosition: number): HTMLElement | null
       ? blockPosition + 1 + (block.firstChild?.nodeSize ?? 2)
       : blockPosition;
   const element = editor.view.nodeDOM(position);
-  return element instanceof HTMLElement ? element : null;
+  if (!(element instanceof HTMLElement)) return null;
+  // A sound or music stands in a box: the tag goes beside its words, not its edge (S1-E3-26).
+  return element.querySelector<HTMLElement>('.tmc-play-sound-text') ?? element;
 }
 
 /**
@@ -73,7 +75,8 @@ export function PlayBlockTag({ editor, caret, words, containerRef }: PlayBlockTa
         <span
           ref={tagRef}
           aria-hidden="true"
-          style={{ top: top + 6 }}
+          // No margin: the text area's space between blocks would push the tag under the line.
+          style={{ top: top + 6, margin: 0 }}
           className="pointer-events-none absolute right-0 z-[1] rounded-full bg-tint px-2 font-body type-meta font-semibold whitespace-nowrap text-ink-heading"
         >
           {words}

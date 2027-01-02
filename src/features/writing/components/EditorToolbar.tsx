@@ -491,7 +491,11 @@ export function EditorToolbar(props: EditorToolbarProps) {
         <ChapterInsertControls editor={editor} chapterId={chapterId} />
       )}
       {/* History at the end of the bar, after a thin line (boards D05 and D20). */}
-      <HistoryButton isPressed={false} onClick={props.onOpenHistory} />
+      <HistoryButton
+        isPressed={false}
+        isIconOnly={props.hasSound === true || isScript}
+        onClick={props.onOpenHistory}
+      />
       {/* The timer, right after History (S1-E3-30, board D29). */}
       {props.timerButton}
       {/* The plan: beside the paper from 1024 px, a sheet below (board D05, tablets and phones). */}

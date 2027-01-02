@@ -2812,7 +2812,7 @@ html:has(.tmc-chapter-bar) {
   padding-inline: 0;
 }
 .tmc-chapter-text--editor.tmc-script .ProseMirror > * + *,
-.tmc-chapter-text--reader.tmc-script > * + * {
+.tmc-chapter-text.tmc-chapter-text--reader.tmc-script > * + * {
   margin-top: 16px;
 }
 .tmc-chapter-text--editor.tmc-script .ProseMirror {
@@ -2835,6 +2835,11 @@ html:has(.tmc-chapter-bar) {
   font-size: 13px;
   text-align: end;
 }
+/* The editor's measure (62ch) is counted in this small type, so the line would end before the
+   others. */
+.tmc-chapter-text--editor.tmc-script .ProseMirror > .tmc-script-transition {
+  max-width: none;
+}
 .tmc-chapter-text.tmc-script .tmc-script-character {
   padding-inline-start: 33%;
 }
@@ -2851,20 +2856,26 @@ html:has(.tmc-chapter-bar) {
   margin: 0;
   padding: 0;
   border: 0;
+  border-radius: 0;
+  background: none;
   font-style: normal;
   color: inherit;
 }
-/* 32 over a scene and 12 under it; the speech follows its speaker with no gap. */
-.tmc-chapter-text--reader.tmc-script > * + .tmc-script-scene,
+/* 32 over a scene and 12 under it; the speech follows its speaker with no gap, also where the
+   speaker's name stands in a row with a comment marker. */
+.tmc-chapter-text.tmc-chapter-text--reader.tmc-script > * + .tmc-script-scene,
 .tmc-chapter-text--editor.tmc-script .ProseMirror > * + .tmc-script-scene {
   margin-top: 32px;
 }
-.tmc-chapter-text--reader.tmc-script > .tmc-script-scene + *,
+.tmc-chapter-text.tmc-chapter-text--reader.tmc-script > .tmc-script-scene + *,
 .tmc-chapter-text--editor.tmc-script .ProseMirror > .tmc-script-scene + * {
   margin-top: 12px;
 }
-.tmc-chapter-text--reader.tmc-script > .tmc-script-character + .tmc-script-speech,
-.tmc-chapter-text--reader.tmc-script > .tmc-script-speech + .tmc-script-speech,
+.tmc-chapter-text.tmc-chapter-text--reader.tmc-script > .tmc-script-character + .tmc-script-speech,
+.tmc-chapter-text.tmc-chapter-text--reader.tmc-script > .tmc-script-speech + .tmc-script-speech,
+.tmc-chapter-text.tmc-chapter-text--reader.tmc-script
+  > .tmc-paragraph-row:has(> .tmc-script-character)
+  + .tmc-script-speech,
 .tmc-chapter-text--editor.tmc-script .ProseMirror > .tmc-script-character + .tmc-script-bracket,
 .tmc-chapter-text--editor.tmc-script .ProseMirror > .tmc-script-character + .tmc-script-dialogue,
 .tmc-chapter-text--editor.tmc-script .ProseMirror > .tmc-script-bracket + .tmc-script-dialogue,

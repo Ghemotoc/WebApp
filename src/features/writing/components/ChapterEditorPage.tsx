@@ -545,7 +545,13 @@ function PaperToolbar(props: {
       playKind={loaded.playCaret.kind}
       isScript={loaded.layout.layout === 'script'}
       scriptKind={loaded.scriptCaret.kind}
-      timerButton={<TimerButton focusText={() => focusTextOf(loaded)} />}
+      timerButton={
+        <TimerButton
+          // An audio drama and a film script have more buttons, so the word goes to keep one line.
+          isIconOnly={loaded.playCaret.hasSound || loaded.layout.layout === 'script'}
+          focusText={() => focusTextOf(loaded)}
+        />
+      }
       hasSound={loaded.playCaret.hasSound}
       song={loaded.song}
       poemAlignment={loaded.layout.layout === 'poem' ? loaded.poemAlignment : null}
