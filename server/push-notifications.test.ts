@@ -3,7 +3,7 @@
  * Who runs it: `npm test`. The database is a fake fetch and Apple and Google are fakes, so these
  * tests check the sender's own rules: the worker key is needed, the line is in the person's
  * language with no title, only the text, the kind and the notification's ID leave, a dead address
- * is reported, and a failed one is tried again. What the database hands out is pgTAP test 767.
+ * is reported, and a failed one is tried again. What the database hands out is pgTAP test 768.
  * Names and addresses are made-up examples; the keys are made during the test.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
