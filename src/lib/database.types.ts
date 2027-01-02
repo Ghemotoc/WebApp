@@ -8088,12 +8088,14 @@ export type Database = {
           first_reader_note_json: Json | null;
           notification_is_shown: boolean | null;
           notification_json: Json | null;
+          phone_notification_may_send: boolean | null;
         };
         ComputedFields:
           | 'first_reader_note_is_shown'
           | 'first_reader_note_json'
           | 'notification_is_shown'
-          | 'notification_json';
+          | 'notification_json'
+          | 'phone_notification_may_send';
         Insert: {
           actor_count?: number;
           actor_user_ids?: string[];
@@ -8560,6 +8562,7 @@ export type Database = {
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           address: string;
           created_at?: string;
@@ -9281,6 +9284,7 @@ export type Database = {
           sent_count: number;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           day: string;
@@ -9310,6 +9314,7 @@ export type Database = {
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           attempts?: number;
           claimed_at?: string | null;
@@ -14688,9 +14693,9 @@ export type Database = {
       };
       account_for_email: { Args: { address: string }; Returns: string };
       account_has_email: { Args: { target_user_id: string }; Returns: boolean };
-      account_may_get_phone_notifications: { Args: { target_user_id: string }; Returns: boolean };
       account_is_new: { Args: { target_user_id: string }; Returns: boolean };
       account_last_used_on: { Args: { target_user_id: string }; Returns: string };
+      account_may_get_phone_notifications: { Args: { target_user_id: string }; Returns: boolean };
       account_set_up_before_now: { Args: { target_user_id: string }; Returns: boolean };
       account_signed_in_recently: { Args: Record<PropertyKey, never>; Returns: boolean };
       account_state: {
@@ -22381,6 +22386,17 @@ export type Database = {
         Returns: Database['public']['Enums']['age_band'];
       };
       person_time_zone: { Args: { person_id: string }; Returns: string };
+      phone_message_expires_at: { Args: { target_user_id: string }; Returns: string };
+      phone_message_for: { Args: { target_user_id: string }; Returns: Json };
+      phone_notification_may_send: {
+        Args: {
+          target: Omit<
+            Database['public']['Tables']['notifications']['Row'],
+            Database['public']['Tables']['notifications']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       pick_character_names: {
         Args: {
           how_many: number;
@@ -22705,15 +22721,6 @@ export type Database = {
         Args: { identity_data: Json; provider_name: string; target_user_id: string };
         Returns: boolean;
       };
-      phone_message_expires_at: {
-        Args: { target_user_id: string };
-        Returns: string;
-      };
-      phone_message_for: { Args: { target_user_id: string }; Returns: Json };
-      phone_notification_may_send: {
-        Args: { target: Database['public']['Tables']['notifications']['Row'] };
-        Returns: boolean;
-      };
       public_character_json: {
         Args: {
           as_preview: boolean;
@@ -22818,6 +22825,7 @@ export type Database = {
       purge_old_staff_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_writing_days: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_phone_notifications: { Args: Record<PropertyKey, never>; Returns: number };
       purge_public_form_sends: { Args: Record<PropertyKey, never>; Returns: number };
       purge_rate_limit_events: { Args: Record<PropertyKey, never>; Returns: number };
       purge_records_without_case: { Args: Record<PropertyKey, never>; Returns: number };
@@ -22825,7 +22833,6 @@ export type Database = {
       purge_story_archives: { Args: Record<PropertyKey, never>; Returns: number };
       purge_unconfirmed_accounts: { Args: Record<PropertyKey, never>; Returns: number };
       purge_unfinished_social_sign_ups: { Args: Record<PropertyKey, never>; Returns: number };
-      purge_phone_notifications: { Args: Record<PropertyKey, never>; Returns: number };
       push_worker_claim: { Args: { batch_size?: number; worker_key: string }; Returns: Json };
       push_worker_finish: {
         Args: {
@@ -23891,8 +23898,8 @@ export type Database = {
       run_link_card_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_meaning_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_notification_jobs: { Args: Record<PropertyKey, never>; Returns: number };
-      run_retention_jobs: { Args: Record<PropertyKey, never>; Returns: number };
       run_push_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
+      run_retention_jobs: { Args: Record<PropertyKey, never>; Returns: number };
       run_storage_sweep: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_support_email_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_waitlist_alert_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
