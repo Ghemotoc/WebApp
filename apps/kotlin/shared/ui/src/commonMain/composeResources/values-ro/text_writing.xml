@@ -439,6 +439,7 @@
     <string name="writing__rating__13_plus">Pentru toți</string>
     <string name="writing__rating__16_plus">Young Adult</string>
     <string name="writing__rating__18_plus">Adulți</string>
+    <string name="writing__adultInApps__line">Aplicațiile noastre nu arată cititorilor poveștile Adulți.</string>
     <string name="writing__aiDisclosure__no_ai">Fără AI</string>
     <string name="writing__aiDisclosure__ai_brainstorming">AI pentru idei sau schiță</string>
     <string name="writing__aiDisclosure__partly_ai_written">Scrisă parțial cu AI</string>
@@ -578,5 +579,4 @@
     <string name="writing__storyPrompt__takenOff">Povestea nu mai are eticheta.</string>
     <string name="writing__storyPrompt__takeOffFailed">Eticheta nu s-a putut scoate. Încearcă din nou.</string>
     <string name="writing__storyPrompt__weekly">Tema săptămânii</string>
-    <string name="writing__adultInApps__line">Our apps don’t show Adult stories to readers.</string>
 </resources>

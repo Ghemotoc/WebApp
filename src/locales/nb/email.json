@@ -280,7 +280,7 @@
   },
   "phoneNotifications": {
     "newChapter": "{{name}} har publisert et nytt kapittel.",
-    "storyCompleted": "{{name}} har fullført en historie.",
-    "several": "Det finnes nye kapitler å lese."
+    "storyCompleted": "{{name}} har skrevet ferdig en fortelling.",
+    "several": "Det er nye kapitler å lese."
   }
 }

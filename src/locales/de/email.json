@@ -280,7 +280,7 @@
   },
   "phoneNotifications": {
     "newChapter": "{{name}} hat ein neues Kapitel veröffentlicht.",
-    "storyCompleted": "{{name}} hat eine Geschichte beendet.",
+    "storyCompleted": "{{name}} hat eine Geschichte abgeschlossen.",
     "several": "Es gibt neue Kapitel zu lesen."
   }
 }

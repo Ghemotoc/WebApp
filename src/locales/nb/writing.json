@@ -470,6 +470,9 @@
     "16_plus": "Unge voksne",
     "18_plus": "Voksne"
   },
+  "adultInApps": {
+    "line": "Appene våre viser ikke lesere fortellinger merket Voksne."
+  },
   "aiDisclosure": {
     "no_ai": "Ingen KI",
     "ai_brainstorming": "KI til idémyldring eller disposisjon",
