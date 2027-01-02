@@ -83,7 +83,12 @@ fun StartMessage(
             )
         }
         if (buttons != null) {
-            val place = if (isWholePage) ButtonPlace.UnderWholePage else ButtonPlace.UnderEmptyList
+            val place = when {
+                !isWholePage -> ButtonPlace.UnderEmptyList
+                // In the column of a form they are as wide as the fields before or after this page.
+                LocalButtonPlace.current == ButtonPlace.InColumn -> ButtonPlace.InColumn
+                else -> ButtonPlace.UnderWholePage
+            }
             CompositionLocalProvider(LocalButtonPlace provides place) {
                 Column(
                     Modifier.padding(top = GhemotocSpace.section),

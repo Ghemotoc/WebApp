@@ -423,6 +423,10 @@
       "value": 20,
       "use": "The same on a phone narrower than 390."
     },
+    "messageTop": {
+      "value": 96,
+      "use": "Between the bar and a message that fills a page of joining, the age check or an invite."
+    },
     "emptyPageTop": {
       "value": {
         "phone": 38,

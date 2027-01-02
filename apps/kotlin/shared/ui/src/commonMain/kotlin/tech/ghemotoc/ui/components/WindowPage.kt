@@ -5,6 +5,7 @@
  * Who calls it: every sheet and every question of the apps.
  * What it calls next: Material's bottom sheet, on both phones. Swiping it down, a tap outside, the
  * system's Back and VoiceOver's escape close it, and so does its own button.
+ * Its title, words and buttons share the left edge, and the cross stands at the right (S1-E16-81).
  */
 package tech.ghemotoc.ui.components
 
@@ -15,11 +16,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -39,6 +42,7 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.rememberUpdatedState
@@ -71,7 +75,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /**
  * The window over the page that opened it.
  *
- * @param title its name or its question, in the middle of its bar.
+ * @param title its name or its question, at the left of its bar.
  * @param onClose it was closed; the screen stops drawing it.
  * @param onBack one step back inside the window, or null when it has one step.
  * @param buttons its buttons, the main one first; null when picking something closes it.
@@ -127,8 +131,8 @@ fun WindowPage(
             foot != null -> ({ Box(Modifier.padding(top = GhemotocSpace.medium)) { foot() } })
             else -> null
         }
-        InWindow {
-            val close = onClose.takeUnless { mustAnswer }
+        val close = onClose.takeUnless { mustAnswer }
+        InSmallWindow {
             if (isPhone) {
                 WindowBox(hasShadow = mustAnswer) { WindowContent(title, close, onBack, lastPart, contentKey, content) }
             } else {
@@ -138,6 +142,12 @@ fun WindowPage(
             }
         }
     }
+}
+
+/** A window whose buttons are as wide as its words and stand under each other, like its fields. */
+@Composable
+private fun InSmallWindow(window: @Composable () -> Unit) = InWindow {
+    CompositionLocalProvider(LocalButtonPlace provides ButtonPlace.InColumn, content = window)
 }
 
 /**
@@ -278,27 +288,31 @@ private fun WindowFoot(buttons: @Composable () -> Unit, problem: String?) {
     }
 }
 
-/** Close, unless there is none, or Back in a later step, and the name between them; each phone has Close on its own side. */
+/**
+ * The name, where the words under it start, and the cross at the right on both phones. In a later step Back
+ * stands before the name.
+ */
 @Composable
 private fun WindowBar(title: String, onClose: (() -> Unit)?, onBack: (() -> Unit)?) {
-    val closesAtEnd = LocalDrawsBackButton.current
-    CenteredBar(
-        start = {
-            if (onBack != null) IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onBack)
-            if (onBack == null && onClose != null && !closesAtEnd) CloseButton(onClose)
-        },
-        end = { if (onClose != null && closesAtEnd) CloseButton(onClose) },
+    // A button brings its own room around its icon.
+    val start = if (onBack == null) GhemotocSpace.sheetEdge else GhemotocSpace.tiny
+    val end = if (onClose == null) GhemotocSpace.sheetEdge else GhemotocSpace.tiny
+    Row(
+        Modifier.fillMaxWidth().padding(start = start, end = end).heightIn(min = GhemotocSize.bar),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (onBack != null) IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onBack)
         // A question may be long, so it wraps instead of ending in "…". A new step is read out.
         Text(
             title,
-            Modifier.padding(vertical = GhemotocSpace.small).semantics {
+            Modifier.weight(1f).padding(vertical = GhemotocSpace.small).semantics {
                 heading()
                 liveRegion = LiveRegionMode.Polite
             },
-            style = GhemotocText.titleWindow.centered(),
+            style = GhemotocText.titleWindow,
             color = GhemotocTokens.colors.heading,
         )
+        if (onClose != null) CloseButton(onClose)
     }
 }
 
@@ -307,13 +321,13 @@ private fun WindowBar(title: String, onClose: (() -> Unit)?, onBack: (() -> Unit
 private fun CloseButton(onClose: () -> Unit) =
     IconButton(GhemotocIcons.Close, stringResource(Res.string.appLibrary__close), onClose)
 
-/** The words of a question or an answer, in the middle of the window. */
+/** The words of a question or an answer. */
 @Composable
 fun WindowText(text: String, modifier: Modifier = Modifier) {
     FactsText(
         text,
         modifier.fillMaxWidth(),
-        style = GhemotocText.body.centered(),
+        style = GhemotocText.body,
         color = GhemotocTokens.colors.body,
     )
 }

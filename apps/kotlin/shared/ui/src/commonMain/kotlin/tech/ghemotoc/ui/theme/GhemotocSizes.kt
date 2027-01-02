@@ -280,6 +280,10 @@ object GhemotocSpace {
     val emptyPageEdgeNarrow: Dp
         @Composable get() = 20.dp
 
+    /** Between the bar and a message that fills a page of joining, the age check or an invite. */
+    val messageTop: Dp
+        @Composable get() = 96.dp
+
     /** Between the tabs' place on an empty page and its first line. */
     val emptyPageTop: Dp
         @Composable get() = forWindow(phone = 38.dp, smallTablet = 46.dp, tablet = 46.dp)

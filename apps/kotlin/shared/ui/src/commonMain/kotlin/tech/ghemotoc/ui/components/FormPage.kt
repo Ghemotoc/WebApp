@@ -2,10 +2,11 @@
  * Two page templates on plain paper: a short form, and one message (S1-E16-21; "FormPage" and
  * "StartPage" on the design boards of 23 Dec 2026).
  * Who calls it: Log in, Join free, the age check and the request to a parent.
- * What it calls next: ScreenTopBar for Back, StartPage for the message in the middle.
+ * What it calls next: ScreenTopBar for Back, StartMessage for the message.
  *
  * They decide the width, the margins, where the title stands and the gaps, so a screen brings only
- * its words, fields and buttons.
+ * its words, fields and buttons. Words, fields and buttons share the left edge of one column, which
+ * stands in the middle of a wide page (S1-E16-81; Robert, 1 Jan 2027: "When it comes to text, we align left").
  */
 package tech.ghemotoc.ui.components
 
@@ -27,10 +28,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.platform.OnSystemBack
 import tech.ghemotoc.ui.theme.GhemotocSize
@@ -39,7 +42,7 @@ import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /**
- * A short form: its title in the middle, one column of fields under it, the buttons after the last
+ * A short form: its title, one column of fields under it, the buttons after the last
  * field. It scrolls, and stays clear of the keyboard.
  *
  * @param title what the page is for, in a few words.
@@ -54,26 +57,42 @@ fun FormPage(
     onBack: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    // Large text needs the whole width of a phone.
-    val widest = if (hasLargeText()) GhemotocSize.widestForm else GhemotocSize.widestMessage
     PaperPage(modifier, onBack) {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = GhemotocSpace.pageMargin)
-                .padding(top = GhemotocSpace.small, bottom = GhemotocSpace.section),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Column(Modifier.widthIn(max = widest).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
-                FormTitle(title, line)
-                content()
-            }
+        FormColumn(top = GhemotocSpace.small) {
+            FormTitle(title, line)
+            content()
         }
     }
 }
 
-/** The title and the line under it, centered. */
+/**
+ * The column of a form or a message. It scrolls, and its buttons and small lines start at the left.
+ *
+ * @param top the room between the bar and the first line.
+ */
+@Composable
+internal fun FormColumn(top: Dp, content: @Composable ColumnScope.() -> Unit) {
+    // Large text needs the whole width of a phone.
+    val widest = if (hasLargeText()) GhemotocSize.widestForm else GhemotocSize.widestMessage
+    Column(
+        Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = GhemotocSpace.pageMargin)
+            .padding(top = top, bottom = GhemotocSpace.section),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        CompositionLocalProvider(LocalButtonPlace provides ButtonPlace.InColumn) {
+            Column(
+                Modifier.widthIn(max = widest).fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
+                content = content,
+            )
+        }
+    }
+}
+
+/** The title and the line under it. */
 @Composable
 private fun FormTitle(title: String, line: String?) {
     val colors = GhemotocTokens.colors
@@ -81,15 +100,15 @@ private fun FormTitle(title: String, line: String?) {
         Text(
             title,
             Modifier.fillMaxWidth().semantics { heading() },
-            style = GhemotocText.titlePage.centered(),
+            style = GhemotocText.titlePage,
             color = colors.heading,
         )
-        if (line != null) Text(line, Modifier.fillMaxWidth(), style = GhemotocText.body.centered(), color = colors.body)
+        if (line != null) Text(line, Modifier.fillMaxWidth(), style = GhemotocText.body, color = colors.body)
     }
 }
 
 /**
- * One message in the middle of the page with its next steps.
+ * One message with its next steps, 96 under the bar, in the column of the form before or after it.
  *
  * @param line what to do about it, or null when the title says enough.
  * @param note a small line under the buttons, or null.
@@ -108,7 +127,7 @@ fun MessagePage(
     buttons: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     PaperPage(modifier, onBack, hasBack) {
-        StartPage {
+        FormColumn(top = GhemotocSpace.messageTop) {
             StartMessage(title, line, isWholePage = true) {
                 buttons?.invoke(this)
                 if (note != null) SmallLine(note)
@@ -120,12 +139,11 @@ fun MessagePage(
 /** A small line, such as when another code can be sent: in the middle, or at the left under a message. */
 @Composable
 fun SmallLine(text: String, modifier: Modifier = Modifier) {
-    val startsLeft = LocalButtonPlace.current.startsLeft
-    Box(modifier.fillMaxWidth(), contentAlignment = if (startsLeft) Alignment.CenterStart else Alignment.Center) {
+    Box(modifier.fillMaxWidth(), contentAlignment = if (startsLeft()) Alignment.CenterStart else Alignment.Center) {
         Text(
             text,
             Modifier.widthIn(max = GhemotocSize.widestMessage),
-            style = if (startsLeft) GhemotocText.meta else GhemotocText.meta.centered(),
+            style = GhemotocText.meta.asAround(),
             color = GhemotocTokens.colors.meta,
         )
     }

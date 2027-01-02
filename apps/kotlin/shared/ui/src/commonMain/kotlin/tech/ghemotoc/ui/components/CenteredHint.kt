@@ -15,12 +15,12 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** A quiet line in the middle of the page. */
+/** A quiet line in the middle of the page, or at the left in a form and a small window (S1-E16-81). */
 @Composable
 internal fun CenteredHint(text: String, modifier: Modifier = Modifier) = FactsText(
     text,
     modifier.fillMaxWidth(),
-    style = GhemotocText.meta.centered(),
+    style = GhemotocText.meta.asAround(),
     color = GhemotocTokens.colors.meta,
 )
 
