@@ -23,6 +23,10 @@ private const val NAME_COLUMN = 2160
 private const val STANZA_GAP = 240
 private const val SPEECH_GAP = 120
 
+/** The name of a song's part: its size in half points, and the space under it. */
+private const val PART_NAME_SIZE = 20
+private const val PART_NAME_GAP = 40
+
 /** Lists have two levels, as in the editor. */
 private const val DEEPEST_LEVEL = 1
 
@@ -36,8 +40,12 @@ private const val DOTS = 1
  * @property list the list it is an item of, with its level; null for none.
  * @property hasTab puts a tab stop at [left], after a play's name.
  * @property left how far in its lines stand, and [hanging] how much less the first one does.
+ * @property right how far in its lines end.
+ * @property before the space above it.
  * @property after the space under it; null leaves it to the style.
+ * @property isAtEnd puts its lines at the far side.
  * @property staysWithNext keeps it on the page of the paragraph after it.
+ * @property letters how its words are drawn; null leaves it to the style.
  */
 internal data class WordLook(
     val style: String? = null,
@@ -46,10 +54,23 @@ internal data class WordLook(
     val hasTab: Boolean = false,
     val left: Int = 0,
     val hanging: Int = 0,
+    val right: Int = 0,
+    val before: Int = 0,
     val after: Int? = null,
     val isCentred: Boolean = false,
+    val isAtEnd: Boolean = false,
     val staysWithNext: Boolean = false,
+    val letters: WordLetters? = null,
 )
+
+/**
+ * Letters that differ from the style's.
+ *
+ * @property font the name of a font that Word has, or null for the style's.
+ * @property size in half points.
+ * @property isInCapitals draws capitals and keeps the words as they were typed.
+ */
+internal data class WordLetters(val font: String? = null, val size: Int, val isInCapitals: Boolean = false)
 
 /**
  * Writes paragraphs and remembers what the other parts of the file need to know about them.
@@ -84,7 +105,7 @@ internal class WordParagraphs(private val pictures: Map<String, BookPicture>, pr
 
     /** One paragraph. */
     fun paragraph(runs: List<BookRun>, look: WordLook = WordLook()): String =
-        "<w:p>${propertiesOf(look)}${runs.joinToString("") { runOf(it) }}</w:p>"
+        "<w:p>${propertiesOf(look)}${runs.joinToString("") { runOf(it, look.letters) }}</w:p>"
 
     /** @param inside the look of what the block stands in: a quotation or an item of a list. */
     private fun paragraphsOf(block: BookBlock, inside: WordLook): String = when (block) {
@@ -98,10 +119,11 @@ internal class WordParagraphs(private val pictures: Map<String, BookPicture>, pr
             block.blocks.joinToString("") { paragraphsOf(it, look) }
         }
         is BookBlock.ItemList -> list(block, level = 0)
-        is BookBlock.Stanza -> block.lines.mapIndexed { index, line ->
-            poemLine(line, block.isCentred, isLast = index == block.lines.lastIndex)
-        }.joinToString("")
-        is BookBlock.Speech -> speech(block)
+        is BookBlock.Stanza -> stanza(block)
+        is BookBlock.Speech -> named(block.name.uppercase(), block.runs)
+        // The word of a sound stands as the writer typed it, so nobody takes it for a speaker.
+        is BookBlock.Sound -> named(block.word, block.runs)
+        is BookBlock.ScriptLine -> paragraph(block.runs, scriptLook(block.kind))
         is BookBlock.Direction -> direction(block)
         is BookBlock.Picture -> picture(block)
         // Word puts the footnotes at the foot of their pages.
@@ -129,6 +151,21 @@ internal class WordParagraphs(private val pictures: Map<String, BookPicture>, pr
         }
     }
 
+    /** The name of a song's part, then the lines one by one. */
+    private fun stanza(block: BookBlock.Stanza): String {
+        val look = WordLook(
+            after = PART_NAME_GAP,
+            isCentred = block.isCentred,
+            staysWithNext = true,
+            letters = WordLetters(size = PART_NAME_SIZE),
+        )
+        val name = block.name?.let { paragraph(listOf(BookRun(it, isBold = true)), look) }.orEmpty()
+        val lines = block.lines.mapIndexed { index, line ->
+            poemLine(line, block.isCentred, isLast = index == block.lines.lastIndex)
+        }
+        return name + lines.joinToString("")
+    }
+
     /** One line of a poem; a long one wraps under itself. */
     private fun poemLine(line: BookPoemLine, isCentred: Boolean, isLast: Boolean): String {
         val look = WordLook(after = if (isLast) STANZA_GAP else 0, isCentred = isCentred, staysWithNext = !isLast)
@@ -136,11 +173,10 @@ internal class WordParagraphs(private val pictures: Map<String, BookPicture>, pr
         return paragraph(line.runs, if (isCentred) look else look.copy(left = indent, hanging = HANGING))
     }
 
-    /** The name in its column, then the words. */
-    private fun speech(block: BookBlock.Speech): String {
+    /** A name or a sound's word in its column, then what belongs to it. */
+    private fun named(name: String, runs: List<BookRun>): String {
         val look = WordLook(hasTab = true, left = NAME_COLUMN, hanging = NAME_COLUMN, after = SPEECH_GAP)
-        val name = BookRun("${block.name.uppercase()}\t", isBold = true)
-        return paragraph(listOf(name) + block.runs, look)
+        return paragraph(listOf(BookRun("$name\t", isBold = true)) + runs, look)
     }
 
     private fun direction(block: BookBlock.Direction): String {
@@ -166,27 +202,38 @@ internal class WordParagraphs(private val pictures: Map<String, BookPicture>, pr
             look.list?.let { (number, level) -> """<w:numPr><w:ilvl w:val="$level"/><w:numId w:val="$number"/></w:numPr>""" },
             """<w:tabs><w:tab w:val="left" w:pos="${look.left}"/></w:tabs>""".takeIf { look.hasTab },
             "<w:bidi/>".takeIf { isRightToLeft },
-            look.after?.let { """<w:spacing w:before="0" w:after="$it"/>""" },
-            """<w:ind w:left="${look.left}" w:hanging="${look.hanging}"/>""".takeIf { look.left > 0 },
+            look.after?.let { """<w:spacing w:before="${look.before}" w:after="$it"/>""" },
+            indentOf(look).takeIf { look.left > 0 },
             """<w:jc w:val="center"/>""".takeIf { look.isCentred },
+            // Word's "right" is the far side, also in a text that runs from right to left.
+            """<w:jc w:val="right"/>""".takeIf { look.isAtEnd },
         )
         return if (properties.isEmpty()) "" else properties.joinToString("", "<w:pPr>", "</w:pPr>")
     }
 
+    private fun indentOf(look: WordLook): String {
+        val right = if (look.right > 0) """ w:right="${look.right}"""" else ""
+        return """<w:ind w:left="${look.left}"$right w:hanging="${look.hanging}"/>"""
+    }
+
     /** Words in one look, a link or a footnote's number. */
-    private fun runOf(run: BookRun): String {
+    private fun runOf(run: BookRun, letters: WordLetters?): String {
         if (run.noteNumber != null) return footnote(run.noteNumber)
-        val words = "<w:r>${looksOf(run)}${wordText(run.text)}</w:r>"
+        val words = "<w:r>${looksOf(run, letters)}${wordText(run.text)}</w:r>"
         if (run.link == null) return words
         if (run.link !in links) links += run.link
         return """<w:hyperlink r:id="link${links.indexOf(run.link) + 1}" w:history="1">$words</w:hyperlink>"""
     }
 
-    private fun looksOf(run: BookRun): String {
+    /** How a run looks. Word opens a file only when these stand in this order too. */
+    private fun looksOf(run: BookRun, letters: WordLetters?): String {
         val looks = listOfNotNull(
             """<w:rStyle w:val="Hyperlink"/>""".takeIf { run.link != null },
+            letters?.font?.let { """<w:rFonts w:ascii="$it" w:hAnsi="$it" w:eastAsia="$it" w:cs="$it"/>""" },
             "<w:b/><w:bCs/>".takeIf { run.isBold },
             "<w:i/><w:iCs/>".takeIf { run.isItalic },
+            "<w:caps/>".takeIf { letters?.isInCapitals == true },
+            letters?.size?.let { """<w:sz w:val="$it"/><w:szCs w:val="$it"/>""" },
             "<w:rtl/>".takeIf { isRightToLeft },
         )
         return if (looks.isEmpty()) "" else looks.joinToString("", "<w:rPr>", "</w:rPr>")

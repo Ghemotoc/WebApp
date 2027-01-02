@@ -1,9 +1,11 @@
 /*
- * What moderators decided about a member's posts, the reports the member sent, and appeals
- * (S1-E16-37; on the website src/features/statements/, stories S1-E10-04 and S1-E10-07).
- * Who calls it: Reports and decisions, and the page of one decision, through GhemotocBackend.statements.
- * What it calls next: my_statements(), my_reports() and submit_appeal(). The database gives a member
- * only their own, and says itself until when a decision can be appealed.
+ * What moderators decided about a member's posts, the reports the member sent, appeals, and the
+ * questions moderators ask about a report (S1-E16-37, S1-E16-97; on the website
+ * src/features/statements/ and src/features/reporting/, stories S1-E10-04, S1-E10-07 and S1-E10-08).
+ * Who calls it: Settings, Reports and decisions, and the page of one decision, through GhemotocBackend.statements.
+ * What it calls next: my_statements(), my_reports(), submit_appeal(), my_report_detail_requests() and
+ * answer_report_detail_request(). The database gives a member only their own, and says itself until
+ * when a decision can be appealed.
  *
  * DSA art. 17 (the reasons of a decision), art. 16(5) (what came of a report) and art. 20 (appeals).
  * What the member writes is sent and never logged (CLAUDE.md rule 12).
@@ -15,12 +17,17 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import tech.ghemotoc.core.database.AnswerReportDetailRequestRpc
+import tech.ghemotoc.core.database.MyReportDetailRequestsRpc
 import tech.ghemotoc.core.database.MyReportsRpc
 import tech.ghemotoc.core.database.MyStatementsRpc
 import tech.ghemotoc.core.database.SubmitAppealRpc
 
 /** The longest explanation of an appeal; the database checks the same. */
 const val APPEAL_MAX_LENGTH = 4_000
+
+/** The longest answer to a moderator's question; the database checks the same. */
+const val REPORT_ANSWER_MAX_LENGTH = 4_000
 
 /**
  * One decision, with its reasons. Kinds stay in the database's own words, so that a kind added later
@@ -85,6 +92,19 @@ data class SentReport(
     @SerialName("decided_at") val decidedAt: String? = null,
 )
 
+/**
+ * A moderator's open question about a report the member sent. The moderator is never named.
+ *
+ * @property reason the reason the member picked, in the database's word.
+ */
+@Serializable
+data class ReportQuestion(
+    @SerialName("request_id") val id: String,
+    @SerialName("report_reference") val reportReference: String,
+    val reason: String,
+    val question: String,
+)
+
 /** Both lists of the page, each the newest first. */
 data class ReportsAndDecisions(val decisions: List<Decision>, val reports: List<SentReport>)
 
@@ -128,6 +148,19 @@ class StatementRepository internal constructor(private val calls: DatabaseCalls)
             SubmitAppealRpc.Args.serializer(),
             SentAppeal.serializer(),
         ).map { it.reference }
+
+    /** The questions that still wait for an answer. */
+    suspend fun openQuestions(): DataResult<List<ReportQuestion>> =
+        calls.call(MyReportDetailRequestsRpc.NAME, null, ListSerializer(ReportQuestion.serializer()))
+
+    /** Answers a question, once. NotFound when it no longer waits. */
+    suspend fun answerQuestion(questionId: String, answer: String): DataResult<Unit> =
+        calls.call(
+            AnswerReportDetailRequestRpc.NAME,
+            AnswerReportDetailRequestRpc.Args(answerText = answer.trim(), targetRequestId = questionId),
+            AnswerReportDetailRequestRpc.Args.serializer(),
+            AnswerReportDetailRequestRpc.result,
+        )
 
     private suspend fun reports(): DataResult<List<SentReport>> =
         calls.call(MyReportsRpc.NAME, null, ListSerializer(SentReport.serializer()))

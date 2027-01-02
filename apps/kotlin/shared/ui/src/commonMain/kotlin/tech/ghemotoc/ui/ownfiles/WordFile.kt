@@ -25,7 +25,7 @@ import tech.ghemotoc.ui.bookfile.wholeSeconds
  * @param pictures the pictures that arrived, by their ID.
  * @param sink where the file goes; the caller closes it.
  */
-internal fun writeWord(file: OwnFile, pictures: Map<String, BookPicture>, sink: BufferedSink) {
+fun writeWord(file: OwnFile, pictures: Map<String, BookPicture>, sink: BufferedSink) {
     // Step 1: the text, which finds the footnotes, links, lists and pictures on its way.
     val paragraphs = WordParagraphs(pictures, isRightToLeft(file.languageCode))
     val body = buildString {

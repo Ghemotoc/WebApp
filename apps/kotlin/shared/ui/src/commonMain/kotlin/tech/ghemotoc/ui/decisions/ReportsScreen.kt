@@ -2,7 +2,7 @@
  * Reports and decisions: what moderators decided about the member's posts, and the reports the member
  * sent (S1-E16-37, boards W05 and W05f; on the website /my-reports, story S1-E10-04).
  * Who calls it: SettingsPartScreen, from Privacy, the Inbox and Write.
- * What it calls next: StatementRepository; each row opens its own page.
+ * What it calls next: ReportQuestions and StatementRepository; each row opens its own page.
  */
 package tech.ghemotoc.ui.decisions
 
@@ -66,6 +66,7 @@ internal fun ReportsScreen(modifier: Modifier) {
     SettingsFrame(title, modifier) {
         LibraryPage(state, title, loader::tryAgain, { SettingsSkeleton() }, signedOut = { JoinOrLogIn() }) { lists ->
             Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.section)) {
+                ReportQuestions()
                 Decisions(lists.decisions)
                 Reports(lists.reports)
             }

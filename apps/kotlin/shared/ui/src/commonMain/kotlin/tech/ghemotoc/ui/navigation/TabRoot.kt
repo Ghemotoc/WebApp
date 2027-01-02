@@ -12,6 +12,7 @@ package tech.ghemotoc.ui.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import tech.ghemotoc.ui.account.AccountClosingGate
+import tech.ghemotoc.ui.account.noteBeingHere
 import tech.ghemotoc.ui.continuing.WithContinueBar
 import tech.ghemotoc.ui.home.HomeScreen
 import tech.ghemotoc.ui.library.LibraryScreen
@@ -27,10 +28,11 @@ import tech.ghemotoc.ui.write.WriteRoot
  */
 @Composable
 fun TabRoot(destination: TopLevelDestination, modifier: Modifier = Modifier) {
+    val noted = modifier.noteBeingHere()
     // A closing account sees one page, whichever tab is open.
-    AccountClosingGate(modifier) {
+    AccountClosingGate(noted) {
         // Each branch is the entry point an area builder replaces with its screen.
-        WithContinueBar(destination, modifier) { room ->
+        WithContinueBar(destination, noted) { room ->
             when (destination) {
                 TopLevelDestination.Home -> HomeScreen(room)
                 TopLevelDestination.Library -> LibraryScreen(room)
@@ -49,5 +51,6 @@ fun TabRoot(destination: TopLevelDestination, modifier: Modifier = Modifier) {
  */
 @Composable
 fun SearchRoot(modifier: Modifier = Modifier) {
-    AccountClosingGate(modifier) { SearchScreen(modifier) }
+    val noted = modifier.noteBeingHere()
+    AccountClosingGate(noted) { SearchScreen(noted) }
 }

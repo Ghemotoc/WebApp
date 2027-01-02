@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import tech.ghemotoc.ui.account.AccountClosingGate
+import tech.ghemotoc.ui.account.noteBeingHere
 import tech.ghemotoc.ui.agecheck.AgeCheckScreen
 import tech.ghemotoc.ui.atlas.AtlasScreen
 import tech.ghemotoc.ui.browse.BrowseScreen
@@ -90,7 +91,8 @@ fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
     if (route.isWayIn) {
         ScreenOf(route, modifier)
     } else {
-        AccountClosingGate(modifier) { ScreenOf(route, modifier) }
+        val noted = modifier.noteBeingHere(isReading = route is AppRoute.Chapter)
+        AccountClosingGate(noted) { ScreenOf(route, noted) }
     }
 }
 

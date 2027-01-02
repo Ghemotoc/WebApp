@@ -123,8 +123,5 @@ private val KINDS_ON_THE_WEBSITE = setOf(
     "stories_export_ready",
     "customisation_change_requested",
     "class_archived",
-    "data_request_confirm",
-    "data_request_extended",
-    "data_request_copy_ready",
     "home_comment_invited",
 )

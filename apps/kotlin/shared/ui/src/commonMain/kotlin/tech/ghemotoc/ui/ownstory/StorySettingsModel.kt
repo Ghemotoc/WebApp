@@ -49,11 +49,12 @@ internal data class StorySettings(
     val canBeAppOnly: Boolean = false,
     val knownTags: List<KnownTag> = emptyList(),
     val writer: String = "",
+    val choices: StoryChoiceLists = StoryChoiceLists(),
 )
 
 /** The windows of the page. */
 internal enum class SettingWindow {
-    Title, Blurb, Cover, Category, Tags, SetIn, Status,
+    Title, Blurb, Cover, Category, Genres, Moods, Tags, SetIn, Status,
     Readers, ReadOn, HiddenIn, SchoolClass,
     Comments, Pause,
     Rating, Labels, Ai,
@@ -181,8 +182,18 @@ internal class StorySettingsModel(private val backend: GhemotocBackend, private 
         val writer = async {
             (backend.myProfile.own() as? DataResult.Success)?.value?.let { coverWriterName(it.handle.orEmpty(), it.shownName) }.orEmpty()
         }
+        val genres = async { (backend.genres.all() as? DataResult.Success)?.value.orEmpty() }
+        val genreUse = async { stories.genreUse() }
+        val moods = async { backend.moods.all() }
         stories.details(slug).map { details ->
-            StorySettings(details, share.await(), age.await(), canBeAppOnly.await(), tags.await(), writer.await())
+            val moodAnswer = moods.await()
+            val choices = StoryChoiceLists(
+                genres.await(),
+                genreUse.await(),
+                (moodAnswer as? DataResult.Success)?.value.orEmpty(),
+                areMoodsLost = moodAnswer is DataResult.Failure,
+            )
+            StorySettings(details, share.await(), age.await(), canBeAppOnly.await(), tags.await(), writer.await(), choices)
         }
     }
 }

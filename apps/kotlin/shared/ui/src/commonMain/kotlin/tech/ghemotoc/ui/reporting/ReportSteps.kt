@@ -46,7 +46,9 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 @Composable
 internal fun FormStep(item: ReportedItem, help: HelpNumbers, state: ReportState, actions: ReportActions) {
     SafetyContactsBlock(help, actions.pickCountry)
-    MetaText(stringResource(Res.string.reporting__dialog__anonymous, item.label))
+    // The item starts the sentence here: "The comment by …".
+    val reported = item.label.replaceFirstChar { it.titlecase() }
+    MetaText(stringResource(Res.string.reporting__dialog__anonymous, reported))
     ChoiceRows(
         ReportReason.entries,
         state.reason,

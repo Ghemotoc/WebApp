@@ -13,6 +13,7 @@ import tech.ghemotoc.ui.bookfile.BookBlock
 import tech.ghemotoc.ui.bookfile.BookFilePlan
 import tech.ghemotoc.ui.bookfile.BookPage
 import tech.ghemotoc.ui.bookfile.BookRun
+import tech.ghemotoc.ui.bookfile.isInCapitals
 
 /** Why a book has no PDF on this phone. */
 enum class NoPdfReason { LETTERS, LENGTH }
@@ -67,8 +68,10 @@ internal fun wordsOf(block: BookBlock): Sequence<String> = when (block) {
     BookBlock.SceneBreak -> emptySequence()
     is BookBlock.Quote -> block.blocks.asSequence().flatMap(::wordsOf)
     is BookBlock.ItemList -> block.items.asSequence().flatten().flatMap(::wordsOf)
-    is BookBlock.Stanza -> block.lines.asSequence().flatMap { wordsOf(it.runs) }
+    is BookBlock.Stanza -> sequenceOf(block.name.orEmpty()) + block.lines.asSequence().flatMap { wordsOf(it.runs) }
     is BookBlock.Speech -> sequenceOf(block.name.uppercase()) + wordsOf(block.runs)
+    is BookBlock.Sound -> sequenceOf(block.word) + wordsOf(block.runs)
+    is BookBlock.ScriptLine -> wordsOf(block.runs).map { if (block.kind.isInCapitals) it.uppercase() else it }
     is BookBlock.Direction -> wordsOf(block.runs)
     is BookBlock.Notes -> block.notes.asSequence()
     is BookBlock.Picture -> sequenceOf(block.missingLine)

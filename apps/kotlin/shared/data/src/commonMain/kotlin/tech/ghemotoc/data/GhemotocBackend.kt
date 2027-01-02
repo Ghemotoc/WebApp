@@ -162,6 +162,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Tells the account which clock the phone follows. Made on first use, like [accountDeletion]. */
     val timeZone: TimeZoneKeeper by lazy { TimeZoneKeeper(calls, services.tables, session) }
 
+    /** Notes that the member used the app today. Made on first use, like [accountDeletion]. */
+    val memberMinutes: MemberMinutes by lazy { MemberMinutes(calls, session) }
+
     /** The member's own stories, drafts and chapters. */
     val writing: WritingRepository = WritingRepository(calls, services.tables)
 
@@ -205,6 +208,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
 
     /** The copies of the whole account (S1-E16-41). */
     val dataCopies: DataCopyRepository = DataCopyRepository(calls, services.tables, services.accountFiles)
+
+    /** The member's own data requests (S1-E16-100). */
+    val dataRequests: DataRequestRepository = DataRequestRepository(calls, services.accountFiles)
 
     /** What writers share of an Atlas with readers. */
     val storyWorld: StoryWorldRepository = StoryWorldRepository(calls)

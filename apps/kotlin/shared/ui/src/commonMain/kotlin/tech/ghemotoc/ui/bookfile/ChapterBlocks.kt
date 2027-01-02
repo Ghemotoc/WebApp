@@ -1,14 +1,16 @@
 /*
  * Turns a chapter's stored text into the pieces a book file draws (S1-E16-32; Kotlin port of the
  * website's src/lib/book-file/chapterToBlocks.ts): paragraphs, headings, quotes, lists, scene
- * breaks, a poem's stanzas, a play's speeches and directions, and the footnotes.
+ * breaks, a poem's stanzas, a play's speeches and directions, and the footnotes. A song's parts, an
+ * audio drama's sounds and a film script's lines came with S1-E16-93.
  *
  * It reads the text with the reader's own code, so the file says what the screen says. A picture
  * leaves its description in italics, because the rights of a picture inside a classic aren't always
  * clear (Laura, LEGAL, 26 Dec 2026), and a music or video card is left out. A file of a writer's own
  * story has both (S1-E16-41): it hands over a ChapterMedia.
  * Who calls it: planBookFile(), and StoryFile.kt and PlanEntries.kt in ui/ownfiles.
- * What it calls next: chapterParts(), playParts() and poemParts() in ui/reader/.
+ * What it calls next: chapterParts(), playParts(), soundLine(), poemParts() and scriptParts() in
+ * ui/reader/.
  */
 package tech.ghemotoc.ui.bookfile
 
@@ -16,10 +18,13 @@ import tech.ghemotoc.ui.reader.ChapterPart
 import tech.ghemotoc.ui.reader.LayoutRow
 import tech.ghemotoc.ui.reader.PlayPart
 import tech.ghemotoc.ui.reader.PoemPart
+import tech.ghemotoc.ui.reader.ScriptPart
 import tech.ghemotoc.ui.reader.TextRun
 import tech.ghemotoc.ui.reader.chapterParts
 import tech.ghemotoc.ui.reader.playParts
 import tech.ghemotoc.ui.reader.poemParts
+import tech.ghemotoc.ui.reader.scriptParts
+import tech.ghemotoc.ui.reader.soundLine
 
 /** A new line inside words is only a space, as on a web page. */
 private val newLineInWords = Regex("""\s*\n\s*""")
@@ -30,7 +35,7 @@ private val newLineInWords = Regex("""\s*\n\s*""")
  * @property picture makes the piece of a picture from its ID and its description.
  * @property card makes the line of a card from its ID.
  */
-internal class ChapterMedia(
+class ChapterMedia(
     val picture: (pictureId: String, description: String) -> BookBlock,
     val card: (cardId: String) -> BookBlock,
 )
@@ -40,7 +45,7 @@ internal class ChapterMedia(
  *
  * @param media null for a classic, whose file has neither pictures nor cards.
  */
-internal fun chapterBlocks(chapter: BookChapterSource, media: ChapterMedia? = null): List<BookBlock> =
+fun chapterBlocks(chapter: BookChapterSource, media: ChapterMedia? = null): List<BookBlock> =
     ChapterBlockMaker(media).blocksOf(chapter)
 
 /** Makes the pieces of one chapter and keeps its footnotes for the end. */
@@ -54,6 +59,7 @@ private class ChapterBlockMaker(private val media: ChapterMedia?) {
             BookLayout.PROSE -> parts.mapNotNull(::proseBlock)
             BookLayout.PLAY -> playBlocks(parts)
             BookLayout.POEM -> poemBlocks(parts, chapter.isCentredPoem)
+            BookLayout.SCRIPT -> parts.flatMap(::scriptBlocks)
         }
         // Step 2: the notes the pieces mentioned, by their numbers.
         if (notes.isEmpty()) return blocks
@@ -94,16 +100,29 @@ private class ChapterBlockMaker(private val media: ChapterMedia?) {
                     val setsScene = parts.getOrNull(index - 1) is ChapterPart.Heading
                     BookBlock.Direction(setsScene, runsOf(part.runs).map { it.copy(isItalic = false) })
                 }
-                is PlayPart.Other -> centredHeadingOrProse(part.part)
+                is PlayPart.Other -> soundBlock(part.part) ?: centredHeadingOrProse(part.part)
             }
         }
+
+    /** What is heard in an audio drama, or null for any other piece. */
+    private fun soundBlock(part: ChapterPart): BookBlock? = soundLine(part)?.let { BookBlock.Sound(it.word, runsOf(it.line)) }
+
+    /** A film script's piece as its lines; a list, or a quote with one in it, keeps the prose rules. */
+    private fun scriptBlocks(part: ChapterPart): List<BookBlock> {
+        val script = scriptParts(listOf(part)).single()
+        val lines = if (script is ScriptPart.Speech) script.lines else listOf(script)
+        if (lines.any { it !is ScriptPart.Line }) return listOfNotNull(proseBlock(part))
+        return lines.filterIsInstance<ScriptPart.Line>().map { BookBlock.ScriptLine(it.kind, runsOf(it.runs)) }
+    }
 
     /** A poem: stanzas line by line, and its titles. */
     private fun poemBlocks(parts: List<ChapterPart>, isCentred: Boolean): List<BookBlock> =
         poemParts(parts, isCentred, hasLineNumbers = false).mapNotNull { part ->
             when (part) {
-                is PoemPart.Stanza ->
-                    BookBlock.Stanza(isCentred, part.lines.map { BookPoemLine(it.indentSteps, runsOf(it.runs)) })
+                is PoemPart.Stanza -> {
+                    val lines = part.lines.map { BookPoemLine(it.indentSteps, runsOf(it.runs)) }
+                    BookBlock.Stanza(isCentred, lines, part.name)
+                }
                 is PoemPart.Other -> if (isCentred) centredHeadingOrProse(part.part) else proseBlock(part.part)
             }
         }
