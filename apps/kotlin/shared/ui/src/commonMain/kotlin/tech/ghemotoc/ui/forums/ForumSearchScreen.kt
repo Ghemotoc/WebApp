@@ -18,6 +18,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.core.rules.keptApart
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.ListPage
@@ -143,7 +144,7 @@ internal fun FoundRow(found: FoundPostAnswer, words: String) {
     val snippet = found.snippet?.let { plainWords(it) }
     val line = when {
         found.isThread -> metaLine(found.forumName, repliesText(found.replyCount))
-        snippet != null -> stringResource(Res.string.appForums__saidLine, personName(found.author), snippet)
+        snippet != null -> stringResource(Res.string.appForums__saidLine, keptApart(personName(found.author)), keptApart(snippet))
         else -> personName(found.author)
     }
     val route = AppRoute.Thread(found.threadNumber, found.postNumber.takeUnless { found.isThread })

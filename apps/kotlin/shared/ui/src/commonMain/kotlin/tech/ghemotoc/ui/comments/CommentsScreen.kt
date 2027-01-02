@@ -44,6 +44,7 @@ import tech.ghemotoc.ui.resources.comments__section__loadFailed
 import tech.ghemotoc.ui.resources.comments__section__resumeFailed
 import tech.ghemotoc.ui.resources.comments__section__resumeNotActive
 import tech.ghemotoc.ui.state.RepeatWhileInView
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.terms.TermsWindow
 import tech.ghemotoc.ui.terms.termsCheck
@@ -106,7 +107,7 @@ private fun CommentsWithWindows(
     content: @Composable (ScreenState<CommentsPage>, CommentActing, onReport: (ReportedItem) -> Unit) -> Unit,
 ) {
     val state by comments.loader.state.collectAsStateWithLifecycle()
-    val acting by comments.acting.collectAsStateWithLifecycle()
+    val acting by comments.acting.collectTyped()
     var reported by remember { mutableStateOf<ReportedItem?>(null) }
 
     RepeatWhileInView(comments, COMMENTS_REFRESH_MILLIS, comments.loader::refreshQuietly)

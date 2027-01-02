@@ -66,7 +66,7 @@ internal fun PostRow(
                 after?.invoke()
             }
             if (!text.isNullOrBlank()) {
-                Text(text, style = GhemotocText.body, color = if (isRemoved) colors.meta else colors.body)
+                Text(text, Modifier.fillMaxWidth(), style = GhemotocText.body.byItsLetters(), color = if (isRemoved) colors.meta else colors.body)
             }
             content?.invoke(this)
         }

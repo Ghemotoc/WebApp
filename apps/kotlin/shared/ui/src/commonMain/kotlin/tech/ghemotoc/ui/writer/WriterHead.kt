@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.pluralStringResource
 import tech.ghemotoc.core.rules.groupedNumber
 import tech.ghemotoc.ui.components.FactsText
+import tech.ghemotoc.ui.components.byItsLetters
 import tech.ghemotoc.ui.components.headTop
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.profile.PersonCircle
@@ -80,7 +81,7 @@ private fun HeadLine(text: String, style: TextStyle, modifier: Modifier = Modifi
     FactsText(
         text,
         modifier = modifier.widthIn(max = GhemotocSize.widestText),
-        style = style,
+        style = style.byItsLetters(),
         color = GhemotocTokens.colors.onCard,
         textAlign = TextAlign.Center,
     )

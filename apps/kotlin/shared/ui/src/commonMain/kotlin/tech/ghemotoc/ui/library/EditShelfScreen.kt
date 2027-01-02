@@ -51,6 +51,7 @@ import tech.ghemotoc.ui.resources.library__lists__seenBy__onlyYou
 import tech.ghemotoc.ui.resources.library__lists__seenBy__public
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.SkeletonBlock
+import tech.ghemotoc.ui.state.collectTyped
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -68,7 +69,7 @@ fun EditShelfScreen(shelfId: String, modifier: Modifier = Modifier) {
     val navigator = LocalAppNavigator.current
     val model = viewModel(key = "edit-shelf-$shelfId") { EditShelfViewModel(backend, shelfId) }.model
     val content by model.loader.state.collectAsStateWithLifecycle()
-    val form by model.state.collectAsStateWithLifecycle()
+    val form by model.state.collectTyped()
     LaunchedEffect(form.isClosed) { if (form.isClosed) navigator.back() }
     val title = stringResource(Res.string.appLibrary__editShelf)
     val done = stringResource(Res.string.appLibrary__done)

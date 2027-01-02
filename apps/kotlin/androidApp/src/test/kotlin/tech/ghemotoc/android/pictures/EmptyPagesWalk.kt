@@ -27,7 +27,7 @@ private const val SHELF = "00000000-0000-4000-9200-000000000001"
 private val looks = listOf("" to Device.Phone, "-night" to Device.PhoneNight, "-tablet" to Device.Tablet)
 
 /** What a member with nothing on the shelves gets from the database. */
-private val nothingYet = mapOf(
+internal val nothingYet = mapOf(
     "my_reading_lists {}" to "[]",
     "my_follows {}" to """{"tags":[],"genres":[],"stories":[],"writers":[]}""",
     """reading_list {"list_id":"$SHELF"}""" to

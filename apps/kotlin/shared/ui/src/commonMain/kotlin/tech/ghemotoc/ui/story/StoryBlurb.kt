@@ -70,12 +70,12 @@ internal fun StoryBlurb(story: StoryPageAnswer, onOpenDetails: () -> Unit, isOnB
         val room = Constraints(maxWidth = constraints.maxWidth)
         val fits = hasLargeText() || measurer.measure(together, style, constraints = room).lineCount <= BLURB_LINES
         if (fits) {
-            Text(together, style = style, color = words)
+            Text(together, Modifier.fillMaxWidth(), style = style, color = words)
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
                 val shown = cutAfterWord(story.blurb.trim()) { measurer.measure(it, style, constraints = room).lineCount <= BLURB_LINES }
                 // The limit cuts only a text without spaces.
-                Text(shown, style = style, color = words, maxLines = BLURB_LINES, overflow = TextOverflow.Ellipsis)
+                Text(shown, Modifier.fillMaxWidth(), style = style, color = words, maxLines = BLURB_LINES, overflow = TextOverflow.Ellipsis)
                 Text(withDetails("", details, link), style = GhemotocText.buttonSmall)
             }
         }

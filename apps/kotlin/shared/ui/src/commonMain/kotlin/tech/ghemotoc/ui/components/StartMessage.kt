@@ -15,13 +15,18 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -131,7 +136,8 @@ internal fun RowsUnderMessage(rows: @Composable ColumnScope.() -> Unit) {
 }
 
 /**
- * A page with one message in the middle of the room under the bar. With large text or on a low
+ * A page with one message in the middle of the free room: under the bar at the top, and over the tabs and
+ * the Continue bar at the foot. With large text or on a low
  * window it scrolls instead of being cut, and starts 24 under what is above it.
  *
  * @param isInMargins true where the page around it already keeps the margins, as a PushedPage does.
@@ -158,7 +164,9 @@ fun StartPage(
             Box(Modifier.fillMaxWidth().padding(vertical = GhemotocSpace.section), contentAlignment = Alignment.Center) {
                 if (isInMargins) content() else PageSection(top = GhemotocSpace.none) { content() }
             }
-            Spacer(Modifier.height(LocalBarRoom.current))
+            // What the bars over the page's foot cover isn't room: Apple's tabs float over the page (S1-E16-79).
+            // Android's tabs end the page, and a page that kept clear of the bars itself adds nothing here.
+            Spacer(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)).height(LocalBarRoom.current))
         }
     }
 }

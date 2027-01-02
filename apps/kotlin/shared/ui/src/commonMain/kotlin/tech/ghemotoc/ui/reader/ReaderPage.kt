@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.Dp
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import tech.ghemotoc.data.TimeLeftPlace
 import tech.ghemotoc.ui.notes.NotedPart
@@ -164,6 +165,9 @@ private fun ChapterList(
     var hasGone by rememberSaveable { mutableStateOf(false) }
     if (goesToPlace && saved != null && !hasGone) {
         LaunchedEffect(list) {
+            // The bars get their height a moment after the page opens. Before that the saved line would
+            // land behind the foot, two or three lines too low.
+            snapshotFlow { list.layoutInfo.beforeContentPadding }.first { it > 0 }
             list.goTo(saved, text.length)
             hasGone = true
         }

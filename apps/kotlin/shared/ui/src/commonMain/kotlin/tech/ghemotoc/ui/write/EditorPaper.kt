@@ -64,6 +64,7 @@ import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.RowLook
 import tech.ghemotoc.ui.components.SettingsGroup
+import tech.ghemotoc.ui.components.byItsLetters
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.ownstory.part
@@ -110,7 +111,8 @@ internal fun EditorPaper(
  * @param isWide twice as wide, for a page with two texts side by side.
  * @param margin at both sides; a page of fields has the margin of other forms.
  * @param scroll where the page is scrolled to, for a page that moves by itself.
- * @param content gets the font and size the member reads in, so long texts are as easy on the eyes here.
+ * @param content gets the font and size the member reads in, so long texts are as easy on the eyes
+ *   here. The text starts at the side its first letter asks for.
  */
 @Composable
 internal fun EditorColumn(
@@ -135,7 +137,7 @@ internal fun EditorColumn(
                 .padding(horizontal = margin)
                 .padding(top = GhemotocSpace.small, bottom = GhemotocSpace.belowTyping),
             verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
-        ) { content(readingTextStyle(reading.settings, windowSize()).copy(color = colors.storyInk)) }
+        ) { content(readingTextStyle(reading.settings, windowSize()).byItsLetters().copy(color = colors.storyInk)) }
     }
 }
 
@@ -190,7 +192,7 @@ private class SeenReturns(var count: Int)
 @Composable
 internal fun TitleField(title: String, label: String, onType: (String) -> Unit, languageCode: String? = null) {
     val colors = GhemotocTokens.colors
-    val style = GhemotocText.titlePage.inLanguage(languageCode)
+    val style = GhemotocText.titlePage.byItsLetters().inLanguage(languageCode)
     BasicTextField(
         value = title,
         onValueChange = onType,

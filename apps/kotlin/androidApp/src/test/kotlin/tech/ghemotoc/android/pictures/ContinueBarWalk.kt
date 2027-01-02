@@ -98,6 +98,18 @@ private fun homesCardShowsHowMuchIsRead() = listOf("en", "ar").forEach { languag
     app.close()
 }
 
+/** Where Continue put the last paragraph on screen; "Go back there" has to put it at the same height. */
+private var topAfterContinue: Pair<String, Int>? = null
+
+/** The lowest paragraph that begins on screen, and its height. */
+private fun OpenApp.topOfLastPart(): Pair<String, Int> = nodes
+    .mapNotNull { node ->
+        val words = node.config.getOrNull(SemanticsProperties.Text)?.joinToString("")?.takeIf { it.startsWith("Paragraph") }
+        words?.let { it.substringBefore('.') to node.positionInRoot.y.roundToInt() }
+    }
+    .filter { (_, top) -> top > 0 }
+    .maxBy { (_, top) -> top }
+
 /** A reader who stopped at [STOPPED_AT] percent; [saved] is every place the app saves. */
 private class StoppedReader(private val own: SampleDatabase) : DatabaseCalls by own, TableReads by own {
     val saved = mutableListOf<Int>()
@@ -128,6 +140,7 @@ private fun itOpensTheChapterWhereTheReaderStopped() {
     app.measureParts()
     assertFalse(app.shows(GO_BACK), "Continue asks nothing.")
     app.savePicture("continue-opens-at-the-place")
+    topAfterContinue = app.topOfLastPart()
     app.pauseAndReturn()
     app.waitFor("the place to be saved") { reader.saved.isNotEmpty() }
     assertEquals(listOf(STOPPED_AT), reader.saved.distinct(), "The place moved.")
@@ -146,6 +159,9 @@ private fun theListOfChaptersOffersThePlace() {
     app.savePicture("continue-offer")
     assertEquals(emptyList(), reader.saved, "Opening a chapter saves nothing.")
     app.tapOn(GO_BACK)
+    app.measureParts()
+    app.savePicture("continue-went-back")
+    assertEquals(topAfterContinue, app.topOfLastPart(), "Continue and Go back there stop at different lines.")
     app.pauseAndReturn()
     app.waitFor("the place to be saved") { reader.saved.isNotEmpty() }
     assertEquals(listOf(STOPPED_AT), reader.saved.distinct(), "The place moved.")

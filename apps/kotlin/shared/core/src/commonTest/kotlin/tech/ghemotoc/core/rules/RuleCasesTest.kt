@@ -321,6 +321,21 @@ class RuleCasesTest {
         for (tag in tags("leftToRight")) assertFalse(isRightToLeft(tag), tag)
     }
 
+    @Test
+    fun wordsWithoutALanguageStartWhereTheirFirstLetterAsks() {
+        val cases = casesOf(RuleCases.TEXT_DIRECTION)
+        fun words(name: String) = cases.getValue(name).jsonArray.map { it.jsonPrimitive.content }
+        for (text in words("wordsFromTheRight")) assertTrue(startsRightToLeft(text), text)
+        for (text in words("wordsFromTheLeft")) assertFalse(startsRightToLeft(text), text)
+        for (case in listOf(cases, "keptApart")) assertEquals(text(case, "expected"), keptApart(text(case, "words")), "keptApart $case")
+    }
+
+    @Test
+    fun onlyAlphabetsWithItalicsLean() {
+        for (words in listOf("He waits.", "El așteaptă.", "Он ждёт.", "Περιμένει.", "12", "")) assertTrue(hasItalics(words), words)
+        for (words in listOf("הוא מחכה.", "ينتظر", "वह रुकता है", "เขารอ", "그는 기다린다", "彼は待つ", "他在等")) assertFalse(hasItalics(words), words)
+    }
+
     // Translations ------------------------------------------------------------
 
     @Test

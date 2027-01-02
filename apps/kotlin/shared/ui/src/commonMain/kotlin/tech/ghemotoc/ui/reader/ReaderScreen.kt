@@ -118,7 +118,7 @@ private fun ReaderForChapter(address: ReaderAddress, goesToPlace: Boolean, modif
         reader.returned()
         onPauseOrDispose { reader.leaving() }
     }
-    ReadingPaperPage(modifier) { look ->
+    ReadingPaperPage(modifier.noteTouches(model.minutes)) { look ->
         ReaderBody(onceSettled(state), model, address, goesToPlace, look, onOpen)
         ReaderNoticeLine(reader, Modifier.align(Alignment.BottomCenter))
     }
@@ -190,7 +190,9 @@ private fun OpenChapter(
     val reportPicture = pictureReport(content) { reportedPicture = it }
     val textLook = textLook(look.settings, chapter.story.languageCode, { footnote = it }, reportPicture)
 
-    when (doorOf(chapter)) {
+    val door = doorOf(chapter)
+    if (door == ReaderDoor.OPEN && content.isMember) CountReading(model.minutes)
+    when (door) {
         ReaderDoor.OPEN -> PageWithPanel(beside) {
             ReaderPage(
                 content,
@@ -200,7 +202,10 @@ private fun OpenChapter(
                 actions,
                 look.settings.timeLeft,
                 goesToPlace,
-                reader::movedTo,
+                onMoved = { percent ->
+                    model.minutes.touched()
+                    reader.movedTo(percent)
+                },
             )
         }
         ReaderDoor.NO_TEXT -> Column {

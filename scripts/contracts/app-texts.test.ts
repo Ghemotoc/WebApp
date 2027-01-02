@@ -6,6 +6,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  androidLibraryFiles,
+  androidResourcesFolder,
   appFiles,
   appTextFiles,
   buildAppTextFiles,
@@ -27,6 +29,19 @@ import { isStaffPath, staffFiles } from './staff-texts';
 const root = process.cwd();
 
 describe('app texts', () => {
+  it("puts our own word for closing a window in place of the Android library's", () => {
+    const files = androidLibraryFiles(root, ['en', 'de', 'pt']);
+    const closeIn = (folder: string) =>
+      /name="close_sheet">([^<]*)</.exec(
+        files.get(`${androidResourcesFolder}/${folder}/text_library.xml`) ?? '',
+      )?.[1];
+
+    expect(closeIn('values')).toBe('Close');
+    expect(closeIn('values-de')).toBe('Schließen');
+    // The library has words for Portugal too, which would win over ours for Portuguese.
+    expect(closeIn('values-pt-rPT')).toBe('Fechar');
+  });
+
   it('gives every locale file exactly one list, so a new file never reaches the apps unseen', () => {
     const files = readdirSync(join(root, 'src/locales/en')).map((name) =>
       name.replace(/\.json$/, ''),

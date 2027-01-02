@@ -82,6 +82,13 @@ android {
         }
     }
 
+    // Only the apps' languages stay in the package (S1-E16-39). The libraries bring about 80, among
+    // them a made-up English for testers that could win over the real one. pt-rPT is theirs, for
+    // phones from Portugal. app-languages.test.ts compares this with the list of the apps' languages.
+    androidResources {
+        localeFilters += listOf("en", "ro", "sv", "nb", "da", "de", "fr", "es", "it", "pt", "pt-rPT")
+    }
+
     buildTypes {
         getByName("release") {
             // R8 shrinks and optimises the code, and unused resources are dropped, so the download

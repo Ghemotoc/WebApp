@@ -118,7 +118,8 @@ internal fun FieldBox(
             if (typing.autofill != null) contentType = typing.autofill
         },
         enabled = !isLocked,
-        textStyle = GhemotocText.body.whileTyping().copy(color = if (isLocked) colors.meta else colors.ink),
+        // The box turns while somebody types in Arabic or Hebrew.
+        textStyle = GhemotocText.body.byItsLetters().whileTyping().copy(color = if (isLocked) colors.meta else colors.ink),
         keyboardOptions = typing.keyboard,
         keyboardActions = typing.onKeyboardDone?.let { done -> KeyboardActions { done() } } ?: KeyboardActions.Default,
         singleLine = maxLines == 1,

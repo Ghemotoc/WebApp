@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.TextUnit
+import tech.ghemotoc.core.rules.hasItalics
 import tech.ghemotoc.ui.reader.ChapterPart
 import tech.ghemotoc.ui.reader.LayoutRow
 import tech.ghemotoc.ui.reader.TextRun
@@ -125,7 +126,7 @@ class DrawnText(text: EditorText, layout: WritingLayout, ink: EditorInk, firstNo
             val look = text.looks[start]
             var end = start + 1
             while (end < text.looks.size && text.looks[end] == look) end++
-            if (look != PlainLook) addStyle(styleOf(look, ink), onScreen[start], onScreen[end])
+            if (look != PlainLook) addStyle(styleOf(look, ink, hasItalics(text.text.substring(start, end))), onScreen[start], onScreen[end])
             start = end
         }
     }
@@ -160,20 +161,24 @@ private fun playSpaces(text: EditorText): Map<Int, String> {
     return spaces
 }
 
-private fun styleOf(look: CharacterLook, ink: EditorInk): SpanStyle {
+/** @param canLean false for an alphabet without italics, such as Arabic or Chinese. */
+private fun styleOf(look: CharacterLook, ink: EditorInk, canLean: Boolean): SpanStyle {
     val isHeading = look.kind.isHeading
     val isName = look.kind == ParagraphKind.Name
     return SpanStyle(
         color = colourOf(look, ink),
         fontWeight = if (look.isBold || isHeading || isName) FontWeight.SemiBold else null,
         // Italic inside a quote or a direction stands upright, as in print, so it still shows.
-        fontStyle = if (look.isItalic != (look.kind == ParagraphKind.Quote || look.kind == ParagraphKind.Direction)) FontStyle.Italic else null,
+        fontStyle = if (canLean && look.isItalic != isLeaningKind(look.kind)) FontStyle.Italic else null,
         fontFamily = if (isName) ink.nameFont else null,
         textDecoration = if (look.link != null) TextDecoration.Underline else null,
         baselineShift = if (look.note != null) BaselineShift.Superscript else null,
         fontSize = if (look.note != null) ink.size * NOTE_SIZE else sizeOf(look.kind, ink.size),
     )
 }
+
+/** A quote and a stage direction lean by themselves. */
+private fun isLeaningKind(kind: ParagraphKind): Boolean = kind == ParagraphKind.Quote || kind == ParagraphKind.Direction
 
 private fun colourOf(look: CharacterLook, ink: EditorInk): Color = when {
     look.link != null || look.note != null -> ink.link
