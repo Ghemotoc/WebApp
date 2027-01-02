@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -136,7 +135,7 @@ private fun LineChart(line: FollowersLine.Ready, words: StatsWords) {
         Text(words.followers(last.total), style = GhemotocText.label, color = GhemotocTokens.colors.heading)
         val range = stringResource(line.range.wordsInSentence)
         val name = stringResource(Res.string.yourWriting__dashboard__followers__plotName, range)
-        val colour = MaterialTheme.colorScheme.primary
+        val colour = GhemotocTokens.colors.link
         val heights = followerHeights(line.points.map { it.total })
         // The rows hold the same numbers, so a screen reader needs only the chart's name.
         Canvas(Modifier.fillMaxWidth().height(GhemotocSize.readThroughChart).semantics { contentDescription = name }) {
