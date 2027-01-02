@@ -9,7 +9,6 @@ package tech.ghemotoc.ui.atlas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,7 +22,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.datetime.number
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.data.AtlasChapter
 import tech.ghemotoc.data.AtlasRepository
 import tech.ghemotoc.data.AtlasWorld
 import tech.ghemotoc.data.DataResult
@@ -32,23 +30,22 @@ import tech.ghemotoc.data.Mention
 import tech.ghemotoc.data.PlanVisibility
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.WorldEntry
+import tech.ghemotoc.data.WorldSection
 import tech.ghemotoc.data.map
 import tech.ghemotoc.data.then
 import tech.ghemotoc.ui.components.ChipRow
 import tech.ghemotoc.ui.components.HintLine
-import tech.ghemotoc.ui.components.ListRow
+import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.PickChoice
+import tech.ghemotoc.ui.components.PickRow
 import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.components.WordChip
-import tech.ghemotoc.ui.components.pageRows
-import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.library.MetaText
-import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.pagetext.PageMarkdown
 import tech.ghemotoc.ui.resources.Res
@@ -61,19 +58,15 @@ import tech.ghemotoc.ui.resources.atlas__bible__entry__delete__failed
 import tech.ghemotoc.ui.resources.atlas__bible__entry__delete__keep
 import tech.ghemotoc.ui.resources.atlas__bible__entry__edit
 import tech.ghemotoc.ui.resources.atlas__bible__entry__more
+import tech.ghemotoc.ui.resources.atlas__bible__entry__section
 import tech.ghemotoc.ui.resources.atlas__bible__entry__tags
 import tech.ghemotoc.ui.resources.atlas__bible__entry__tagsHint
 import tech.ghemotoc.ui.resources.atlas__bible__entry__title
 import tech.ghemotoc.ui.resources.atlas__bible__heading
-import tech.ghemotoc.ui.resources.atlas__links__mentionedIn__heading
-import tech.ghemotoc.ui.resources.atlas__links__mentionedIn__loadFailed
 import tech.ghemotoc.ui.resources.atlas__readers__item__entryHint
 import tech.ghemotoc.ui.resources.atlas__readers__item__heading
 import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
-import tech.ghemotoc.ui.resources.atlas__series__join__kind__character
-import tech.ghemotoc.ui.resources.atlas__storyline__timeline__chapter
 import tech.ghemotoc.ui.resources.manageChapters__save
-import tech.ghemotoc.ui.story.chapterTitle
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
@@ -117,7 +110,7 @@ internal fun EntryPage(storySlug: String, entryId: String, modifier: Modifier) {
             ItemGone(model.loader::tryAgain)
         } else {
             EntrySheet(entry, content, storySlug, model)
-            window?.let { OpenWindow(it, entry, model) { window = null } }
+            window?.let { OpenWindow(it, entry, content.world.sections, model) { window = null } }
         }
     }
 }
@@ -146,7 +139,8 @@ private fun EntrySheet(entry: WorldEntry, content: EntryContent, storySlug: Stri
                 }
             }
         }
-        mentionRows(content.mentions, storySlug)
+        // Nothing links to most entries, so the heading stands there only when something does.
+        if (content.mentions?.isEmpty() != true) mentionRows(content.mentions, storySlug, none = null)
         item(key = "readers") {
             PageSection(top = GhemotocSpace.section) {
                 val heading = stringResource(Res.string.atlas__readers__item__heading)
@@ -167,47 +161,21 @@ private fun EntryText(entry: WorldEntry) {
     if (entry.tags.isNotEmpty()) ChipRow { entry.tags.forEach { WordChip(it) } }
 }
 
-/** "Mentioned in", with what links to the entry; nothing when nothing does. */
-private fun LazyListScope.mentionRows(mentions: List<Mention>?, storySlug: String) {
-    if (mentions?.isEmpty() == true) return
-    item(key = "mentions") {
-        PageSection(top = GhemotocSpace.section) {
-            Column {
-                SectionTitle(stringResource(Res.string.atlas__links__mentionedIn__heading))
-                if (mentions == null) HintLine(stringResource(Res.string.atlas__links__mentionedIn__loadFailed))
-            }
-        }
-    }
-    pageRows(mentions.orEmpty(), key = { "${it.kind}-${it.ref}" }) { MentionRow(it, storySlug) }
-}
-
-/** One place that links to the entry; a tap opens it. */
-@Composable
-private fun MentionRow(mention: Mention, storySlug: String) {
-    val navigator = LocalAppNavigator.current
-    val (kind, route) = when (mention.kind) {
-        "character" -> Res.string.atlas__series__join__kind__character to AppRoute.Atlas(storySlug, AtlasPage.Character, mention.ref)
-        "chapter" -> Res.string.atlas__storyline__timeline__chapter to AppRoute.ChapterEditor(mention.ref)
-        else -> Res.string.atlas__bible__heading to AppRoute.Atlas(storySlug, AtlasPage.Entry, mention.ref)
-    }
-    val number = mention.number
-    val name = if (mention.kind == "chapter" && number != null) {
-        chapterTitle(AtlasChapter.NUMBERED, number, mention.title.trim(), isPoetry = false)
-    } else {
-        mention.title
-    }
-    ListRow(name, stringResource(kind), titleLook(), onOpen = { navigator.open(route) })
-}
-
 /** The window the writer opened. */
 @Composable
-private fun OpenWindow(window: EntryWindow, entry: WorldEntry, model: AtlasPageModel<EntryContent>, onClosed: () -> Unit) {
+private fun OpenWindow(
+    window: EntryWindow,
+    entry: WorldEntry,
+    sections: List<WorldSection>,
+    model: AtlasPageModel<EntryContent>,
+    onClosed: () -> Unit,
+) {
     val close = {
         model.failureSeen()
         onClosed()
     }
     when (window) {
-        EntryWindow.Edit -> EditEntryWindow(entry, model, close)
+        EntryWindow.Edit -> EditEntryWindow(entry, sections, model, close)
         EntryWindow.Delete -> DeleteEntryWindow(entry, model, close)
     }
 }
@@ -216,19 +184,21 @@ private fun OpenWindow(window: EntryWindow, entry: WorldEntry, model: AtlasPageM
 fun tagsFrom(typed: String): List<String> =
     typed.split(',').map { it.trim().take(LONGEST_TAG) }.filter { it.isNotEmpty() }.distinct().take(MOST_TAGS)
 
-/** Title, text and tags. */
+/** Title, text, tags and section. */
 @Composable
-private fun EditEntryWindow(entry: WorldEntry, model: AtlasPageModel<EntryContent>, onClose: () -> Unit) {
+private fun EditEntryWindow(entry: WorldEntry, sections: List<WorldSection>, model: AtlasPageModel<EntryContent>, onClose: () -> Unit) {
     val atlas = LocalGhemotocBackend.current.atlas
     val saving by model.saving.collectAsStateWithLifecycle()
     var title by rememberSaveable { mutableStateOf(entry.title) }
     var body by rememberSaveable { mutableStateOf(entry.body) }
     var tags by rememberSaveable { mutableStateOf(entry.tags.joinToString(", ")) }
+    var sectionId by rememberSaveable { mutableStateOf(entry.sectionId) }
     var isMissing by rememberSaveable { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
     val save: () -> Unit = {
         isMissing = title.isBlank()
-        if (isMissing) focus.requestFocus() else model.save({ atlas.saveEntry(entry.id, title.trim(), body, tagsFrom(tags)) }) { onClose() }
+        val typed = entry.copy(title = title.trim(), body = body, tags = tagsFrom(tags), sectionId = sectionId)
+        if (isMissing) focus.requestFocus() else model.save({ atlas.saveEntry(typed) }) { onClose() }
     }
     WindowPage(
         stringResource(Res.string.atlas__bible__entry__edit),
@@ -253,6 +223,8 @@ private fun EditEntryWindow(entry: WorldEntry, model: AtlasPageModel<EntryConten
             onValueChange = { tags = it },
             hint = stringResource(Res.string.atlas__bible__entry__tagsHint),
         )
+        val choices = sections.sortedBy { it.position }.map { PickChoice(it.id, sectionName(it.preset, it.name)) }
+        LastRow { PickRow(stringResource(Res.string.atlas__bible__entry__section), choices, sectionId) { sectionId = it } }
     }
 }
 

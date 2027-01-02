@@ -90,6 +90,7 @@ class ScreenPicturesTest {
         walkThroughReadingDays()
         walkThroughWhatReadersSee()
         walkThroughChangingThePlan()
+        walkThroughShapingThePlan()
         walkThroughAQuoteCard()
         walkOnAHalfOpenPhone()
         reportEverything()

@@ -195,6 +195,22 @@ data class AtlasCounts(
     val readers: Int = 0,
 )
 
-/** One place that names an entry. @property ref the character's or entry's ID, or the chapter's code. */
+/**
+ * One place that names an entry or a character.
+ *
+ * @property ref the item's ID, or the chapter's code.
+ * @property number a chapter's place in the book, when the database says it.
+ * @property chapter the code of the chapter a scene is in, or null.
+ */
 @Serializable
-data class Mention(val kind: String, val ref: String, val title: String = "", val number: Int? = null)
+data class Mention(val kind: String, val ref: String, val title: String = "", val number: Int? = null, val chapter: String? = null)
+
+/** A chapter a character is in. @property isPointOfView true when they tell it; @property isPresent when its plan has them there. */
+@Serializable
+data class ChapterAppearance(
+    val code: String,
+    val position: Int = 0,
+    val title: String = "",
+    @SerialName("is_pov") val isPointOfView: Boolean = false,
+    @SerialName("is_present") val isPresent: Boolean = false,
+)

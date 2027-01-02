@@ -107,7 +107,11 @@ fun walkThroughWhatReadersSee() {
         page("readers-on-world-large", AtlasPage.World).copy(textSize = LARGEST),
     ).forEach { shot ->
         val app = open(ReadersAccount(), shot)
-        app.lookFor("the page ${shot.name}") { app.showsPart(if (shot.language == "de") "Mira" else "see") }
+        app.lookFor("the page ${shot.name}") {
+            // The page grows once the answers are in, so its foot is looked for again.
+            if (shot.isAtFoot) app.scrollToFoot()
+            app.showsPart(if (shot.language == "de") "Mira" else "see")
+        }
         app.savePicture(shot.name)
         app.close()
     }

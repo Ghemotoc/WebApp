@@ -112,6 +112,7 @@ enum class Device(val qualifiers: String) {
 
     /** A whole long page in one picture. */
     TallPhone("w390dp-h2600dp-notnight-xhdpi"),
+    TallPhoneNight("w390dp-h2600dp-night-xhdpi"),
     SmallPhone("w320dp-h640dp-notnight-xhdpi"),
     Tablet("w1024dp-h768dp-notnight-hdpi"),
     TabletNight("w1024dp-h768dp-night-hdpi"),

@@ -1,6 +1,6 @@
 /*
- * A writer's Story Atlas that keeps what is changed, deleted and put back, as the database does (S1-E16-113).
- * Who calls it: ChangePlanWalk.
+ * A writer's Story Atlas that keeps what is changed, deleted and put back, as the database does (S1-E16-113, S1-E16-114).
+ * Who calls it: ChangePlanWalk and ShapePlanWalk.
  * What it calls next: SampleDatabase, for the recorded answers of atlas-pages.json.
  */
 package tech.ghemotoc.android.pictures
@@ -27,6 +27,7 @@ private enum class PlanList(val question: String, val key: String) {
     Acts("story_storyline", "acts"),
     Events("story_storyline", "events"),
     Notes("story_ideas", "items"),
+    Sections("story_bible", "sections"),
 }
 
 /** The writer of the Atlas pictures, whose changes stay. */
@@ -56,6 +57,9 @@ internal class PlanKeeper(private val sample: SampleDatabase = SampleDatabase("a
     /** The events as they are now. */
     suspend fun events(): List<JsonObject> = rows(PlanList.Events)
 
+    /** The sections of the story world as they are now, in their order. */
+    suspend fun sections(): List<JsonObject> = rows(PlanList.Sections).sortedBy { it.word("position").toInt() }
+
     /** What a change does, or null when [name] only asks. */
     private fun changeOf(name: String, args: JsonObject): (suspend () -> JsonObject)? = when (name) {
         "change_character_relationship" -> ({ change(PlanList.Relationships, args.word("relationship_id"), relationshipOf(args)) })
@@ -70,7 +74,24 @@ internal class PlanKeeper(private val sample: SampleDatabase = SampleDatabase("a
         "update_story_idea" -> ({ change(PlanList.Notes, args.word("idea_id"), args.getValue("changes").jsonObject) })
         "delete_story_idea" -> ({ delete(PlanList.Notes, args.word("idea_id"), "idea") })
         "restore_story_idea" -> ({ putBack(PlanList.Notes, args) })
+        "add_bible_section" -> ({ done { inOrder(sections() + newSection(args.word("section_name"))) } })
+        "rename_bible_section" -> ({ change(PlanList.Sections, args.word("section_id"), mapOf("name" to args.getValue("section_name"))) })
+        "move_bible_section" -> ({ done { inOrder(moved(args.word("section_id"), args.word("new_position").toInt())) } })
+        "delete_bible_section" -> ({ delete(PlanList.Sections, args.word("section_id"), "section").also { inOrder(sections()) } })
         else -> null
+    }
+
+    private fun newSection(name: String) =
+        JsonObject(mapOf("id" to JsonPrimitive("new"), "preset" to JsonNull, "name" to JsonPrimitive(name), "position" to JsonPrimitive(0)))
+
+    private suspend fun moved(id: String, position: Int): List<JsonObject> {
+        val section = sections().single { it.word("id") == id }
+        return (sections() - section).toMutableList().apply { add(position - 1, section) }
+    }
+
+    /** Numbers the sections again from 1, as the database does after each change. */
+    private fun inOrder(sections: List<JsonObject>) {
+        changed[PlanList.Sections] = sections.mapIndexed { place, row -> JsonObject(row + ("position" to JsonPrimitive(place + 1))) }
     }
 
     /** A recorded answer with the lists as they are now. */

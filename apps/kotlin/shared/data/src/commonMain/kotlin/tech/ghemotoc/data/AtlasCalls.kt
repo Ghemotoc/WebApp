@@ -43,7 +43,8 @@ private fun <R> readOutcome(said: JsonElement, answer: KSerializer<R>): DataResu
         OK -> readAnswer(said, answer)
         NOT_FOUND -> DataResult.Failure(DataProblem.NotFound)
         NOT_ACTIVE -> DataResult.Failure(DataProblem.NotAllowed)
-        else -> DataResult.Failure(DataProblem.Unknown)
+        // Such as "not_empty": the page that asked knows what it means.
+        else -> DataResult.Failure(DataProblem.Unknown, hint = outcome)
     }
 }
 

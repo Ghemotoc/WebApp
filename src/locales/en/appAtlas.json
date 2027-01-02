@@ -13,6 +13,7 @@
   "onWebsite": "On the website",
   "newAct": "New act",
   "newEvent": "New event",
+  "emptySectionsOnly": "Only empty sections can be deleted.",
   "upToChapter": "Up to chapter {{number}}",
   "actHeading": "Act {{number}}. {{name}}",
   "limit": "One story can’t hold more on the Free plan.",

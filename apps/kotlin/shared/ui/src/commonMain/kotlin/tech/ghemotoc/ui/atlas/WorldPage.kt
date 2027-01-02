@@ -1,8 +1,8 @@
 /*
  * The story world: places, things and rules, section by section (S1-E16-28; boards E27 and E38),
- * with what readers see of each section (S1-E16-106).
+ * with what readers see of each section (S1-E16-106) and the window that manages them (S1-E16-114).
  * Who calls it: AtlasScreen; with a section, for one part of a book of poems.
- * What it calls next: AtlasRepository.world() and addEntry(); ReadersWindow; the page of one entry.
+ * What it calls next: AtlasRepository.world() and addEntry(); ReadersWindow and SectionsWindow; the page of one entry.
  */
 package tech.ghemotoc.ui.atlas
 
@@ -32,7 +32,6 @@ import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.MainButton
-import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PickChoice
@@ -50,12 +49,14 @@ import tech.ghemotoc.ui.resources.appAtlas__titleMissing
 import tech.ghemotoc.ui.resources.atlas__bible__contents__createFailed
 import tech.ghemotoc.ui.resources.atlas__bible__contents__newEntryName
 import tech.ghemotoc.ui.resources.atlas__bible__contents__noEntries
+import tech.ghemotoc.ui.resources.atlas__bible__entry__more
 import tech.ghemotoc.ui.resources.atlas__bible__entry__section
 import tech.ghemotoc.ui.resources.atlas__bible__entry__title
 import tech.ghemotoc.ui.resources.atlas__bible__heading
+import tech.ghemotoc.ui.resources.atlas__bible__sections__heading
 import tech.ghemotoc.ui.resources.atlas__ideas__add__button
 import tech.ghemotoc.ui.resources.atlas__readers__characters__keptPrivate
-import tech.ghemotoc.ui.resources.atlas__readers__item__groupLabel
+import tech.ghemotoc.ui.resources.atlas__readers__item__heading
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -74,6 +75,7 @@ internal fun WorldPage(storySlug: String, sectionId: String?, modifier: Modifier
     val model = viewModel(key = "atlas-world-$storySlug") { AtlasPageModel(backend) { readWorld(backend, storySlug) } }
     val state by model.loader.state.collectAsStateWithLifecycle()
     var isAdding by rememberSaveable { mutableStateOf(false) }
+    var isManaging by rememberSaveable { mutableStateOf(false) }
     var openSectionId by rememberSaveable { mutableStateOf<String?>(null) }
     val heading = stringResource(Res.string.atlas__bible__heading)
     val only = (state as? ScreenState.Ready)?.value?.world?.sections?.firstOrNull { it.id == sectionId }
@@ -85,9 +87,11 @@ internal fun WorldPage(storySlug: String, sectionId: String?, modifier: Modifier
         heading,
         modifier,
         buttons = {
-            // One section has no heading of its own, so its choices stand in the bar.
-            if (only != null) BarDots(title) { openSectionId = only.id }
             IconButton(GhemotocIcons.Plus, add, onClick = { isAdding = true })
+            val manage = stringResource(Res.string.atlas__bible__sections__heading) to { isManaging = true }
+            // One section has no heading of its own, so its choices stand in the bar.
+            val readers = only?.let { stringResource(Res.string.atlas__readers__item__heading) to { openSectionId = it.id } }
+            ItemMenu(stringResource(Res.string.atlas__bible__entry__more, title), listOfNotNull(readers, manage))
         },
     ) { content ->
         val world = content.world
@@ -99,6 +103,17 @@ internal fun WorldPage(storySlug: String, sectionId: String?, modifier: Modifier
             PageList { filled.forEach { section -> entriesOf(section, content, storySlug, onChoose = { openSectionId = section.id }.takeIf { only == null }) } }
         }
         if (isAdding && shown.isNotEmpty()) NewEntryWindow(shown, storySlug, model, onClose = { isAdding = false })
+        if (isManaging) {
+            SectionsWindow(
+                content,
+                model,
+                onReaders = {
+                    isManaging = false
+                    openSectionId = it
+                },
+                onClose = { isManaging = false },
+            )
+        }
         world.sections.firstOrNull { it.id == openSectionId }?.let { section ->
             val name = sectionName(section.preset, section.name)
             ReadersWindow(PlanItem(section.id, storySlug), name, content.visibility, model, canWait = false) {
@@ -108,10 +123,6 @@ internal fun WorldPage(storySlug: String, sectionId: String?, modifier: Modifier
         }
     }
 }
-
-/** The three dots in the bar, where the bar itself keeps them at its edge. */
-@Composable
-private fun BarDots(name: String, onChoose: () -> Unit) = MoreOptionsButton(stringResource(Res.string.atlas__readers__item__groupLabel, name), onChoose)
 
 /** A section's name with its three dots, and "Kept private" under it when readers never see it. */
 @Composable

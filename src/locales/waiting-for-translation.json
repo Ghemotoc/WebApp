@@ -6,6 +6,7 @@
     "manuscriptImport:review.keepLines",
     "manuscriptImport:review.keepLinesHint",
     "manuscriptImport:review.pdfNote",
+    "appAtlas:emptySectionsOnly",
     "appReader:lookUpWord",
     "appSettings:showOnlineHint",
     "appWrite:writingDaysHint",

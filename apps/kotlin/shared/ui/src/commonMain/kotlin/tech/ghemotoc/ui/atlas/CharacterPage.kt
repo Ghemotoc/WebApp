@@ -3,7 +3,7 @@
  * (S1-E16-28; boards E23 and E24), with their picture and the writer's own details (S1-E16-41). A
  * relationship can be changed, colored and deleted from its dots (S1-E16-113).
  * Who calls it: AtlasScreen.
- * What it calls next: AtlasRepository and AtlasChangeRepository; CharacterGroups, CharacterPictureWindow,
+ * What it calls next: AtlasRepository and AtlasChangeRepository; PlaceRows, CharacterGroups, CharacterPictureWindow,
  * CharacterDetailsWindow, RelationshipWindow, RelationshipColors and ReaderWindows.
  */
 package tech.ghemotoc.ui.atlas
@@ -18,10 +18,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.AtlasCast
 import tech.ghemotoc.data.AtlasCharacter
 import tech.ghemotoc.data.AtlasRelationship
+import tech.ghemotoc.data.ChapterAppearance
+import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.Mention
 import tech.ghemotoc.data.PlanVisibility
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.categoryOf
@@ -54,6 +60,7 @@ import tech.ghemotoc.ui.resources.atlas__connections__list__failed
 import tech.ghemotoc.ui.resources.atlas__connections__list__none
 import tech.ghemotoc.ui.resources.atlas__fieldsSection__heading
 import tech.ghemotoc.ui.resources.atlas__ideas__add__button
+import tech.ghemotoc.ui.resources.atlas__links__mentionedIn__none
 import tech.ghemotoc.ui.resources.atlas__readers__item__characterHint
 import tech.ghemotoc.ui.resources.atlas__readers__item__heading
 import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
@@ -61,8 +68,31 @@ import tech.ghemotoc.ui.resources.manageChapters__rename
 import tech.ghemotoc.ui.resources.manageChapters__save
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
-/** What the page shows. @property visibility what readers see of the story. */
-internal data class CharacterContent(val cast: AtlasCast, val visibility: PlanVisibility)
+/**
+ * What the page shows.
+ *
+ * @property visibility what readers see of the story.
+ * @property appearances the chapters whose plan has the character, or null when that couldn't be read.
+ * @property mentions what links to the character, or null when that couldn't be read.
+ */
+internal data class CharacterContent(
+    val cast: AtlasCast,
+    val visibility: PlanVisibility,
+    val appearances: List<ChapterAppearance>?,
+    val mentions: List<Mention>?,
+)
+
+/** Reads the page's four answers at the same time. The last two are extra: without them the sheet still shows. */
+private suspend fun readCharacter(backend: GhemotocBackend, storySlug: String, characterId: String): DataResult<CharacterContent> = coroutineScope {
+    val visibility = async { backend.readerView.visibility(storySlug) }
+    val appearances = async { backend.atlas.appearancesOf(storySlug, characterId) }
+    val mentions = async { backend.atlas.mentionsOfCharacter(storySlug, characterId) }
+    backend.atlas.cast(storySlug).then { cast ->
+        visibility.await().map { seen ->
+            CharacterContent(cast, seen, (appearances.await() as? DataResult.Success)?.value, (mentions.await() as? DataResult.Success)?.value)
+        }
+    }
+}
 
 /** The window that is open. */
 private enum class CharacterWindow { Rename, Picture, Details, Delete, Group, Relationship, Change, Color, Readers }
@@ -72,9 +102,7 @@ private enum class CharacterWindow { Rename, Picture, Details, Delete, Group, Re
 internal fun CharacterPage(storySlug: String, characterId: String, modifier: Modifier) {
     val backend = LocalGhemotocBackend.current
     val model = viewModel(key = "atlas-character-$characterId") {
-        AtlasPageModel(backend) {
-            backend.atlas.cast(storySlug).then { cast -> backend.readerView.visibility(storySlug).map { CharacterContent(cast, it) } }
-        }
+        AtlasPageModel(backend) { readCharacter(backend, storySlug, characterId) }
     }
     val state by model.loader.state.collectAsStateWithLifecycle()
     val saving by model.saving.collectAsStateWithLifecycle()
@@ -124,6 +152,8 @@ private fun CharacterSheet(
             item(key = group.place.key) { GroupOnSheet(group, character) { onOpen(CharacterWindow.Group, group.place.key) } }
         }
         relationshipRows(character, content, model, onOpen)
+        appearanceRows(content.appearances)
+        mentionRows(content.mentions, content.cast.story.slug, Res.string.atlas__links__mentionedIn__none)
         item(key = "readers") {
             PageSection(top = GhemotocSpace.section) {
                 val heading = stringResource(Res.string.atlas__readers__item__heading)

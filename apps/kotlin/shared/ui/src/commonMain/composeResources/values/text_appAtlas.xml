@@ -8,6 +8,7 @@
     <string name="appAtlas__onWebsite">On the website</string>
     <string name="appAtlas__newAct">New act</string>
     <string name="appAtlas__newEvent">New event</string>
+    <string name="appAtlas__emptySectionsOnly">Only empty sections can be deleted.</string>
     <!-- %1 = number -->
     <string name="appAtlas__upToChapter">Up to chapter %1$s</string>
     <!-- %1 = number, %2 = name -->

@@ -43,6 +43,19 @@ class AtlasChangeRepositoryTest {
     }
 
     @Test
+    fun aSectionWithEntriesSaysSoInsteadOfGoing() = runTest {
+        val answer = AtlasChangeRepository(FakeDatabaseCalls("""{"outcome":"not_empty"}""")).deleteSection("s1")
+        assertEquals("not_empty", (answer as DataResult.Failure).hint)
+    }
+
+    @Test
+    fun whereACharacterAppearsIsReadWithTheirPartInIt() = runTest {
+        val answer = """{"outcome":"ok","chapters":[{"code":"ch1","position":1,"title":"Block C","is_pov":true,"is_present":false}]}"""
+        val chapters = (AtlasRepository(FakeDatabaseCalls(answer)).appearancesOf("stairwell", "c1") as DataResult.Success).value
+        assertEquals(ChapterAppearance("ch1", 1, "Block C", isPointOfView = true, isPresent = false), chapters.single())
+    }
+
+    @Test
     fun aCategoryHasTheWritersColorOrItsUsualOne() {
         assertEquals("family", categoryOf("parent_of"))
         assertEquals("green", swatchOf("family", mapOf("family" to "green")))

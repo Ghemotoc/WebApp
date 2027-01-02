@@ -1976,6 +1976,61 @@
       }
     ]
   },
+  "character_appearances {\"character_id\":\"c1\",\"in_story_slug\":\"sample-5\"}": {
+    "outcome": "ok",
+    "chapters": [
+      {
+        "code": "smp00501",
+        "position": 1,
+        "title": "The first Thursday",
+        "is_pov": true,
+        "is_present": true
+      },
+      {
+        "code": "smp00503",
+        "position": 3,
+        "title": "",
+        "is_pov": false,
+        "is_present": true
+      },
+      {
+        "code": "smp00504",
+        "position": 4,
+        "title": "Forty lamps",
+        "is_pov": true,
+        "is_present": false
+      }
+    ]
+  },
+  "character_mentions {\"character_id\":\"c1\",\"in_story_slug\":\"sample-5\"}": {
+    "outcome": "ok",
+    "items": [
+      {
+        "kind": "character",
+        "ref": "c2",
+        "title": "Anton Dalca",
+        "chapter": null
+      },
+      {
+        "kind": "entry",
+        "ref": "e2",
+        "title": "Fourth floor",
+        "chapter": null
+      },
+      {
+        "kind": "scene",
+        "ref": "x1",
+        "title": "Between floors",
+        "chapter": "smp00504"
+      },
+      {
+        "kind": "idea",
+        "ref": "n2",
+        "title": "The lift stops wherever somebody has lied.",
+        "chapter": null
+      }
+    ]
+  },
   "story_cast {\"story_slug\":\"sample-5\"}": {
     "outcome": "ok",
     "story": {
