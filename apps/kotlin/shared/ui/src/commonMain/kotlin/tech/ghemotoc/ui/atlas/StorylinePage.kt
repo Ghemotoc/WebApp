@@ -1,7 +1,7 @@
 /*
  * The chapters of a story act by act, or the poems of a book in order (S1-E16-28; board E28).
  * Who calls it: AtlasScreen.
- * What it calls next: AtlasRepository.storyline() and addAct(); ChapterPlanWindow.
+ * What it calls next: AtlasRepository.storyline(); ActWindows and ChapterPlanWindow.
  *
  * Moving a chapter is not here: the story's own page has it, with the question before a published
  * chapter changes its number.
@@ -9,7 +9,6 @@
 package tech.ghemotoc.ui.atlas
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,13 +21,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ActChapters
-import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.AtlasChapter
+import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.data.StoryAct
 import tech.ghemotoc.data.Storyline
 import tech.ghemotoc.data.chapterNumbers
 import tech.ghemotoc.data.chaptersByAct
 import tech.ghemotoc.data.map
 import tech.ghemotoc.data.then
+import tech.ghemotoc.ui.components.HeadingWithLink
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.ListRow
@@ -46,20 +47,16 @@ import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appAtlas__newAct
 import tech.ghemotoc.ui.resources.atlas__nav__orderOfPoems
-import tech.ghemotoc.ui.resources.atlas__storyline__board__acts__addFailed
-import tech.ghemotoc.ui.resources.atlas__storyline__board__acts__addSubmit
-import tech.ghemotoc.ui.resources.atlas__storyline__board__acts__name
-import tech.ghemotoc.ui.resources.atlas__storyline__board__acts__nameRequired
-import tech.ghemotoc.ui.resources.atlas__storyline__board__acts__nameTaken
-import tech.ghemotoc.ui.resources.atlas__storyline__board__acts__tooMany
+import tech.ghemotoc.ui.resources.atlas__storyline__board__acts__editNamed
 import tech.ghemotoc.ui.resources.atlas__storyline__board__empty
 import tech.ghemotoc.ui.resources.atlas__storyline__board__noAct
 import tech.ghemotoc.ui.resources.atlas__storyline__heading
+import tech.ghemotoc.ui.resources.atlas__storyline__timeline__edit
 import tech.ghemotoc.ui.story.isPoetry
 import tech.ghemotoc.ui.theme.GhemotocIcons
 
 /** What the page shows. @property isPoetry true when each chapter is a poem. */
-private data class StorylineContent(val storyline: Storyline, val isPoetry: Boolean)
+internal data class StorylineContent(val storyline: Storyline, val isPoetry: Boolean)
 
 /** The page. */
 @Composable
@@ -74,6 +71,7 @@ internal fun StorylinePage(storySlug: String, modifier: Modifier) {
     }
     val state by model.loader.state.collectAsStateWithLifecycle()
     var isAdding by rememberSaveable { mutableStateOf(false) }
+    var editedActId by rememberSaveable { mutableStateOf<String?>(null) }
     var planned by remember { mutableStateOf<AtlasChapter?>(null) }
     val isPoetry = (state as? ScreenState.Ready)?.value?.isPoetry == true
     val title = stringResource(if (isPoetry) Res.string.atlas__nav__orderOfPoems else Res.string.atlas__storyline__heading)
@@ -89,9 +87,12 @@ internal fun StorylinePage(storySlug: String, modifier: Modifier) {
             StartPage { StartMessage(stringResource(Res.string.atlas__storyline__board__empty)) }
         } else {
             val numbers = chapterNumbers(content.storyline.chapters)
-            PageList { parts.forEachIndexed { place, part -> actPart(place + 1, part, parts.size > 1, numbers, content.isPoetry) { planned = it } } }
+            PageList { parts.forEachIndexed { place, part -> actPart(place + 1, part, parts.size > 1, numbers, content.isPoetry, { editedActId = it.id }) { planned = it } } }
         }
         if (isAdding) NewActWindow(storySlug, model, onClose = { isAdding = false })
+        parts.indexOfFirst { it.act != null && it.act?.id == editedActId }.takeIf { it >= 0 }?.let { place ->
+            EditActWindow(storySlug, place + 1, parts[place], model) { editedActId = null }
+        }
         planned?.let { chapter ->
             val number = if (content.isPoetry) null else planNumber(chapter.kind, chapterNumbers(content.storyline.chapters)[chapter.code] ?: chapter.position)
             ChapterPlanWindow(PlanOf(chapter.code, storySlug, number), isInAtlas = true) {
@@ -106,6 +107,7 @@ internal fun StorylinePage(storySlug: String, modifier: Modifier) {
 /**
  * One act and its chapters.
  *
+ * @param onEditAct "Edit" beside the act's name.
  * @param onOpen a chapter was tapped; its plan opens, as on the website's board (board X24).
  * @param hasActs true when the story has more than one part, so chapters in no act need a heading too.
  */
@@ -115,6 +117,7 @@ private fun LazyListScope.actPart(
     hasActs: Boolean,
     numbers: Map<String, Int>,
     isPoetry: Boolean,
+    onEditAct: (StoryAct) -> Unit,
     onOpen: (AtlasChapter) -> Unit,
 ) {
     val act = part.act
@@ -122,7 +125,7 @@ private fun LazyListScope.actPart(
         item(key = act?.id ?: "no-act") {
             PageSection {
                 Column {
-                    SectionTitle(if (act == null) stringResource(Res.string.atlas__storyline__board__noAct) else actHeading(number, act.name))
+                    if (act == null) SectionTitle(stringResource(Res.string.atlas__storyline__board__noAct)) else ActTitle(actHeading(number, act.name)) { onEditAct(act) }
                     if (part.chapters.isEmpty()) HintLine(stringResource(Res.string.atlas__storyline__board__empty))
                 }
             }
@@ -139,32 +142,11 @@ private fun LazyListScope.actPart(
     }
 }
 
-/** Asks for the name of a new act, which goes after the last one. */
+/** The act's name with "Edit" at its end. */
 @Composable
-private fun NewActWindow(storySlug: String, model: AtlasPageModel<StorylineContent>, onClose: () -> Unit) {
-    val atlas = LocalGhemotocBackend.current.atlas
-    val saving by model.saving.collectAsStateWithLifecycle()
-    val close = {
-        model.failureSeen()
-        onClose()
-    }
-    val usual = when (saving.failure?.hint) {
-        "name_taken" -> Res.string.atlas__storyline__board__acts__nameTaken
-        "too_many_acts" -> Res.string.atlas__storyline__board__acts__tooMany
-        else -> Res.string.atlas__storyline__board__acts__addFailed
-    }
-    NameWindow(
-        NameWords(
-            stringResource(Res.string.appAtlas__newAct),
-            stringResource(Res.string.atlas__storyline__board__acts__name),
-            stringResource(Res.string.atlas__storyline__board__acts__addSubmit),
-            stringResource(Res.string.atlas__storyline__board__acts__nameRequired),
-        ),
-        start = "",
-        LONGEST_NAME,
-        saving,
-        failureWords(saving.failure, usual),
-        onSave = { name -> model.save({ atlas.addAct(storySlug, name) }) { close() } },
-        onClose = close,
-    )
-}
+private fun ActTitle(name: String, onEdit: () -> Unit) = HeadingWithLink(
+    name,
+    stringResource(Res.string.atlas__storyline__timeline__edit),
+    spoken = stringResource(Res.string.atlas__storyline__board__acts__editNamed, name),
+    onOpen = onEdit,
+)

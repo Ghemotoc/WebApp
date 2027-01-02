@@ -10,9 +10,6 @@
     <string name="appAtlas__newEvent">Nuovo evento</string>
     <!-- %1 = number -->
     <string name="appAtlas__upToChapter">Fino al capitolo %1$s</string>
-    <string name="appAtlas__eventFailed">L’evento non è stato eliminato. Riprova.</string>
-    <!-- %1 = title -->
-    <string name="appAtlas__deleteEvent">Eliminare “%1$s”? Non si può annullare.</string>
     <!-- %1 = number, %2 = name -->
     <string name="appAtlas__actHeading">Atto %1$s. %2$s</string>
     <string name="appAtlas__limit">Con il piano Gratis una storia non può contenerne di più.</string>

@@ -14,8 +14,6 @@
   "newAct": "New act",
   "newEvent": "New event",
   "upToChapter": "Up to chapter {{number}}",
-  "eventFailed": "The event wasn’t deleted. Try again.",
-  "deleteEvent": "Delete “{{title}}”? This can’t be undone.",
   "actHeading": "Act {{number}}. {{name}}",
   "limit": "One story can’t hold more on the Free plan.",
   "person": "Person",

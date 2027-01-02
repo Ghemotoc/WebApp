@@ -46,9 +46,10 @@ private fun choiceLook(isLocked: Boolean = false) = RowLook(
  * One of a few choices. A screen uses ChoiceRows, which also tells screen readers they belong together.
  *
  * @param hint what the choice means, under its name.
+ * @param sample what it looks like, at the row's end, such as a color.
  */
 @Composable
-fun ChoiceRow(text: String, isPicked: Boolean, hint: String? = null, onPick: () -> Unit) {
+fun ChoiceRow(text: String, isPicked: Boolean, hint: String? = null, sample: @Composable () -> Unit = {}, onPick: () -> Unit) {
     ListRow(
         text,
         line = hint,
@@ -56,6 +57,7 @@ fun ChoiceRow(text: String, isPicked: Boolean, hint: String? = null, onPick: () 
         onOpen = null,
         modifier = Modifier.selectable(selected = isPicked, role = Role.RadioButton, onClick = onPick),
         before = { PickMark(isPicked) },
+        after = sample,
     )
 }
 
@@ -65,6 +67,7 @@ fun ChoiceRow(text: String, isPicked: Boolean, hint: String? = null, onPick: () 
  * @param picked the one in use, or null before there is one.
  * @param nameOf the words for a choice.
  * @param hintOf what a choice means, or null.
+ * @param sampleOf what a choice looks like, at the row's end.
  */
 @Composable
 fun <Choice> ChoiceRows(
@@ -72,12 +75,13 @@ fun <Choice> ChoiceRows(
     picked: Choice?,
     nameOf: @Composable (Choice) -> String,
     hintOf: @Composable (Choice) -> String? = { null },
+    sampleOf: @Composable (Choice) -> Unit = {},
     onPick: (Choice) -> Unit,
 ) {
     Column(Modifier.selectableGroup()) {
         choices.forEachIndexed { place, choice ->
             RowInGroup(isLast = place == choices.lastIndex) {
-                ChoiceRow(nameOf(choice), isPicked = choice == picked, hintOf(choice)) { onPick(choice) }
+                ChoiceRow(nameOf(choice), isPicked = choice == picked, hintOf(choice), { sampleOf(choice) }) { onPick(choice) }
             }
         }
     }
@@ -105,9 +109,10 @@ fun SwitchRow(text: String, hint: String?, isOn: Boolean, onChange: (Boolean) ->
  * One thing to tick off, such as a note (board E31).
  *
  * @param line what stands under the words, or null.
+ * @param after what stands at the row's end, such as the dots.
  */
 @Composable
-fun CheckRow(text: String, line: String?, isTicked: Boolean, onTick: (Boolean) -> Unit) {
+fun CheckRow(text: String, line: String?, isTicked: Boolean, after: @Composable () -> Unit = {}, onTick: (Boolean) -> Unit) {
     ListRow(
         text,
         line = line,
@@ -115,6 +120,7 @@ fun CheckRow(text: String, line: String?, isTicked: Boolean, onTick: (Boolean) -
         onOpen = null,
         modifier = Modifier.toggleable(value = isTicked, role = Role.Checkbox, onValueChange = onTick),
         before = { TickMark(isTicked) },
+        after = after,
     )
 }
 

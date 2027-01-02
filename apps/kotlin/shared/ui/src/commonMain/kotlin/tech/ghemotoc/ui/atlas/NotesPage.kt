@@ -1,7 +1,8 @@
 /*
- * Questions and ideas: what the writer wants to remember about the story (S1-E16-28; board E31).
+ * Questions and ideas: what the writer wants to remember about the story (S1-E16-28; board E31). The
+ * dots of a note change it or delete it with Undo (S1-E16-113).
  * Who calls it: AtlasScreen.
- * What it calls next: AtlasRepository.notes(), addNote() and tickNote().
+ * What it calls next: AtlasRepository.notes(), addNote() and tickNote(); AtlasChangeRepository; NoteWindow.
  */
 package tech.ghemotoc.ui.atlas
 
@@ -17,10 +18,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.StoryNote
 import tech.ghemotoc.ui.components.BottomBar
 import tech.ghemotoc.ui.components.CheckRow
+import tech.ghemotoc.ui.components.FACT_DOT
 import tech.ghemotoc.ui.components.FieldBox
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.PageList
@@ -36,7 +39,10 @@ import tech.ghemotoc.ui.resources.atlas__ideas__add__button
 import tech.ghemotoc.ui.resources.atlas__ideas__add__empty
 import tech.ghemotoc.ui.resources.atlas__ideas__add__failed
 import tech.ghemotoc.ui.resources.atlas__ideas__add__line
+import tech.ghemotoc.ui.resources.atlas__ideas__delete
+import tech.ghemotoc.ui.resources.atlas__ideas__deleteFailed
 import tech.ghemotoc.ui.resources.atlas__ideas__doneHeading
+import tech.ghemotoc.ui.resources.atlas__ideas__edit
 import tech.ghemotoc.ui.resources.atlas__ideas__empty__done
 import tech.ghemotoc.ui.resources.atlas__ideas__empty__open
 import tech.ghemotoc.ui.resources.atlas__ideas__heading
@@ -44,6 +50,8 @@ import tech.ghemotoc.ui.resources.atlas__ideas__kinds__decision
 import tech.ghemotoc.ui.resources.atlas__ideas__kinds__idea
 import tech.ghemotoc.ui.resources.atlas__ideas__kinds__question
 import tech.ghemotoc.ui.resources.atlas__ideas__kinds__todo
+import tech.ghemotoc.ui.resources.atlas__ideas__moreNamed
+import tech.ghemotoc.ui.resources.atlas__ideas__removed
 import tech.ghemotoc.ui.resources.atlas__ideas__tickFailed
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
@@ -51,6 +59,9 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 
 private const val QUESTION = "question"
 private const val IDEA = "idea"
+
+/** The kinds a note can have, in the website's order. */
+internal val noteKinds: List<String> = listOf(QUESTION, IDEA, "todo", "decision")
 
 /** The kind of a new note: the page has one field, and a question ends with a question mark. */
 fun kindOfNew(note: String): String = if (note.trimEnd().endsWith('?')) QUESTION else IDEA
@@ -62,23 +73,29 @@ internal fun NotesPage(storySlug: String, modifier: Modifier) {
     val model = viewModel(key = "atlas-notes-$storySlug") { AtlasPageModel(backend) { backend.atlas.notes(storySlug) } }
     val saving by model.saving.collectAsStateWithLifecycle()
     var isShowingDone by rememberSaveable { mutableStateOf(false) }
-    // Which of the two changes failed: a tick is told over the page, a new note under its field.
-    var isTicking by rememberSaveable { mutableStateOf(false) }
+    var editedId by rememberSaveable { mutableStateOf<String?>(null) }
+    // Which change failed: a tick and a deletion are told over the page, a new note under its field.
+    var onPage by rememberSaveable { mutableStateOf<NoteChange?>(null) }
     val title = stringResource(Res.string.atlas__ideas__heading)
     val tick = { note: StoryNote, isDone: Boolean ->
-        isTicking = true
+        onPage = NoteChange.Tick
         model.save({ backend.atlas.tickNote(note.id, isDone) })
+    }
+    val delete = { note: StoryNote ->
+        onPage = NoteChange.Delete
+        val changes = backend.atlasChanges
+        model.saveWithUndo(Res.string.atlas__ideas__removed, { changes.deleteNote(note.id) }, { changes.restoreNote(storySlug, it) })
     }
     AtlasFrame(
         model,
         title,
         title,
         modifier,
-        notice = failureWords(saving.failure, Res.string.atlas__ideas__tickFailed).takeIf { isTicking },
+        notice = onPage?.let { failureWords(saving.failure, it.failed) }.takeIf { editedId == null },
         foot = {
-            val problem = failureWords(saving.failure, Res.string.atlas__ideas__add__failed).takeUnless { isTicking }
+            val problem = failureWords(saving.failure, Res.string.atlas__ideas__add__failed).takeIf { onPage == null && editedId == null }
             NewNoteBar(saving, problem) { words, onSaved ->
-                isTicking = false
+                onPage = null
                 model.save({ backend.atlas.addNote(storySlug, kindOfNew(words), words) }) {
                     // The new note is open, so that is the list to look at.
                     isShowingDone = false
@@ -92,11 +109,32 @@ internal fun NotesPage(storySlug: String, modifier: Modifier) {
             item(key = "tabs") { PageSection { NoteTabs(isShowingDone) { isShowingDone = it } } }
             if (shown.isEmpty()) item(key = "none") { NoNotes(isShowingDone) }
             pageRows(shown, key = { it.id }) { note ->
-                CheckRow(withoutLinkMarks(note.body), noteKindName(note.kind), isTicked = isShowingDone) { tick(note, it) }
+                CheckRow(withoutLinkMarks(note.body), noteLine(note), isTicked = isShowingDone, after = { NoteMenu(note, { editedId = note.id }) { delete(note) } }) {
+                    tick(note, it)
+                }
             }
         }
+        notes.items.firstOrNull { it.id == editedId }?.let { note -> NoteWindow(note, model) { editedId = null } }
     }
 }
+
+/** A change that the page itself tells about. @property failed the words when it doesn't save. */
+private enum class NoteChange(val failed: StringResource) {
+    Tick(Res.string.atlas__ideas__tickFailed),
+    Delete(Res.string.atlas__ideas__deleteFailed),
+}
+
+/** "Edit" and "Delete". */
+@Composable
+private fun NoteMenu(note: StoryNote, onEdit: () -> Unit, onDelete: () -> Unit) {
+    val lines = listOf(stringResource(Res.string.atlas__ideas__edit) to onEdit, stringResource(Res.string.atlas__ideas__delete) to onDelete)
+    AtBarEdge { ItemMenu(stringResource(Res.string.atlas__ideas__moreNamed, withoutLinkMarks(note.body)), lines) }
+}
+
+/** "Question", and after it what came of the note. */
+@Composable
+private fun noteLine(note: StoryNote): String =
+    listOfNotNull(noteKindName(note.kind), withoutLinkMarks(note.outcome).ifBlank { null }).joinToString(FACT_DOT)
 
 /** Open and Done. */
 @Composable
@@ -112,7 +150,7 @@ private fun NoNotes(isShowingDone: Boolean) = PageSection {
 
 /** "Question"; null for a kind this version doesn't know. */
 @Composable
-private fun noteKindName(kind: String): String? = when (kind) {
+internal fun noteKindName(kind: String): String? = when (kind) {
     QUESTION -> stringResource(Res.string.atlas__ideas__kinds__question)
     IDEA -> stringResource(Res.string.atlas__ideas__kinds__idea)
     "todo" -> stringResource(Res.string.atlas__ideas__kinds__todo)

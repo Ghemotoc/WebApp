@@ -1,11 +1,10 @@
 /*
  * What happens in the story, in the order of its own time (S1-E16-28; board E29).
  * Who calls it: AtlasScreen.
- * What it calls next: AtlasRepository; timelineOf() for the order; NewEventWindow.
+ * What it calls next: AtlasRepository; timelineOf() for the order; EventWindows.
  */
 package tech.ghemotoc.ui.atlas
 
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,29 +28,20 @@ import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageList
-import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StartPage
-import tech.ghemotoc.ui.components.WindowPage
-import tech.ghemotoc.ui.components.WindowText
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
-import tech.ghemotoc.ui.library.MetaText
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appAtlas__deleteEvent
-import tech.ghemotoc.ui.resources.appAtlas__eventFailed
 import tech.ghemotoc.ui.resources.appAtlas__newEvent
 import tech.ghemotoc.ui.resources.atlas__publicPlan__timeline__none
-import tech.ghemotoc.ui.resources.atlas__readers__item__heading
-import tech.ghemotoc.ui.resources.atlas__readers__item__saveFailed
 import tech.ghemotoc.ui.resources.atlas__storyline__timeline__chapter
-import tech.ghemotoc.ui.resources.atlas__storyline__timeline__delete
+import tech.ghemotoc.ui.resources.atlas__storyline__timeline__deleteFailed
 import tech.ghemotoc.ui.resources.atlas__storyline__timeline__heading
-import tech.ghemotoc.ui.resources.manageChapters__cancel
 import tech.ghemotoc.ui.theme.GhemotocIcons
 
 /** What the page shows. @property visibility what readers see of the story. */
@@ -68,6 +58,7 @@ private suspend fun readTimeline(backend: GhemotocBackend, storySlug: String): D
 internal fun TimelinePage(storySlug: String, modifier: Modifier) {
     val backend = LocalGhemotocBackend.current
     val model = viewModel(key = "atlas-timeline-$storySlug") { AtlasPageModel(backend) { readTimeline(backend, storySlug) } }
+    val saving by model.saving.collectAsStateWithLifecycle()
     var isAdding by rememberSaveable { mutableStateOf(false) }
     var openEventId by rememberSaveable { mutableStateOf<String?>(null) }
     val title = stringResource(Res.string.atlas__storyline__timeline__heading)
@@ -77,6 +68,7 @@ internal fun TimelinePage(storySlug: String, modifier: Modifier) {
         title,
         title,
         modifier,
+        notice = failureWords(saving.failure, Res.string.atlas__storyline__timeline__deleteFailed).takeIf { !isAdding && openEventId == null },
         buttons = { IconButton(GhemotocIcons.Plus, add, onClick = { isAdding = true }) },
     ) { content ->
         val storyline = content.storyline
@@ -87,7 +79,7 @@ internal fun TimelinePage(storySlug: String, modifier: Modifier) {
             val numbers = chapterNumbers(storyline.chapters)
             PageList { pageRows(items, key = ::keyOf) { TimelineRow(it, numbers) { event -> openEventId = event.id } } }
         }
-        if (isAdding) NewEventWindow(storySlug, model, onClose = { isAdding = false })
+        if (isAdding) EventFormWindow(storySlug, event = null, model, onClose = { isAdding = false })
         storyline.events.firstOrNull { it.id == openEventId }?.let { event -> EventWindow(event, content.visibility, storySlug, model) { openEventId = null } }
     }
 }
@@ -131,46 +123,3 @@ internal fun MomentRow(
     end = date.trim().ifEmpty { null }?.let { RowEnd(it) },
     after = after,
 )
-
-/** One event in full: what readers see of it, and the way to delete it, which asks first. */
-@Composable
-private fun EventWindow(
-    event: StoryEvent,
-    visibility: PlanVisibility,
-    storySlug: String,
-    model: AtlasPageModel<TimelineContent>,
-    onClosed: () -> Unit,
-) {
-    val atlas = LocalGhemotocBackend.current.atlas
-    val saving by model.saving.collectAsStateWithLifecycle()
-    var isAsking by rememberSaveable { mutableStateOf(false) }
-    val delete = stringResource(Res.string.atlas__storyline__timeline__delete)
-    if (isAsking) {
-        DeleteWindow(
-            DeleteWords(stringResource(Res.string.appAtlas__deleteEvent, event.title), delete, stringResource(Res.string.manageChapters__cancel)),
-            saving,
-            failureWords(saving.failure, Res.string.appAtlas__eventFailed),
-            onDelete = { model.save({ atlas.deleteEvent(event.id) }) { onClosed() } },
-            onKeep = {
-                model.failureSeen()
-                isAsking = false
-            },
-        )
-        return
-    }
-    val close = {
-        model.failureSeen()
-        onClosed()
-    }
-    val problem = failureWords(saving.failure, Res.string.atlas__readers__item__saveFailed)
-    val askFirst = {
-        model.failureSeen()
-        isAsking = true
-    }
-    WindowPage(event.title, close, buttons = { QuietButton(delete, askFirst) }, problem = problem) {
-        if (event.displayDate.isNotBlank()) MetaText(event.displayDate)
-        if (event.description.isNotBlank()) WindowText(event.description)
-        val heading = stringResource(Res.string.atlas__readers__item__heading)
-        VisibilityRows(PlanItem(event.id, storySlug), visibility, hint = null, { model.save(it) }, heading)
-    }
-}

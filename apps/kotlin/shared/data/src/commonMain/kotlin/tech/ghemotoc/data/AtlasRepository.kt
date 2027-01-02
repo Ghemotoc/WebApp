@@ -3,7 +3,8 @@
  * (S1-E16-28; src/features/atlas/api/ on the website).
  * Who calls it: the Atlas screens, through GhemotocBackend.atlas.
  * What it calls next: the Atlas functions of the database, which answer only for the member's own
- * stories and hold every limit; ReaderViewRepository for what readers see.
+ * stories and hold every limit; ReaderViewRepository for what readers see. AtlasChangeRepository
+ * changes what is already there.
  */
 package tech.ghemotoc.data
 
@@ -21,9 +22,7 @@ import tech.ghemotoc.core.database.AtlasSectionCountsRpc
 import tech.ghemotoc.core.database.CreateBibleEntryRpc
 import tech.ghemotoc.core.database.CreateStoryCharacterRpc
 import tech.ghemotoc.core.database.DeleteBibleEntryRpc
-import tech.ghemotoc.core.database.DeleteCharacterRelationshipRpc
 import tech.ghemotoc.core.database.DeleteStoryCharacterRpc
-import tech.ghemotoc.core.database.DeleteStoryEventRpc
 import tech.ghemotoc.core.database.SearchStoryRpc
 import tech.ghemotoc.core.database.StoryBibleRpc
 import tech.ghemotoc.core.database.StoryCastRpc
@@ -45,7 +44,14 @@ data class AtlasOverview(
     val shared: SharedWorld? = null,
 )
 
-/** A relationship about to be added. @property from and [to] the characters' IDs. */
+/**
+ * A relationship as the writer puts it, to add or to change.
+ *
+ * @property from and [to] the characters' IDs; it reads from the first to the second.
+ * @property customLabel the writer's own words for it, only for the kind "custom"; [reverseLabel] the
+ *   same from the other side, or "".
+ * @property note a line only the writer sees.
+ */
 data class NewRelationship(
     val from: String,
     val to: String,
@@ -53,6 +59,8 @@ data class NewRelationship(
     val customLabel: String = "",
     val cousinDegree: Int? = null,
     val cousinRemoved: Int? = null,
+    val reverseLabel: String = "",
+    val note: String = "",
 )
 
 @Serializable
@@ -132,20 +140,13 @@ class AtlasRepository(private val calls: DatabaseCalls) {
             cousinRemoved = new.cousinRemoved?.toDouble(),
             customLabel = new.customLabel,
             fromCharacterId = new.from,
-            note = "",
+            note = new.note,
             relationshipKind = new.kind,
+            reverseLabel = new.reverseLabel,
             toCharacterId = new.to,
         )
         return calls.change(AddCharacterRelationshipRpc.NAME, args, AddCharacterRelationshipRpc.Args.serializer())
     }
-
-    /** Takes a relationship away. */
-    suspend fun deleteRelationship(relationshipId: String): DataResult<Unit> =
-        calls.change(
-            DeleteCharacterRelationshipRpc.NAME,
-            DeleteCharacterRelationshipRpc.Args(relationshipId),
-            DeleteCharacterRelationshipRpc.Args.serializer(),
-        )
 
     /** Adds an entry to a section; its ID. */
     suspend fun addEntry(sectionId: String, title: String): DataResult<String> =
@@ -172,10 +173,6 @@ class AtlasRepository(private val calls: DatabaseCalls) {
         val args = AddStoryEventRpc.Args(event.description, event.displayDate, event.title, event.sortValue, storySlug)
         return calls.change(AddStoryEventRpc.NAME, args, AddStoryEventRpc.Args.serializer())
     }
-
-    /** Deletes an event. */
-    suspend fun deleteEvent(eventId: String): DataResult<Unit> =
-        calls.change(DeleteStoryEventRpc.NAME, DeleteStoryEventRpc.Args(eventId), DeleteStoryEventRpc.Args.serializer())
 
     /** Adds a note; its ID. */
     suspend fun addNote(storySlug: String, kind: String, body: String): DataResult<String> =

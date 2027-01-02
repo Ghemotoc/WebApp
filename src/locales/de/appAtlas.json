@@ -14,8 +14,6 @@
   "newAct": "Neuer Akt",
   "newEvent": "Neues Ereignis",
   "upToChapter": "Bis Kapitel {{number}}",
-  "eventFailed": "Das Ereignis wurde nicht gelöscht. Versuche es noch einmal.",
-  "deleteEvent": "„{{title}}“ löschen? Das lässt sich nicht rückgängig machen.",
   "actHeading": "Akt {{number}}. {{name}}",
   "limit": "Im Tarif Kostenlos passt nicht mehr in eine Geschichte.",
   "person": "Person",

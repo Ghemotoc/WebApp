@@ -11,7 +11,9 @@ private const val PARENT = "parent_of"
 private const val SIBLING = "sibling_of"
 private const val PARTNER = "partner_of"
 private const val COUSIN = "cousin_of"
-private const val CUSTOM = "custom"
+
+/** The kind the writer names in their own words. */
+const val CUSTOM_KIND = "custom"
 
 /** The kinds a member can pick, in the website's order. */
 val relationshipKinds: List<String> = listOf(
@@ -23,6 +25,31 @@ private val familyKinds = setOf(PARENT, SIBLING, PARTNER, COUSIN)
 
 /** The kinds that say the same thing whichever way they are read. */
 private val evenKinds = setOf(SIBLING, PARTNER, COUSIN, "friend_of", "ally_of", "enemy_of")
+
+/** The category of everything that is in no other (relationshipCategories.ts on the website). */
+private const val OTHER_CATEGORY = "other"
+
+/** Which category a kind belongs to; the writer's own words are in "other". */
+private val categoryOfKind = mapOf(
+    PARENT to "family", SIBLING to "family", PARTNER to "family", COUSIN to "family",
+    "loves" to "love", "made" to "lineage",
+    "friend_of" to "allies", "ally_of" to "allies", "mentors" to "allies", "works_for" to "allies",
+    "enemy_of" to "conflict", "resents" to "conflict", "killed" to "conflict",
+)
+
+/** The eight colors a category can have, in the website's order. */
+val relationshipSwatches: List<String> = listOf("blue", "pink", "yellow", "aqua", "orange", "violet", "green", "red")
+
+/** Each category's color until the writer picks another. */
+private val usualSwatches =
+    mapOf("family" to "blue", "love" to "pink", "lineage" to "yellow", "allies" to "aqua", "conflict" to "orange", OTHER_CATEGORY to "violet")
+
+/** The category of a relationship of this [kind]. */
+fun categoryOf(kind: String): String = categoryOfKind[kind] ?: OTHER_CATEGORY
+
+/** The color of [category]: the writer's pick, or its usual one when they picked none this app knows. */
+fun swatchOf(category: String, picked: Map<String, String>): String =
+    picked[category]?.takeIf { it in relationshipSwatches } ?: usualSwatches.getValue(category)
 
 /** The furthest cousin and the most generations apart there are words for. */
 private const val FURTHEST_COUSIN = 3
@@ -44,7 +71,7 @@ fun clashWith(new: NewRelationship, existing: List<AtlasRelationship>): AtlasRel
 
 /** True when [new] is already there, in either direction for a kind that reads the same both ways. */
 fun isAlreadyThere(new: NewRelationship, existing: List<AtlasRelationship>): Boolean =
-    new.kind != CUSTOM && existing.any { old ->
+    new.kind != CUSTOM_KIND && existing.any { old ->
         val isSameWay = old.from == new.from && old.to == new.to
         val isOtherWay = old.from == new.to && old.to == new.from
         old.kind == new.kind && (isSameWay || (isOtherWay && new.kind in evenKinds))

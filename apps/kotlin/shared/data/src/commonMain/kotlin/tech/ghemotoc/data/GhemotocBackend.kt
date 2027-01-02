@@ -206,6 +206,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The Story Atlas of the member's own stories. */
     val atlas: AtlasRepository = AtlasRepository(calls)
 
+    /** Changes what is already in the Story Atlas, and brings back what was just deleted (S1-E16-113). */
+    val atlasChanges: AtlasChangeRepository = AtlasChangeRepository(calls)
+
     /** The plan beside each chapter (S1-E16-41). */
     val chapterPlans: ChapterPlanRepository = ChapterPlanRepository(calls)
 

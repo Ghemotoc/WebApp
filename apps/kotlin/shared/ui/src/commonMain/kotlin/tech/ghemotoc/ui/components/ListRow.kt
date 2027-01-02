@@ -90,6 +90,7 @@ internal fun titleLook(title: TextStyle = GhemotocText.titleRow, linesUnder: Int
  * @param marked words of [line] to draw in bold: what a search looked for.
  * @param before stands in front of the words, such as a person's circle.
  * @param after stands at the very end, such as a button or the arrow.
+ * @param under stands under the line, such as a category with its color.
  * @param lineStart where the line under the row starts: beside a tile it starts under the words, and
  *   at the largest text the tile stands level with the first line of the name.
  */
@@ -106,6 +107,7 @@ internal fun ListRow(
     before: @Composable () -> Unit = {},
     after: @Composable () -> Unit = {},
     lineStart: Dp = GhemotocSpace.none,
+    under: @Composable () -> Unit = {},
 ) {
     val isLarge = hasLargeText()
     val tap = if (onOpen == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpen)
@@ -122,6 +124,7 @@ internal fun ListRow(
             before()
             Column(Modifier.weight(1f)) {
                 RowWords(title, line?.let { boldWhere(it, marked) }, look, isLarge, isNew)
+                under()
                 if (isLarge && end != null) EndFact(end)
             }
             if (!isLarge && end != null) EndFact(end)

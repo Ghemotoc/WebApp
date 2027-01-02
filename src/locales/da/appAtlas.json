@@ -14,8 +14,6 @@
   "newAct": "Ny akt",
   "newEvent": "Ny begivenhed",
   "upToChapter": "Til og med kapitel {{number}}",
-  "eventFailed": "Begivenheden blev ikke slettet. Prøv igen.",
-  "deleteEvent": "Vil du slette »{{title}}«? Det kan ikke fortrydes.",
   "actHeading": "Akt {{number}}. {{name}}",
   "limit": "En fortælling kan ikke rumme mere i abonnementet Gratis.",
   "person": "Person",

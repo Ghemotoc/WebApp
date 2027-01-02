@@ -35,21 +35,25 @@ import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.components.Notice
+import tech.ghemotoc.ui.components.NoticeAction
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.components.WindowPage
+import tech.ghemotoc.ui.components.WindowText
 import tech.ghemotoc.ui.library.RefreshOnReturn
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appAtlas__limit
+import tech.ghemotoc.ui.resources.common__undo__undo
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.write.WriteSkeleton
 
-/** The longest name of a character, an act and the longest title of an entry (the database's limits). */
+/** The longest name of a character, of an act or a date, and the longest title of an entry (the database's limits). */
 internal const val LONGEST_NAME = 120
+internal const val LONGEST_SHORT_NAME = 80
 internal const val LONGEST_TITLE = 200
 
 /**
@@ -83,7 +87,20 @@ internal fun <T> AtlasFrame(
         ListPage(Modifier.imePadding(), bar, foot = foot.takeIf { isReady }) {
             ListPageState(state, pageName, model.loader::tryAgain, { WriteSkeleton() }, ready = page)
         }
-        Notice(notice, model::failureSeen, Modifier.align(Alignment.BottomCenter))
+        AtlasNotice(model, notice, Modifier.align(Alignment.BottomCenter))
+    }
+}
+
+/** The line at the foot: why a change didn't save, or else what was changed, with Undo. */
+@Composable
+private fun <T> AtlasNotice(model: AtlasPageModel<T>, failure: String?, modifier: Modifier) {
+    val undo by model.undo.collectAsStateWithLifecycle()
+    val offer = undo
+    if (failure != null || offer == null) {
+        Notice(failure, model::failureSeen, modifier)
+    } else {
+        val takeBack = NoticeAction(stringResource(Res.string.common__undo__undo)) { model.takeBack(offer) }
+        Notice(stringResource(offer.words), model::undoGone, modifier, takeBack, event = offer)
     }
 }
 
@@ -115,6 +132,7 @@ internal class NameWords(val title: String, val label: String, val button: Strin
  * @param longest how many letters it takes.
  * @param problem why the last try didn't save.
  * @param hint a help line under the field.
+ * @param otherButton a quiet button under the main one, or nothing.
  * @param more what stands under the field, such as another choice.
  */
 @Composable
@@ -127,6 +145,7 @@ internal fun NameWindow(
     onSave: (String) -> Unit,
     onClose: () -> Unit,
     hint: String? = null,
+    otherButton: @Composable () -> Unit = {},
     more: @Composable () -> Unit = {},
 ) {
     var name by rememberSaveable { mutableStateOf(start) }
@@ -139,7 +158,10 @@ internal fun NameWindow(
     WindowPage(
         words.title,
         onClose,
-        buttons = { MainButton(words.button, save, isResting = saving.isBusy) },
+        buttons = {
+            MainButton(words.button, save, isResting = saving.isBusy)
+            otherButton()
+        },
         problem = problem,
     ) {
         TextField(
@@ -158,8 +180,8 @@ internal fun NameWindow(
     }
 }
 
-/** The words of a question before something is deleted. */
-internal class DeleteWords(val title: String, val confirm: String, val keep: String)
+/** The words of a question before something is deleted. @property question stands under a short [title]; null when the title asks. */
+internal class DeleteWords(val title: String, val confirm: String, val keep: String, val question: String? = null)
 
 /** Asks before something is deleted for good. @param problem why the last try didn't work. */
 @Composable
@@ -172,7 +194,7 @@ internal fun DeleteWindow(words: DeleteWords, saving: AtlasSaving, problem: Stri
             QuietButton(words.keep, onKeep)
         },
         problem = problem,
-    ) { }
+    ) { words.question?.let { WindowText(it) } }
 }
 
 /** The three dots of a character or an entry. @param lines each line's words and what it does. */

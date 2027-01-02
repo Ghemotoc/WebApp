@@ -10,9 +10,6 @@
     <string name="appAtlas__newEvent">Ny händelse</string>
     <!-- %1 = number -->
     <string name="appAtlas__upToChapter">Till och med kapitel %1$s</string>
-    <string name="appAtlas__eventFailed">Det gick inte att radera händelsen. Försök igen.</string>
-    <!-- %1 = title -->
-    <string name="appAtlas__deleteEvent">Radera ”%1$s”? Det går inte att ångra.</string>
     <!-- %1 = number, %2 = name -->
     <string name="appAtlas__actHeading">Akt %1$s. %2$s</string>
     <string name="appAtlas__limit">En berättelse rymmer inte mer i abonnemanget Gratis.</string>
