@@ -8,7 +8,6 @@
  * more-drawings.ts and website-drawings.ts, and the shared helpers in cards.ts.
  */
 import {
-  backgroundQuoteMark,
   bigCat,
   bigCatIn,
   cardFoot,
@@ -23,7 +22,7 @@ import {
   wordsColumn,
   wordsWidthBeside,
 } from './card-parts.ts';
-import { lookBesideCover, lookWithoutCover } from './card-look.ts';
+import { lookBesideCover } from './card-look.ts';
 import {
   box,
   cardColours,
@@ -39,9 +38,8 @@ import {
   type StoryCardDetails,
   type WriterCardDetails,
 } from './cards.ts';
-import { fitsOneLine, QUIET_STYLE, writerFitsOneLine } from './fit.ts';
+import { fitsOneLine, QUIET_STYLE } from './fit.ts';
 import { moreCardAltText, moreCardTree } from './more-drawings.ts';
-import { openingLine } from './opening-line.ts';
 import { fittedTop, type TopPart } from './top-fit.ts';
 import { websiteCardAltText, websiteCardTree } from './website-drawings.ts';
 
@@ -100,7 +98,8 @@ function joinedOrShorter(kind: string | null, state: string, stateMustStay: bool
 
 /**
  * A story's card (Robert, 1 Jan 2027; drawing 128): its cover, the title, "by" the writer, the quiet
- * line and Start reading. The card takes the colors that go with its cover (card-look.ts).
+ * line and Start reading. A classic has the same card, with its author and Read free, because that is what
+ * sets a classic apart (Robert, 2 Jan 2027; drawing 163). The card takes the colors that go with its cover (card-look.ts).
  * The blurb goes in the page's description instead, where it reads at any size.
  *
  * @param details - the story's details
@@ -111,68 +110,25 @@ function joinedOrShorter(kind: string | null, state: string, stateMustStay: bool
 export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(COVER_WIDTH);
   const look = lookBesideCover(details);
+  // A historical document keeps the card that explains it (HISTDOC-1, board B25).
+  const isFreeClassic = details.kind === 'classic' && details.historical_document !== true;
   // Version 94-96: "by @username" (or the pen name) on its own line, which never drops.
   const parts: TopPart[] = [
-    { kind: 'title', text: details.title, colour: look.words },
+    // A classic's long title gets smaller before a word is cut (S1-E18-67).
+    { kind: 'title', text: details.title, colour: look.words, keepsEveryWord: isFreeClassic },
     { kind: 'writer', text: fillIn(cardWords.card.by, { writer: details.writer }), name: details.writer },
     quietLine(details, cardWords, width),
   ];
-  const foot = cardFoot(cardWords.card.actions.startReading, '', look.button, width);
+  const { startReading, readFree } = cardWords.card.actions;
+  // The author stands beside the book already, so a classic's cover leaves the name out (Sasha, 2 Jan 2027).
+  const cover = isFreeClassic ? { ...storyCover(details), classicAuthor: null } : storyCover(details);
+  const foot = cardFoot(isFreeClassic ? readFree : startReading, '', look.button, width);
   return cardFrame(
     look.background,
     look.words,
-    [coverOf(storyCover(details), COVER_WIDTH), wordsColumn(fittedTop(parts, width, true), foot, COVER_WIDTH)],
+    [coverOf(cover, COVER_WIDTH), wordsColumn(fittedTop(parts, width, true), foot, COVER_WIDTH)],
     bigCatIn(brand, look.cat),
   );
-}
-
-/**
- * A classic's card (Robert, 1 Jan 2027; drawing 117): no cover, so the card takes the cover's color,
- * and the button and the cat its second one. The work's opening line stands big, then "Title by
- * Author", the quiet line and Read free. A classic whose first chapter has no prose to quote shows
- * its title big in the quote's place, then "by Author".
- *
- * @param details - the classic's details
- * @param cardWords - the card's words
- * @param brand - the brand
- * @returns the card
- */
-export function classicCard(details: StoryCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
-  const width = wordsWidthBeside(0);
-  const look = lookWithoutCover(details);
-  const opening = openingLine(details.opening);
-  const byAuthor = fillIn(cardWords.card.by, { writer: details.writer });
-  const parts: TopPart[] =
-    opening === null
-      ? [
-          { kind: 'title', text: details.title, colour: look.words },
-          { kind: 'writer', text: byAuthor, name: details.writer },
-        ]
-      : [{ kind: 'quote', text: opening, colour: look.words }, ...quoteSource(details.title, byAuthor, width)];
-  parts.push(quietLine(details, cardWords, width));
-  const foot = cardFoot(cardWords.card.actions.readFree, '', look.button, width);
-  const column = wordsColumn(fittedTop(parts, width, true), foot, 0);
-  // Version 96: the quotation mark sits large and faint behind the quote.
-  const children = opening === null ? [column] : [backgroundQuoteMark(look.words), column];
-  return cardFrame(look.background, look.words, children, bigCatIn(brand, look.cat));
-}
-
-/**
- * Where a quote is from: "Moby-Dick by Herman Melville" on one line, or the title and "by Author" on
- * two when that is too long (Version 98: the author is never cut).
- *
- * @param title - the work's title
- * @param byAuthor - "by Herman Melville", in the card's language
- * @param width - the room
- * @returns one or two parts
- */
-function quoteSource(title: string, byAuthor: string, width: number): TopPart[] {
-  const oneLine = `${title} ${byAuthor}`;
-  if (writerFitsOneLine(oneLine, width)) return [{ kind: 'writer', text: oneLine, name: oneLine }];
-  return [
-    { kind: 'source', text: title },
-    { kind: 'source', text: byAuthor, whole: true },
-  ];
 }
 
 /**
@@ -246,9 +202,6 @@ export function cardTreeFor(details: CardDetails, cardWords: CardWords, brand: C
   if (details.kind === 'writer') return writerCard(details, cardWords, brand);
   if (isWebsiteCard(details)) return websiteCardTree(details, cardWords, brand);
   if (!isStoryCard(details)) return moreCardTree(details, cardWords, brand);
-  // HISTDOC-1 (board B25): a historical document gets the story card (plain cover, title,
-  // "Historical document · Adult"), never the classic card's quote.
-  if (details.kind === 'classic' && details.historical_document !== true) return classicCard(details, cardWords, brand);
   return storyCard(details, cardWords, brand);
 }
 
@@ -267,10 +220,8 @@ export function cardAltText(details: CardDetails, cardWords: CardWords, siteName
     return fillIn(cardWords.alt.writer, { name: details.name, site: siteName, stories });
   }
   if (details.kind === 'classic') {
-    // Canvas Version 49: the quote, then where it is from ("“Marley was dead: to begin with.” From …").
-    const opening = openingLine(details.opening);
-    const values = { title: withoutEndStop(details.title), author: details.writer, site: siteName, quote: opening ?? '' };
-    return fillIn(opening === null ? cardWords.alt.classic : cardWords.alt.classicQuote, values);
+    const values = { title: withoutEndStop(details.title), author: details.writer, site: siteName };
+    return fillIn(cardWords.alt.classic, values);
   }
   if (isWebsiteCard(details)) return websiteCardAltText(details, cardWords, siteName);
   if (isStoryCard(details)) {

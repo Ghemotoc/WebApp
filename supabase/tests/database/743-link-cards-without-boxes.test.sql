@@ -41,9 +41,9 @@ insert into public.classic_authors (id, name, died_year)
 values ('00000000-0000-4000-9400-000000000743', 'Test Author', 1848);
 create temporary table works (slug text primary key, title text, body text);
 insert into works values
-  ('t743-heights', 'Heights', E'1801.\u2060—I have just returned from a visit to my landlord.'),
+  ('t743-heights', E'1801.\u2060—Heights', 'It was a cold day.'),
   ('t743-plain', 'Plain', 'It was a cold day—and a long one.'),
-  ('t743-no-picture', 'Nothing', E'A well\u2011known man.');
+  ('t743-no-picture', E'A Well\u2011Known Man', 'It was a warm day.');
 insert into public.stories (user_id, title, slug, category_id, language_code, rating, visibility, first_published_at, classic_author_id)
 select '00000000-0000-4000-8000-000000000001', title, slug,
   (select categories.id from public.categories order by categories.slug limit 1), 'en', 'all_ages', 'public', now(),

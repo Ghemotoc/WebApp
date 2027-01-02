@@ -17,7 +17,7 @@ import romanianWords from '../../../src/locales/ro/linkCards.json';
 
 import { CARD_HEIGHT, CARD_WIDTH } from './cards.ts';
 import type { CardBrand, StoryCardDetails } from './cards.ts';
-import { classicCard, storyCard } from './drawings.ts';
+import { storyCard } from './drawings.ts';
 import { withDrawableSigns } from './worker.ts';
 import { initLayout, initRaster, Resvg, satori } from './vendor/drawing.js';
 import type { DrawingFont } from './vendor/drawing.js';
@@ -114,7 +114,7 @@ describe('the link cards drawing library', () => {
     expect(png.length).toBeGreaterThan(20_000);
   });
 
-  it('draws a classic card with its opening quote', async () => {
+  it('draws the card of a classic', async () => {
     const classic: StoryCardDetails = {
       ...romanianStory,
       kind: 'classic',
@@ -122,29 +122,27 @@ describe('the link cards drawing library', () => {
       title: 'Pride and Prejudice',
       writer: 'Jane Austen',
       year: 1813,
-      opening: 'It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.',
     };
-    const png = await drawLikeTheFunction(classicCard(classic, englishWords, testBrand));
+    const png = await drawLikeTheFunction(storyCard(classic, englishWords, testBrand));
     expect(pngSize(png)).toEqual({ width: CARD_WIDTH, height: CARD_HEIGHT });
     expect(png.length).toBeGreaterThan(20_000);
   });
 
-  it('draws the same picture with and without an invisible joiner in the opening (S1-E5-56)', async () => {
-    const book = (opening: string): StoryCardDetails => ({
+  it('draws the same picture with and without an invisible joiner in the title (S1-E5-56)', async () => {
+    const book = (title: string): StoryCardDetails => ({
       ...romanianStory,
       kind: 'classic',
       language: 'en',
-      title: 'Wuthering Heights',
+      title,
       writer: 'Emily Brontë',
       year: 1847,
-      opening,
     });
     const draw = (details: StoryCardDetails) => {
       const ready = withDrawableSigns({ card_id: 'card-1', version: 'v1', details });
-      return drawLikeTheFunction(classicCard(ready.details as StoryCardDetails, englishWords, testBrand));
+      return drawLikeTheFunction(storyCard(ready.details as StoryCardDetails, englishWords, testBrand));
     };
-    const clean = await draw(book('1801.—I have just returned from a visit to my landlord.'));
-    const joined = await draw(book('1801.\u2060—I have just returned from a visit to my landlord.'));
+    const clean = await draw(book('1801.—A Visit'));
+    const joined = await draw(book('1801.\u2060—A Visit'));
     expect(Buffer.from(joined).equals(Buffer.from(clean))).toBe(true);
   });
 });

@@ -7287,8 +7287,9 @@ export type Database = {
           subject_kind: string;
           updated_at: string;
           link_card_cover_is_outdated: boolean | null;
+          link_card_lacks_book: boolean | null;
         };
-        ComputedFields: 'link_card_cover_is_outdated';
+        ComputedFields: 'link_card_cover_is_outdated' | 'link_card_lacks_book';
         Insert: {
           alt_text?: string | null;
           claimed_at?: string | null;
@@ -17137,6 +17138,7 @@ export type Database = {
       archived_rows_for_restore: { Args: { document: Json; table_name: string }; Returns: Json };
       archived_story_as_draft: { Args: { archived_story: Json }; Returns: Json };
       archived_story_document: { Args: { archived_story_id: string }; Returns: Json };
+      ask_for_link_picture: { Args: { story_slug: string }; Returns: undefined };
       atlas_book_for: { Args: { home_story_id: string; in_story_slug: string }; Returns: string };
       atlas_download: { Args: { story_slug: string; whole_series: boolean }; Returns: Json };
       atlas_download_story_rows: { Args: { target_story_id: string }; Returns: Json };
@@ -21076,6 +21078,15 @@ export type Database = {
       link_card_has_rare_signs: { Args: { details: Json }; Returns: boolean };
       link_card_help_details: { Args: { version_id: string }; Returns: Json };
       link_card_home_words: { Args: { card_language: string }; Returns: Json };
+      link_card_lacks_book: {
+        Args: {
+          card: Omit<
+            Database['public']['Tables']['link_cards']['Row'],
+            Database['public']['Tables']['link_cards']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
       link_card_landing_block: { Args: { block: Json; card_language: string }; Returns: Json };
       link_card_landing_details: { Args: { subject: string }; Returns: Json };
       link_card_landing_languages: { Args: { content: Json }; Returns: string[] };
@@ -21104,7 +21115,6 @@ export type Database = {
         Returns: Json;
       };
       link_card_queue_deletion: { Args: { names: string[] }; Returns: undefined };
-      link_card_quotes_verse: { Args: { details: Json }; Returns: boolean };
       link_card_site_covers: { Args: { card_language: string }; Returns: Json };
       link_card_space_details: { Args: { target_space_id: string }; Returns: Json };
       link_card_story_details: { Args: { story_id: string }; Returns: Json };
@@ -21442,7 +21452,6 @@ export type Database = {
       mark_link_cards_in_every_language: { Args: { group_size?: number }; Returns: number };
       mark_link_cards_with_rare_signs: { Args: { group_size?: number }; Returns: number };
       mark_notifications_read: { Args: { notification_ids?: string[] }; Returns: number };
-      mark_poem_link_cards: { Args: { group_size?: number }; Returns: number };
       mark_readers_choice: {
         Args: {
           competition: Omit<

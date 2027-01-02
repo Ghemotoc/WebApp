@@ -26,8 +26,8 @@ describe('the signs of a link picture', () => {
   });
 
   it('leaves a card’s details readable as JSON', () => {
-    const details = { title: 'One \u2060"two"', opening: 'A\u2060  \nB' };
-    expect(JSON.parse(drawableSigns(JSON.stringify(details)))).toEqual({ title: 'One "two"', opening: 'A  \nB' });
+    const details = { title: 'One \u2060"two"', blurb: 'A\u2060  \nB' };
+    expect(JSON.parse(drawableSigns(JSON.stringify(details)))).toEqual({ title: 'One "two"', blurb: 'A  \nB' });
   });
 
   it('knows a sign the fonts can’t draw', () => {

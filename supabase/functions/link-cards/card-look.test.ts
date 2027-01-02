@@ -1,13 +1,13 @@
 /**
  * Tests for the colors of a work's link card (card-look.ts; Robert, 1 Jan 2027): every pair can be
- * read, a card with a cover and a classic's card take their own table, a plain cover never shows its real color,
+ * read, a plain cover never shows its real color,
  * and the words that protect readers fit on the card in every language.
  */
 import { describe, expect, it } from 'vitest';
 
 import { linkPreviewPalette } from '../../../server/link-preview-palette.ts';
 
-import { coverColourNames, lookBesideCover, lookWithoutCover, type CardLook } from './card-look.ts';
+import { coverColourNames, lookBesideCover, type CardLook } from './card-look.ts';
 import { COVER_WIDTH, wordsWidthBeside } from './card-parts.ts';
 import { cardWordsByLanguage } from './card-words.ts';
 import { cardColours } from './cards.ts';
@@ -42,9 +42,8 @@ function expectReadable(look: CardLook) {
 }
 
 describe('the colors of a work’s link card', () => {
-  it.each(coverColourNames)('can be read for a %s cover, with the cover on the card and without it', (name) => {
+  it.each(coverColourNames)('can be read for a %s cover', (name) => {
     expectReadable(lookBesideCover(work(name)));
-    expectReadable(lookWithoutCover(work(name)));
   });
 
   it('gives a green cover a pale pink card with a green button and cat', () => {
@@ -63,18 +62,11 @@ describe('the colors of a work’s link card', () => {
     expect(lookBesideCover(work(name))).toMatchObject({ background: card, cat: accent, button: { words: card } });
   });
 
-  it('gives a yellow classic a yellow card with an ink button and cat', () => {
-    const look = lookWithoutCover(work('yellow'));
-    expect(look.background).toBe(linkPreviewPalette.yellow);
-    expect(look.cat).toBe(linkPreviewPalette.ink);
-  });
-
   it('never shows the real color of a work with a plain cover', () => {
     const plain = lookBesideCover(work('green', true));
     expectReadable(plain);
     expect(plain.background).toBe(cardColours.box);
     expect(JSON.stringify(plain)).not.toContain(linkPreviewPalette.green);
-    expect(lookWithoutCover(work('green', true))).toEqual(plain);
   });
 
   it.each(Object.entries(cardWordsByLanguage))('keeps the words for mature and historical works whole in %s', (_, { card }) => {
