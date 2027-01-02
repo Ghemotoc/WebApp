@@ -5,7 +5,7 @@ the cards can size their words with the real font metrics (canvas Version 50, NE
 
 Run it again whenever a font in supabase/functions/link-cards/fonts/ changes:
     python3 scripts/link-cards/make-card-font-widths.py
-Reads: the three WOFF files. Writes: font-widths.ts (generated; never edit it by hand).
+Reads: the four WOFF files. Writes: font-widths.ts (generated; never edit it by hand).
 Kerning is left out: it moves a line by about 1 %, and the measuring adds a margin for it.
 """
 import json
@@ -14,7 +14,7 @@ import pathlib
 from fontTools.ttLib import TTFont
 
 FOLDER = pathlib.Path(__file__).resolve().parents[2] / "supabase" / "functions" / "link-cards"
-FONTS = ["inter-400", "inter-600", "literata-600"]
+FONTS = ["inter-400", "inter-600", "literata-600", "literata-600-italic"]
 
 
 def ranges_of(font: TTFont) -> list:

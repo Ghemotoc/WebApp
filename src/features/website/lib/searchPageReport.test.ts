@@ -6,7 +6,7 @@ import { brand } from '@/config/brand';
 import { searchPageReportOf } from './searchPageReport';
 
 describe('a page on the Search and sharing screen', () => {
-  it('shows the home page with the site’s share picture and its headline as the result title', () => {
+  it('shows the home page with the general link picture and its headline as the result title', () => {
     const report = searchPageReportOf({
       page_kind: 'home_page',
       market_code: 'RO',
@@ -14,7 +14,7 @@ describe('a page on the Search and sharing screen', () => {
       address: '/',
       content: { headlineFirst: 'Scrie.', headlineSecond: 'Citește.', lede: '' },
     });
-    expect(report?.sharePicture).toBe('/link-previews/share.png');
+    expect(report?.sharePicture).toContain('/link-previews/pages/general-ro-');
     // SEO-FIX-4: the headline, never the site's name alone.
     expect(report?.resultTitle).toBe(`Scrie. Citește. · ${brand.productName}`);
     expect(report?.warnings).toEqual(['title_short', 'no_description']);

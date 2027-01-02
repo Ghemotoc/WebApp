@@ -11,7 +11,7 @@
  * into the page's <head>: the <title> ("<page title> · <site name>"), the description, a canonical
  * link, the Open Graph and Twitter tags with the page's drawn link card (NEWLOOK-13b, board P05:
  * a help page's or guide's own card, else the site card, from website_link_card()) or, while none
- * is drawn, the site's large share picture (public/link-previews/share.png, S1-E11-38) and the
+ * is drawn, a picture drawn beforehand (server/page-pictures.ts, S1-E18-65) and the
  * page's language on <html>. The home page
  * also carries the organisation and website data (schema.org) and the search engines'
  * verification codes staff entered in Staff › Settings (S1-E11-38). Staff may fill in a
@@ -51,6 +51,7 @@ import {
   type LinkCard,
 } from './link-preview.ts';
 import { missingPageAnswer } from './missing-page.ts';
+import { pagePicture, type PageWithPicture } from './page-pictures.ts';
 import { readForPage, standInPage } from './page-read.ts';
 import { countryOfConnection } from './signup-context.ts';
 import { brandSocialProfiles } from '../src/config/socialProfiles';
@@ -133,10 +134,12 @@ export interface WebsiteHead {
   article?: GuideArticleData;
   /**
    * The page's drawn link card (NEWLOOK-13b, board P05): a help page's or a guide's own card, or
-   * the site card for every other page. Null or left out while none is drawn, and the page keeps
-   * the site's share picture.
+   * the site card for every other page. Null or left out while none is drawn, and the page shows
+   * the picture named in `picture`.
    */
   card?: LinkCard | null;
+  /** Which picture drawn beforehand the page shows while it has no card; left out for the general one. */
+  picture?: PageWithPicture;
 }
 
 /** A heading and its paragraphs, as plain text (never HTML). */
@@ -170,13 +173,6 @@ export interface WebsiteHeadHost {
 
 /** Help page addresses: the same pattern as every CMS entry key (entryKeySchema). */
 const helpAddressPattern = /^[a-z0-9][a-z0-9-]{0,59}$/;
-
-/** The site's large share picture, the emblem on plum (scripts/make-share-picture.ts, S1-E11-38). */
-const SHARE_PICTURE = '/link-previews/share.png';
-
-/** Its size: what share cards ask for, so they show it large (summary_large_image). */
-const SHARE_PICTURE_WIDTH = 1200;
-const SHARE_PICTURE_HEIGHT = 630;
 
 /** The emblem the organisation data names as the site's logo (LOGO-1). */
 const LOGO_PICTURE = '/brand/apple-touch-icon.png';
@@ -471,13 +467,15 @@ export async function fetchWebsiteHead(
   address: WebsiteAddress,
   place: WebsitePlace,
 ): Promise<WebsiteHead | null> {
-  // Step 1: the page and its drawn card at once, so the page waits for one trip (SPEED-2).
+  // Step 1: the Help front page has a picture of its own and needs nothing from the database. Any other
+  // page reads its words and its drawn card at once, so it waits for one trip (SPEED-2).
+  if (address.kind === 'help_home') return fetchPageHead(settings, address, place);
   const [head, card] = await Promise.all([
     fetchPageHead(settings, address, place),
     websiteLinkCardOrNull(settings, address, place.language),
   ]);
-  // Step 2 (NEWLOOK-13b): the card joins the head; a card that can't be read leaves the share
-  // picture. A page not yet written in this language answers in English, and so does its card.
+  // Step 2 (NEWLOOK-13b): the card joins the head; a card that can't be read leaves the
+  // general picture. A page not yet written in this language answers in English, and so does its card.
   if (head === null) return null;
   const isSameLanguage = head.language === place.language;
   head.card = isSameLanguage ? card : await websiteLinkCardOrNull(settings, address, head.language);
@@ -872,8 +870,8 @@ export function homeExtraTags(
 }
 
 /**
- * The page's picture tags: its drawn link card when there is one (NEWLOOK-13b, board P05),
- * otherwise the site's share picture (S1-E11-38).
+ * The page's picture tags: its drawn link card when there is one (NEWLOOK-13b, board P05), otherwise the
+ * picture of its kind of page, drawn beforehand in the page's language (S1-E18-65).
  *
  * @param head - the page's head
  * @param page - the site's name and origin
@@ -883,26 +881,7 @@ export function pictureTagsOf(
   head: WebsiteHead,
   page: { siteName: string; origin: string },
 ): string[] {
-  if (head.card !== null && head.card !== undefined) return linkCardTags(head.card);
-  return sharePictureTags(page);
-}
-
-/**
- * The site's share picture as picture tags (S1-E11-38): what a page shows while it has no drawn
- * card. Also used by the log-in page's head (server/join-head.ts, LINKCARDS-V88).
- *
- * @param page - the site's name (the picture's alt text) and origin
- * @returns the og:image and twitter:card tags
- */
-export function sharePictureTags(page: { siteName: string; origin: string }): string[] {
-  const picture = `${page.origin}${SHARE_PICTURE}`;
-  return [
-    `<meta property="og:image" content="${escapeHtml(picture)}">`,
-    `<meta property="og:image:width" content="${SHARE_PICTURE_WIDTH}">`,
-    `<meta property="og:image:height" content="${SHARE_PICTURE_HEIGHT}">`,
-    `<meta property="og:image:alt" content="${escapeHtml(page.siteName)}">`,
-    `<meta name="twitter:card" content="summary_large_image">`,
-  ];
+  return linkCardTags(head.card ?? pagePicture(head.picture ?? 'general', head.language, page));
 }
 
 /**

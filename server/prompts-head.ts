@@ -49,6 +49,7 @@ import {
   type AppPageLanguage,
   type OpenLanguagesHost,
 } from './app-page-language.ts';
+import type { PageWithPicture } from './page-pictures.ts';
 import {
   escapeHtml,
   injectIntoHead,
@@ -349,6 +350,8 @@ interface PromptsPageSite {
   openLanguages: readonly AppPageLanguage[];
   status: number;
   headers: Headers;
+  /** Which link picture the page shows (S1-E18-65). */
+  picture: PageWithPicture;
 }
 
 /**
@@ -379,6 +382,7 @@ function promptsResponse(
       language,
       isHidden: !head.isListed,
       homeExtras: null,
+      picture: site.picture,
     },
     {
       url: `${site.origin}${appPagePathIn(hasOwnWords ? language : 'en', head.path)}`,
@@ -419,6 +423,24 @@ async function answerWithoutPrompts(
   return new Response(null, { status: 302, headers });
 }
 
+/** The picture of each kind's page. A page for everything (kind "any") has the library's own. */
+const listPictures: Partial<Record<WritingKind, PageWithPicture>> = {
+  story: 'storyPrompts',
+  poem: 'poemPrompts',
+  play: 'playPrompts',
+};
+
+/**
+ * Which link picture a page of the prompts shows: a kind's page and its topics the kind's, every other
+ * page the library's.
+ *
+ * @param place - the page
+ * @returns the picture's name
+ */
+function pictureOf(place: PromptsAddress): PageWithPicture {
+  return (place.page === 'list' ? listPictures[place.kind] : undefined) ?? 'prompts';
+}
+
 /**
  * Answers once the prompts are known.
  *
@@ -428,7 +450,7 @@ async function answerWithoutPrompts(
  */
 function answerWithHead(
   found: { html: string; head: PromptsHead; address: PromptsPageAddress; url: URL },
-  site: Omit<PromptsPageSite, 'origin'>,
+  site: Omit<PromptsPageSite, 'origin' | 'picture'>,
 ): Response {
   const { html, head, url } = found;
   const { place, language } = found.address;
@@ -437,7 +459,11 @@ function answerWithHead(
     const location = `${appPagePathIn(language, head.path)}${url.search}`;
     return new Response(null, { status: 301, headers: { Location: location } });
   }
-  return promptsResponse(html, head, language, { ...site, origin: url.origin });
+  return promptsResponse(html, head, language, {
+    ...site,
+    origin: url.origin,
+    picture: pictureOf(place),
+  });
 }
 
 /**

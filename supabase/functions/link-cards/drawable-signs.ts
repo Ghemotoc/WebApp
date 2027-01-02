@@ -35,12 +35,13 @@ const INVISIBLE = /\p{Cf}/gu;
 
 /**
  * Every letter and sign at least one font holds, by code point. The drawing library looks in the
- * other fonts when the first one lacks a sign, so one font is enough.
+ * other fonts when the first one lacks a sign, so one font is enough. The italic font doesn't count: it
+ * only sets the end of some titles, and its extra signs would be missing everywhere else.
  */
 const heldSigns: ReadonlySet<number> = new Set(
-  Object.values(FONT_WIDTHS).flatMap((table) =>
-    table.ranges.flatMap(([start, widths]) => widths.map((_, offset) => start + offset)),
-  ),
+  Object.entries(FONT_WIDTHS)
+    .filter(([font]) => font !== 'literata-600-italic')
+    .flatMap(([, table]) => table.ranges.flatMap(([start, widths]) => widths.map((_, offset) => start + offset))),
 );
 
 /**

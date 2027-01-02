@@ -51,7 +51,8 @@ import {
 import { readForPage } from './page-read.ts';
 import { pageTextsIn } from './page-texts.ts';
 import { previewLanguageFor, withLanguageInSharedAddress } from './preview-language.ts';
-import { sharePictureTags, withMarkedTitle } from './website-head.ts';
+import { pagePicture } from './page-pictures.ts';
+import { withMarkedTitle } from './website-head.ts';
 
 /** The pages this file writes a head for. */
 export type JoinPage = 'join' | 'invite' | 'signIn' | 'staffSignIn';
@@ -284,15 +285,15 @@ export function isListedPage(page: JoinPage): boolean {
 }
 
 /**
- * The picture tags: the drawn card, the share picture on the log-in page while its card isn't
- * drawn, and nothing on the staff page.
+ * The picture tags: the drawn card, the general picture on the sign-up and log-in pages while none is
+ * drawn, and nothing for an invite's code and the staff page.
  *
  * @param input - the page, its card, the site's name and origin
  * @returns the og:image and twitter:card tags, or a summary twitter card with no picture
  */
 function pictureTagsFor(input: JoinHeadInput): string[] {
   if (input.card !== null) return linkCardTags(input.card);
-  if (input.page === 'signIn') return sharePictureTags(input);
+  if (isListedPage(input.page)) return linkCardTags(pagePicture('general', input.language, input));
   return ['<meta name="twitter:card" content="summary">'];
 }
 

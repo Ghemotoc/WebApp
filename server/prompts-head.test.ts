@@ -103,6 +103,16 @@ describe('the first HTML of the writing prompts', () => {
     expect(english).toContain('Fantasy writing prompts: 43 to try');
   });
 
+  it('shows the link picture of its kind of prompt, in the page’s language (S1-E18-65)', async () => {
+    const pictures = 'og:image" content="https://site.example/link-previews/pages/';
+    const main = await (await answerFor('/prompts', mainPage)).text();
+    expect(main).toContain(`${pictures}prompts-en-`);
+    const topic = await (await answerFor('/ro/prompts/stories/fantasy', fantasyList)).text();
+    expect(topic).toContain(`${pictures}storyPrompts-ro-`);
+    const one = await (await answerFor('/prompts/the-quiet-dragon-2', onePrompt)).text();
+    expect(one).toContain(`${pictures}prompts-en-`);
+  });
+
   it('points a page without its own words to the English one', async () => {
     const html = await (await answerFor('/sv/prompts/the-quiet-dragon-2', onePrompt)).text();
     expect(html).toContain(

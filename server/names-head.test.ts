@@ -148,6 +148,17 @@ describe("the first HTML of the names' pages", () => {
     expect(answer.headers.get('Location')).toContain('/character-names/swedish');
   });
 
+  it('shows the link picture of first or last names, in the page’s language (S1-E18-65)', async () => {
+    const first = await (await answerFor('/ro/character-names', mainPage)).text();
+    expect(first).toContain(
+      'og:image" content="https://site.example/link-previews/pages/firstNames-ro-',
+    );
+    const last = await (await answerFor('/character-last-names/swedish/y', letterList)).text();
+    expect(last).toContain(
+      'og:image" content="https://site.example/link-previews/pages/lastNames-en-',
+    );
+  });
+
   it('gives last names their own addresses, words and question (S1-E3-34)', async () => {
     const html = await (await answerFor('/character-last-names', mainPage)).text();
     expect(html).toContain('<a href="/character-last-names/swedish">Swedish</a>');

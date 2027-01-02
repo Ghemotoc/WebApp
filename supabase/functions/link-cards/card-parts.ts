@@ -336,15 +336,21 @@ export const BUTTON_ON_RASPBERRY: ButtonLook = { background: cardColours.white, 
  * @param label - its words
  * @param look - its colors
  * @param fontSize - the words' size (buttonFontSize())
+ * @param side - the room at each side of the words
  * @returns the button
  */
-export function actionButton(label: string, look: ButtonLook, fontSize = BUTTON_STYLE.fontSize): CardNode {
+export function actionButton(
+  label: string,
+  look: ButtonLook,
+  fontSize = BUTTON_STYLE.fontSize,
+  side = BUTTON_SIDE,
+): CardNode {
   return box(
     {
       alignItems: 'center',
       flexShrink: 0,
       height: 88,
-      padding: `0 ${BUTTON_SIDE}px`,
+      padding: `0 ${side}px`,
       borderRadius: 16,
       background: look.background,
       color: look.words,

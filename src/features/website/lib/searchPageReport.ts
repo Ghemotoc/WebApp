@@ -27,6 +27,7 @@ import {
 } from '@/lib/searchWords';
 
 import { linkPreviewPalette } from '../../../../server/link-preview-palette';
+import { pagePicture } from '../../../../server/page-pictures';
 
 import { withBrand } from './brandText';
 
@@ -61,9 +62,6 @@ export interface SearchPageReport {
   sharePicture: string;
   warnings: SearchWarning[];
 }
-
-/** The site's large share picture (server/website-head.ts, S1-E11-38). */
-const SITE_SHARE_PICTURE = '/link-previews/share.png';
 
 /** The colours public/link-previews/ has a card for, the same list the landing handler reads. */
 const landingCardColours = Object.keys(linkPreviewPalette);
@@ -126,7 +124,7 @@ function websiteReport(
   return {
     words,
     resultTitle,
-    sharePicture: SITE_SHARE_PICTURE,
+    sharePicture: pagePicture('general', language, { siteName: brand.productName, origin: '' }).url,
     warnings,
   };
 }

@@ -12,7 +12,7 @@ export interface DrawingFont {
   name: string;
   data: ArrayBuffer;
   weight: 400 | 600 | 700;
-  style: 'normal';
+  style: 'normal' | 'italic';
 }
 
 /**
