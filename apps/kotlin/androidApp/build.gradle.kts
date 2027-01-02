@@ -145,6 +145,8 @@ dependencies {
     implementation(libs.compose.components.resources)
     // Google's service for notifications, started by hand and only after the member's yes (S1-E16-42).
     implementation(libs.firebase.messaging)
+    // It brings a Fragment of 2019, with which the question for permission can fail; this only lifts the version.
+    constraints { implementation(libs.androidx.fragment) }
     // Plain JVM tests of the frame's rules (which tab a route belongs to, what a tab tap does).
     // kotlin-test with its JUnit 4 binding, so kotlin.test.Test runs under the Android unit-test runner.
     testImplementation(kotlin("test-junit"))
