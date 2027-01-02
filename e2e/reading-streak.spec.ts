@@ -211,6 +211,14 @@ test.describe('the private reading streak (IDEAS-1 part b)', () => {
     await closeAll(page);
   });
 
+  test('an under-18 is not promised a streak', async ({ browser }) => {
+    const page = await openAs(browser, 'teen_17', '/library');
+    const note = page.locator('#reading-days');
+    await expect(note.getByRole('button', { name: 'Turn it on' })).toBeVisible();
+    await expect(note.getByRole('heading', { level: 2, name: 'Reading days' })).toBeVisible();
+    await closeAll(page);
+  });
+
   test('an under-18 can’t pick a reminder in quiet hours', async ({ browser }) => {
     const page = await openAs(browser, 'teen_17', '/settings#reading-days');
     const days = page.locator('#reading-days');
