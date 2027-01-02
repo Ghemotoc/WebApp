@@ -38,6 +38,9 @@ struct RootTabView: View {
     /// Where the member was when they opened Settings from the menu; nil at any other time.
     @State private var placeBeforeSettings: String?
 
+    /// Changes each time a member leaves; the first screens are then made anew (S1-E16-92).
+    @State private var pagesStamp = PagesOwnerBridgeKt.pagesStamp()
+
     /// How high the foot of the menu is; the foot tells it.
     @State private var footHeight: CGFloat = 132
 
@@ -70,6 +73,7 @@ struct RootTabView: View {
             .task {
                 MenuBridgeKt.watchMenu { menu = $0 }
                 PhoneShellBridgeKt.watchTabWords { hasWords = $0.boolValue }
+                PagesOwnerBridgeKt.watchPagesOwner { closePages(stamp: $0) }
             }
             // Step 2: the menu marks the open place and reads its numbers again.
             .onChange(of: openPlace, initial: true) { tellMenu() }
@@ -212,6 +216,8 @@ private extension RootTabView {
     /// Search on an iPhone, with Apple's own field at the foot (S1-E16-65).
     var phoneSearchScreen: some View {
         WithAppleSearchField { search, onSearch in searchPage(with: search, onSearch: onSearch) }
+            // Apple's field holds the last search too.
+            .id(pagesStamp)
     }
 
     func searchPage(with search: AppleSearch?, onSearch: @escaping (AppleSearchShown) -> Void) -> some View {
@@ -241,6 +247,8 @@ private extension RootTabView {
         makeRoot: @escaping RootMaker
     ) -> some View {
         NavigationHost(storageKey: route, titleKey: titleKey, stack: stacks.stack(for: route), makeRoot: makeRoot)
+            // A new stamp makes the first screen anew, without what was typed or found on it.
+            .id(pagesStamp)
             .tellingWhereTabsStand { isMenuOpen = $0 }
     }
 
@@ -290,6 +298,14 @@ private extension RootTabView {
         }
         let isMenuPage = PhoneShellBridgeKt.menuOnlyPages().contains { $0.route == selectedRoute }
         return isPad && isMenuPage && !isVisitor ? selectedRoute : home
+    }
+
+    /// A member has left: every page closes, so the next person finds none of them (S1-E16-92).
+    func closePages(stamp: String) {
+        // First, so that the empty Settings list doesn't send the person back to another place.
+        placeBeforeSettings = nil
+        stacks.closeAll()
+        pagesStamp = stamp
     }
 
     /// Opens Settings from the menu. Settings belongs to Profile, so it opens there, and Back leads to

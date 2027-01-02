@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import tech.ghemotoc.data.BlockRepository
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
@@ -30,7 +31,7 @@ data class Listed<Item>(val total: Int, val items: List<Item>, val hasMoreFailed
 
 /**
  * Loads a list a page at a time and follows the sign-in state: a member's list can differ from a
- * visitor's.
+ * visitor's. After a block or an unblock it lists again, from the top (S1-E16-92).
  *
  * @param first what to list from the start, or null to wait for [show].
  * @param idOf tells two items apart.
@@ -61,6 +62,7 @@ class PagedLoader<Request : Any, Item>(
                 load()
             }
         }
+        scope.launch { BlockRepository.changes.collect { load() } }
     }
 
     /** Lists something else, or the same with other filters; null stops and lists nothing. */
