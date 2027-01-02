@@ -115,8 +115,9 @@ private fun aCardIsSharedAndCountedOnce() {
     }
     assertEquals(1, database.asked.count { it == MAKE }, "The card was counted more than once")
 
+    // The shared cards are still on the phone's list: a slow save would read them as its own window.
+    forgetWhatWasOpened(app.get())
     page.tapOn("Save image")
-    letItSettle()
     var saving: Intent? = null
     var triesLeft = LONGEST
     while (saving == null && triesLeft-- > 0) {
@@ -140,9 +141,13 @@ private fun aRefusalSaysWhy() {
     app.close()
 }
 
-/** The phone keeps one list of what was opened, so an earlier walk's windows are still on it. */
+/**
+ * The phone's two lists of what was opened also hold the windows of an earlier walk or press. Each window
+ * stands on both, and taking it from one leaves it on the other.
+ */
 private fun forgetWhatWasOpened(screen: ComponentActivity) {
     while (shadowOf(screen).nextStartedActivity != null) Unit
+    while (shadowOf(screen).nextStartedActivityForResult != null) Unit
 }
 
 /** What the screen opened, once the picture is made. */

@@ -1,0 +1,123 @@
+# Makes the signed Android file for Google Play, in the cloud (S1-E16-86).
+#
+# Who starts it: a person, by hand: Actions > Android file for Google Play > Run workflow, on main.
+#   Never a pull request, a push or a timer. Robert then approves the second job himself on github.com;
+#   no agent approves it or changes the "google-play" environment (Sam, 2 Jan 2027).
+# What it runs, in two jobs, so the code of the app and its libraries never run beside the key:
+#   1. "build" makes the file without any key and writes down its checksum.
+#   2. "sign" takes exactly that file, signs it with scripts/release/sign-android-bundle.sh and keeps it
+#      for one day, locked with a password that only Robert has. This repository is public, and everybody
+#      who is signed in to GitHub can download what a job keeps.
+# Where the result goes: Robert downloads it, unlocks it and gives it to Google Play. Google then signs the
+#   app with its own key (Play App Signing), so the key here is only the upload key and can be replaced.
+# The steps for a person are in docs/runbooks/android-release.md.
+#
+# Every action is fixed to a full commit hash, so nobody can change what runs here by moving a version
+# name, and nothing comes from a cache that another job could have filled.
+name: Android file for Google Play
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'The version people see in the store, such as 1.0.0'
+        required: true
+        type: string
+
+# One at a time, so two files never get mixed up.
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build without a key
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      checksum: ${{ steps.checksum.outputs.sha256 }}
+    steps:
+      # actions/checkout v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check the version and the two public settings of the database
+        env:
+          VERSION_NAME: ${{ inputs.version_name }}
+          DATABASE_URL: ${{ vars.GHEMOTOC_DATABASE_URL }}
+          DATABASE_PUBLIC_KEY: ${{ vars.GHEMOTOC_DATABASE_PUBLIC_KEY }}
+        run: |
+          if ! [[ "$VERSION_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "The version must look like 1.0.0." >&2
+            exit 1
+          fi
+          scripts/release/check-database-settings.sh
+      - name: Build the file, unsigned
+        working-directory: apps/kotlin
+        env:
+          GHEMOTOC_DATABASE_URL: ${{ vars.GHEMOTOC_DATABASE_URL }}
+          GHEMOTOC_DATABASE_PUBLIC_KEY: ${{ vars.GHEMOTOC_DATABASE_PUBLIC_KEY }}
+          GHEMOTOC_VERSION_NAME: ${{ inputs.version_name }}
+          # Google refuses a number that isn't higher than the last one; GitHub counts the runs up.
+          GHEMOTOC_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          ./gradlew --no-daemon --stacktrace :androidApp:bundleRelease
+      - name: Write down its checksum
+        id: checksum
+        working-directory: apps/kotlin/androidApp/build/outputs/bundle/release
+        run: echo "sha256=$(sha256sum androidApp-release.aab | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      # actions/upload-artifact v4. Unsigned, so it is of no use to anybody: Google doesn't take it.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: unsigned-android-file
+          path: apps/kotlin/androidApp/build/outputs/bundle/release/androidApp-release.aab
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    name: Sign and lock the file
+    needs: [build]
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Holds the key. Only main may use it, and it waits until Robert approves.
+    environment: google-play
+    permissions:
+      contents: read
+      # To take the file of the first job.
+      actions: read
+    steps:
+      # actions/checkout v5, only the signing script.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/release
+      - name: Take the file of the first job and compare its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKSUM: ${{ needs.build.outputs.checksum }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name unsigned-android-file --dir unsigned
+          echo "$CHECKSUM  unsigned/androidApp-release.aab" | sha256sum --check --strict
+      # Only this step sees the secrets.
+      - name: Sign and lock
+        env:
+          UPLOAD_KEY_FILE_BASE64: ${{ secrets.GOOGLE_UPLOAD_KEY }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.GOOGLE_UPLOAD_KEY_PASSWORD }}
+          FILE_PASSWORD: ${{ secrets.ANDROID_FILE_PASSWORD }}
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          scripts/release/sign-android-bundle.sh unsigned/androidApp-release.aab ghemotoc-android.aab.locked
+      # actions/upload-artifact v4. Only the locked file, never the signed one.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ghemotoc-android-locked
+          path: ghemotoc-android.aab.locked
+          if-no-files-found: error
+          retention-days: 1

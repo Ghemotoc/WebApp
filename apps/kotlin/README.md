@@ -261,20 +261,14 @@ keeps them with the run as `iphone-book-pdfs`.
 takes, shrunk by R8 (rules in `androidApp/proguard-rules.pro`). CI builds it unsigned on every
 pull request, so a change that breaks the release build is caught early.
 
-Signing uses an upload key that never goes in the repository (`*.jks` and `*.keystore` are
-ignored). Once the Play account exists:
+The file for Google is made on GitHub, never on somebody's computer (S1-E16-86): a person starts
+`.github/workflows/android-release.yml` by hand on main, and Robert approves it. It gives the build its
+version (`GHEMOTOC_VERSION_NAME`, `GHEMOTOC_VERSION_CODE`) and signs it with
+`scripts/release/sign-android-bundle.sh`. The steps and the rules are in `docs/runbooks/android-release.md`.
 
-1. Make the upload key once, on the Mac: `keytool -genkeypair -v -keystore ~/ghemotoc-upload.jks -keyalg RSA -keysize 4096 -validity 10000 -alias upload`.
-   Keep the file and both passwords in the password manager.
-2. Put four lines in `~/.gradle/gradle.properties` (outside the repository):
-   `GHEMOTOC_UPLOAD_STORE_FILE`, `GHEMOTOC_UPLOAD_STORE_PASSWORD`, `GHEMOTOC_UPLOAD_KEY_ALIAS`
-   (`upload`) and `GHEMOTOC_UPLOAD_KEY_PASSWORD`. Environment variables with the same names work too.
-3. Run `./gradlew :androidApp:bundleRelease`; the signed bundle is
-   `androidApp/build/outputs/bundle/release/androidApp-release.aab`.
-4. In the Play Console, turn on Play App Signing (Google keeps the real app key) and upload the bundle.
-
-Raise `versionCode` (and `versionName`) in `androidApp/build.gradle.kts` before every upload:
-Play refuses a number it has seen before.
+For a try of a signed build on a computer, `androidApp/build.gradle.kts` also reads an invented key from
+`GHEMOTOC_UPLOAD_STORE_FILE`, `GHEMOTOC_UPLOAD_STORE_PASSWORD`, `GHEMOTOC_UPLOAD_KEY_ALIAS` and
+`GHEMOTOC_UPLOAD_KEY_PASSWORD`. Never put the real one there.
 
 ## Checked return links (S1-E16-12)
 
