@@ -399,6 +399,8 @@ class ScreenPicturesTest {
         Shot("search-typed-large", route = AppRoute.Search, typed = "salt", textSize = LARGEST_TEXT),
         Shot("search-typed-fr-small", route = AppRoute.Search, typed = "salt", language = "fr", device = Device.SmallPhone),
         Shot("search-results", route = AppRoute.Search, searchFor = "salt"),
+        // 120 stories: the counts don't fit the tabs, so the head says the number (S1-E16-112).
+        Shot("search-results-many", route = AppRoute.Search, searchFor = "mine"),
         Shot("search-results-large", route = AppRoute.Search, searchFor = "salt", textSize = LARGEST_TEXT),
         Shot("window-filter", route = AppRoute.Search, searchFor = "salt", taps = listOf("Filter")),
         Shot(

@@ -232,13 +232,15 @@ fun SearchPage(results: SearchResults?, recent: List<String>, actions: SearchAct
         shownBefore = shownNow
     }
     var isFilterOpen by rememberSaveable { mutableStateOf(false) }
+    // Narrow tabs drop their counts, and then the Stories head says how many were found.
+    var isCountOnTabs by remember { mutableStateOf(true) }
     PageList(list) {
         // While a word is being typed, the tags that match it come first.
         typedTagRows(tags.typed, actions)
         if (results == null) {
             searchStart(recent, tags.trending, actions)
         } else {
-            searchResults(results, actions, onOpenFilter = { isFilterOpen = true })
+            searchResults(results, actions, { isFilterOpen = true }, isCountOnTabs, onTabsMeasured = { isCountOnTabs = it })
         }
     }
     val filter = results?.filter(actions) ?: return
