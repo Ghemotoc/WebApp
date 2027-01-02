@@ -5,7 +5,7 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
  * - "More like this" names plays once and has no two links with the same name;
- * - the source has one link and the license one, under the blurb; the numbers beside the cover and
+ * - the source has one link and the license one, in the box of facts; the numbers beside the cover and
  *   the footer don't repeat them;
  * - nothing overlaps at 320 to 1440 px.
  * Test data: a made-up writer with one play, owned by adult_writer; removed afterwards.

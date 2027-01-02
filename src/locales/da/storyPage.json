@@ -20,5 +20,13 @@
       "bible": "Se verdenen",
       "timeline": "Åbn tidslinjen"
     }
+  },
+  "source": "Kilde",
+  "license": "Licens",
+  "translationLicense": "Oversættelsens licens",
+  "authorPage": "Se forfattersiden",
+  "editions": {
+    "heading": "Udgaver",
+    "readingNow": "Læses nu"
   }
 }

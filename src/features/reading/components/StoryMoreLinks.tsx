@@ -5,41 +5,19 @@
  * and novels"; in Romanian "Poezii și versuri: Trist").
  *
  * Why: readers who liked a sad poem find more, and search engines reach every list a story
- * belongs to from the story itself. Each box looks like a tag box (StoryTagChips), so the row
- * reads as one more set of labels.
+ * belongs to from the story itself. Since S1-E20-13 (board R8-StoryPage) each page is a row with
+ * an arrow, the shared Row (LinkRows), so nobody takes it for one more tag.
  * Who shows it: StoryMainColumn, under Tags. What it calls: useStoryListLinks for
- * the pages (only listed ones), useSavedSearchName for each page's name and savedSearchPath for
- * its one address. Nothing shows while loading or when the story has no such page.
+ * the pages (only listed ones), useSavedSearchLinkNames for their names and savedSearchPath for
+ * the one address of each. Nothing shows while loading or when the story has no such page.
  */
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
 
-import { useSavedSearchName } from '@/features/discovery/hooks/useSavedSearchPage';
-import { savedSearchPath, type SavedSearchParts } from '@/lib/savedSearch';
+import { LinkRows } from '@/components/ui/LinkRows';
+import { useSavedSearchLinkNames } from '@/features/discovery/hooks/useSavedSearchPage';
+import { savedSearchPath } from '@/lib/savedSearch';
 
 import { useStoryListLinks } from '../hooks/useStoryListLinks';
-
-/**
- * One link: the page's name for search results, to its one address.
- *
- * @param props.parts - the page's filters
- * @returns the list item, or nothing until the names have loaded
- */
-function MoreLink({ parts }: { parts: SavedSearchParts }) {
-  const name = useSavedSearchName(parts);
-  const path = savedSearchPath(parts);
-  if (path === null || name === null || name === '') return null;
-  return (
-    <li>
-      <Link
-        to={path}
-        className="inline-flex min-h-8 items-center rounded-field bg-surface px-3 py-1 type-meta font-semibold text-ink no-underline hover:underline"
-      >
-        {name}
-      </Link>
-    </li>
-  );
-}
 
 /**
  * Renders the section.
@@ -50,23 +28,20 @@ function MoreLink({ parts }: { parts: SavedSearchParts }) {
 export function StoryMoreLinks({ storySlug }: { storySlug: string }) {
   const { t } = useTranslation('reading');
   const links = useStoryListLinks(storySlug);
-  if (links.length === 0) return null;
+  const names = useSavedSearchLinkNames(links);
+  // A page without an address, or whose name has not loaded yet, has no row.
+  const rows = links.flatMap((parts, index) => {
+    const to = savedSearchPath(parts);
+    const label = names[index] ?? '';
+    return to === null || label === '' ? [] : [{ to, label }];
+  });
+  if (rows.length === 0) return null;
   return (
-    <section aria-labelledby="story-more-heading" className="grid content-start gap-4">
+    <section aria-labelledby="story-more-heading" className="grid content-start gap-2">
       <h2 id="story-more-heading" className="m-0 type-heading text-ink-heading">
         {t('storyPage.moreLikeThis')}
       </h2>
-      <ul
-        aria-label={t('storyPage.moreLikeThis')}
-        className="m-0 flex list-none flex-wrap gap-2 p-0"
-      >
-        {links.map((parts) => (
-          <MoreLink
-            key={[parts.categorySlug, parts.genreSlug, parts.moodSlug].join('/')}
-            parts={parts}
-          />
-        ))}
-      </ul>
+      <LinkRows rows={rows} />
     </section>
   );
 }

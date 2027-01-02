@@ -9,7 +9,7 @@
  * - the reader names the real author too;
  * - the card on a list names the real author;
  * - the story page says Completed in bold first in the facts line (board B01, bundle 2) and the
- *   year the work was first published under "Labels from the writer", with the title beside the cover on a desktop
+ *   year the work was first published under "About this work", with the title beside the cover on a desktop
  *   (Robert, 6 Nov 2026);
  * - the author card passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
  * Test data: one story of its own, owned by adult_writer as a stand-in for the classics account,
@@ -64,7 +64,7 @@ test.describe('classics show their real author (S1-E5-06)', () => {
     ).toBeVisible();
     await expect(page.getByText(`by ${authorName}`).first()).toBeVisible();
     await expect(page.getByText(authorName, { exact: true }).first()).toBeVisible();
-    // CLASSIC-CREDIT: a classic with no source saved says so, under the blurb.
+    // CLASSIC-CREDIT: a classic with no source saved says so, in the box of facts.
     await expect(page.getByText('Source to be added.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'See profile' })).toHaveCount(0);
     await expect(
@@ -94,8 +94,8 @@ test.describe('classics show their real author (S1-E5-06)', () => {
     const facts = page.getByRole('list', { name: 'About this story' });
     await expect(facts.getByText('Classic', { exact: true })).toBeVisible();
     await expect(facts.getByText('Completed', { exact: true })).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Labels from the writer' })).toHaveCount(0);
-    const labels = page.getByRole('heading', { name: 'About this work' }).locator('..');
+    await expect(page.getByRole('region', { name: 'About this story' })).toHaveCount(0);
+    const labels = page.getByRole('region', { name: 'About this work' });
     await expect(labels.getByText('Completed', { exact: true })).toHaveCount(0);
     await expect(labels.getByText('Fan fiction')).toHaveCount(0);
     await expect(labels.getByText('AI use')).toHaveCount(0);
