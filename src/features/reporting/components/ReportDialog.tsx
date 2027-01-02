@@ -216,6 +216,29 @@ function CloseButton(props: { label: string; onClick: () => void }) {
 }
 
 /**
+ * What a visitor reads instead of the form: reporting here needs an account, and the public form
+ * doesn't (S1-E10-02).
+ *
+ * @returns the line with its two links
+ */
+function SignedOutLine() {
+  const { t } = useTranslation('reporting');
+  return (
+    <p className="m-0 text-ink-muted">
+      {t('dialog.signedOut')}{' '}
+      <Link to="/sign-in" className="font-semibold text-link underline">
+        {t('dialog.logIn')}
+      </Link>{' '}
+      {/* The public notice form takes reports from anyone, account or not. */}
+      {t('dialog.orPublicForm')}{' '}
+      <Link to="/report" className="font-semibold text-link underline">
+        {t('dialog.publicForm')}
+      </Link>
+    </p>
+  );
+}
+
+/**
  * Renders the dialog.
  *
  * @returns the <dialog>, open or closed as asked
@@ -223,7 +246,12 @@ function CloseButton(props: { label: string; onClick: () => void }) {
 export function ReportDialog(props: ReportDialogProps) {
   const { t } = useTranslation('reporting');
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const report = useReportItem();
+  // Somebody can press × while the report is still on its way. The screen behind asks its questions
+  // when the dialog closes, so it is told once more when the report has arrived: a reported request
+  // goes away then too (S1-E3-24).
+  const report = useReportItem(() => {
+    if (dialogRef.current?.open !== true) props.onClose();
+  });
 
   // Step 1: open and close the native dialog as the prop changes; forget the last send on close.
   useEffect(() => {
@@ -264,17 +292,7 @@ export function ReportDialog(props: ReportDialogProps) {
           {report.receipt === null && <SafetyContactsBlock />}
           {report.receipt !== null && <ReportSent receipt={report.receipt} onClose={handleClose} />}
           {report.receipt === null && report.isSessionKnown && !report.isSignedIn && (
-            <p className="m-0 text-ink-muted">
-              {t('dialog.signedOut')}{' '}
-              <Link to="/sign-in" className="font-semibold text-link underline">
-                {t('dialog.logIn')}
-              </Link>{' '}
-              {/* The public notice form (S1-E10-02) takes reports from anyone, account or not. */}
-              {t('dialog.orPublicForm')}{' '}
-              <Link to="/report" className="font-semibold text-link underline">
-                {t('dialog.publicForm')}
-              </Link>
-            </p>
+            <SignedOutLine />
           )}
           {report.receipt === null && report.isSignedIn && (
             <ReportForm {...props} onClose={handleClose} report={report} />

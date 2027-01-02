@@ -10219,6 +10219,7 @@ export type Database = {
       };
       reserved_names: {
         Row: {
+          at_edge: boolean;
           created_at: string;
           folded_name: string;
           id: string;
@@ -10226,9 +10227,11 @@ export type Database = {
           name: string;
           reason: string;
           updated_at: string;
+          with_digits: boolean;
         };
         ComputedFields: never;
         Insert: {
+          at_edge?: boolean;
           created_at?: string;
           folded_name?: string;
           id?: string;
@@ -10236,8 +10239,10 @@ export type Database = {
           name: string;
           reason: string;
           updated_at?: string;
+          with_digits?: boolean;
         };
         Update: {
+          at_edge?: boolean;
           created_at?: string;
           folded_name?: string;
           id?: string;
@@ -10245,6 +10250,7 @@ export type Database = {
           name?: string;
           reason?: string;
           updated_at?: string;
+          with_digits?: boolean;
         };
         Relationships: [];
       };
@@ -15824,6 +15830,14 @@ export type Database = {
       admin_moderator_mail_thread: { Args: { thread_reference: string }; Returns: Json };
       admin_move_category: { Args: { category_slug: string; move_by: number }; Returns: number };
       admin_name_tag: { Args: { names: Json; tag_id: string }; Returns: undefined };
+      admin_names_like_staff: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          name: string;
+          name_kind: string;
+          user_id: string;
+        }[];
+      };
       admin_names_to_write: {
         Args: { wanted_language: string };
         Returns: {
@@ -20304,6 +20318,7 @@ export type Database = {
           show_until: string;
         }[];
       };
+      handle_is_taken: { Args: { candidate: string; except_user_id: string }; Returns: boolean };
       has_chapter_out_after: {
         Args: { after_position: number; target_story_id: string };
         Returns: boolean;
@@ -20587,6 +20602,7 @@ export type Database = {
       is_story_language_code: { Args: { code: string }; Returns: boolean };
       is_story_list_kind: { Args: { list_kind: string }; Returns: boolean };
       is_story_restricted: { Args: { target_story_id: string }; Returns: boolean };
+      is_title_without_spaces: { Args: { title: string }; Returns: boolean };
       is_under_18_or_unknown: { Args: { person_id: string }; Returns: boolean };
       is_workspace_login: {
         Args: { domain: string; login_data: Json; provider_name: string };
@@ -20931,6 +20947,7 @@ export type Database = {
       latest_manual_age_check: { Args: { target_user_id: string }; Returns: Json };
       latest_material_legal_version: { Args: { target_document_id: string }; Returns: string };
       latest_place_json: { Args: { target_story_id: string }; Returns: Json };
+      latin_capitals: { Args: { name: string }; Returns: string };
       launch_task: { Args: Record<PropertyKey, never>; Returns: Json };
       layout_amount_rows: {
         Args: { allow_headings: boolean; field_name: string; value: Json };
@@ -23931,6 +23948,8 @@ export type Database = {
       require_tag_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
       require_teacher_checks_access: { Args: Record<PropertyKey, never>; Returns: undefined };
       require_website_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
+      reserved_reason_of_name: { Args: { name: string }; Returns: string };
+      reserved_reason_of_words: { Args: { matching_words: string[] }; Returns: string };
       restore_archived_rows: {
         Args: { archived_rows: Json; new_user_id: string; table_name: string };
         Returns: number;
@@ -26111,6 +26130,7 @@ export type Database = {
         Args: { code: string; new_user_id: string };
         Returns: boolean;
       };
+      username_readings: { Args: { name: string }; Returns: string[] };
       username_skeleton: { Args: { name: string }; Returns: string };
       uses_romanian_letters: { Args: { language_code: string }; Returns: boolean };
       verified_country_token: { Args: { max_age_seconds: number; token: string }; Returns: string };
@@ -26229,6 +26249,7 @@ export type Database = {
       word_total: { Args: { any_text: string }; Returns: number };
       words_between_spaces: { Args: { words: string }; Returns: string };
       words_in_language: { Args: { texts: Json; wanted_language: string }; Returns: Json };
+      words_without_edge_digits: { Args: { name: string }; Returns: string[] };
       working_days_after: { Args: { day_count: number; start_moment: string }; Returns: string };
       workspace_sign_in_holds: { Args: Record<PropertyKey, never>; Returns: boolean };
       world_language_codes: { Args: Record<PropertyKey, never>; Returns: string[] };

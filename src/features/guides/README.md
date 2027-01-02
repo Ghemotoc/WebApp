@@ -44,6 +44,9 @@ designs and the build on 28 Nov 2026, 23:06 UTC; boards A11 to A15).
   `lib/guideTranslation.ts` lays a translation over the English guide, and in `components/staff/`
   `GuideBlocksFields`, `GuidePictureFields`, `GuidePartFields`, `GuidePartList`, `GuidePictureField`
   and `GuideSettingField` draw them. The shapes are in `src/schemas/guideBlocks.ts`.
+- **A newer English guide** (S1-E11-122): each language keeps the guide it has until its own new text is
+  published, because `website_content()` compares a guide's translation with the English text of the day
+  that translation was published. Test: pgTAP 780.
 
 The guides are website content, stored in `cms_versions` beside the help pages; the server draws
 their search head in `server/guide-head.ts`. Home and the Writers' hub list staff's picks (GUIDES-5). See `docs/code-tour.md`, "Writing guides (GUIDES)".

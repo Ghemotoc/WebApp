@@ -12,7 +12,7 @@ values; the page links to those log lines (`/staff/audit-log?action=settings.`).
 - `components/DiscoverMixEditor.tsx` and `RateLimitsEditor.tsx`: the two settings with their own
   editors (`discover_shelves`, `rate_limits`).
 - `components/CategoriesSection.tsx`: the order of the categories.
-- `components/ReservedNamesSection.tsx` and `NameWordsSection.tsx`: the name rules (S1-E2-04).
+- `components/ReservedNamesSection.tsx` and `NameWordsSection.tsx`: the name rules (S1-E2-04), with the members whose name holds a staff title (`admin_names_like_staff()`, S1-E18-62).
 - `components/NudgeWordsSection.tsx`, `hooks/useNudgeWords.ts`, `api/nudgeWords.ts` (ADMIN-2d3): the kind-words nudge lists, one per language of the site (S1-E18-04), which the comment box checks in the browser before sending; `admin_add_nudge_word()` and `admin_remove_nudge_word()` (owner and admin, logged).
 - `components/MarketsSection.tsx`, `LanguagesList.tsx` and `MarketsList.tsx`: markets and languages
   (S1-E11-05); `lib/marketNames.ts` holds what the two lists share. `LanguageOpeningNeeds.tsx`
