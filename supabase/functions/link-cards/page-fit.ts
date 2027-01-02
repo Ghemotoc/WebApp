@@ -30,11 +30,15 @@ export interface PageColumn {
   sizes: readonly number[];
   /** The most lines of the title. */
   mostLines: number;
+  /** The most lines in the biggest size, unless the page breaks the title itself. */
+  mostLinesAtBiggest: number;
   /** Below this size, the title is tried again without the line under it. */
   wantsAtLeast: number;
   /** The line's size and the widest it may run. */
   lineSize: number;
   lineWidth: number;
+  /** The most rows of the line; a longer one is left out. */
+  mostLineRows: number;
   /** The least room between the words and the button. */
   gapAboveButton: number;
 }
@@ -52,9 +56,11 @@ export const wideColumn: PageColumn = {
   width: CARD_WIDTH - 2 * CARD_PADDING_X,
   sizes: [120, 104, 92, 80, 72, 64, 56],
   mostLines: 3,
+  mostLinesAtBiggest: 2,
   wantsAtLeast: 80,
   lineSize: 36,
   lineWidth: 880,
+  mostLineRows: 4,
   gapAboveButton: 44,
 };
 
@@ -64,9 +70,12 @@ export const narrowColumn: PageColumn = {
   width: CARD_WIDTH - 2 * CARD_PADDING_X - PIECE_WIDTH - PIECE_GAP,
   sizes: [76, 68, 60, 54, 48, 44],
   mostLines: 4,
+  mostLinesAtBiggest: 4,
   wantsAtLeast: 60,
   lineSize: 30,
   lineWidth: 592,
+  // Sasha, 2 January 2027: three or four small rows beside a piece are too many.
+  mostLineRows: 2,
   gapAboveButton: 32,
 };
 
@@ -174,7 +183,8 @@ export function balancedRows<Item>(items: Item[], widthOf: (row: Item[]) => numb
 }
 
 /**
- * Gives a last row of one word the word before it too, when there is room.
+ * Gives a last row of one word the word before it too, when there is room, but never leaves another
+ * word alone in the middle ("Where to post / your / writing online").
  *
  * @param rows - the rows
  * @param widthOf - how wide some words are in one row
@@ -186,6 +196,7 @@ function withoutLonelyWord<Item>(rows: Item[][], widthOf: (row: Item[]) => numbe
   const before = rows.at(-2);
   const moved = before?.at(-1);
   if (last?.length !== 1 || before === undefined || before.length < 2 || moved === undefined) return rows;
+  if (rows.length > 2 && before.length === 2) return rows;
   const fuller = [moved, ...last];
   if (widthOf(fuller) > room) return rows;
   return [...rows.slice(0, -2), before.slice(0, -1), fuller];
@@ -265,14 +276,11 @@ function biggestTitle(
   for (const size of column.sizes) {
     const lines = titleLinesAt(pageLines, size, column.width);
     if (lines.length > column.mostLines || hasShortWordAlone(lines)) continue;
-    if (size === column.sizes[0] && standsOnButton(pageLines, lines)) continue;
+    if (size === column.sizes[0] && standsOnButton(pageLines, lines, column)) continue;
     if (titleFits(lines, size, lineHeight, column)) return { lines, size };
   }
   return { lines: [], size: 0 };
 }
-
-/** From this many lines on, a title in the biggest size stands almost on the button. */
-const MANY_LINES = 3;
 
 /**
  * Whether a title in the biggest size comes too near the button (Sasha, 2 January 2027). The home page's
@@ -280,10 +288,11 @@ const MANY_LINES = 3;
  *
  * @param pageLines - the title as the page breaks it
  * @param lines - its lines on the picture
+ * @param column - where the words stand
  * @returns true when the next smaller size looks better
  */
-function standsOnButton(pageLines: TitleLine[], lines: TitleLine[]): boolean {
-  return pageLines.length === 1 && lines.length >= MANY_LINES;
+function standsOnButton(pageLines: TitleLine[], lines: TitleLine[], column: PageColumn): boolean {
+  return pageLines.length === 1 && lines.length > column.mostLinesAtBiggest;
 }
 
 /** A word this short never fills a line of its own between or after longer ones ("für", "fra"). */
@@ -327,7 +336,8 @@ function verySmallTitle(pageLines: TitleLine[], column: PageColumn): { lines: Ti
 export function fitPage(pageLines: TitleLine[], line: string, column: PageColumn): FittedPage {
   // Step 1: the title with its line.
   const style: TextStyle = { font: 'inter-400', fontSize: column.lineSize };
-  const rows = balancedText(line, style, column.lineWidth);
+  const allRows = balancedText(line, style, column.lineWidth);
+  const rows = allRows.length > column.mostLineRows ? [] : allRows;
   const rowHeight = column.lineSize * LINE_LEADING;
   const lineHeight = rows.length === 0 ? 0 : LINE_GAP + rows.length * rowHeight;
   const withLine = biggestTitle(pageLines, lineHeight, column);
@@ -347,6 +357,9 @@ export function fitPage(pageLines: TitleLine[], line: string, column: PageColumn
   return { titleLines: title.lines, titleSize: title.size, lineRows: keepsLine && !hitsCat ? rows : [] };
 }
 
+/** The smallest words of a button, so they can be read in a chat. */
+const SMALLEST_BUTTON = 26;
+
 /** The button's words and sides at a size. */
 export interface FittedButton {
   fontSize: number;
@@ -361,12 +374,26 @@ export interface FittedButton {
  * @returns the size of its words, never under 26 px, and the room at each side
  */
 export function fitPageButton(label: string, column: PageColumn): FittedButton {
-  const rightEdge = ({ fontSize, side }: FittedButton) =>
-    column.left + textWidth(label, 'inter-600', fontSize) + 2 * side;
   let button: FittedButton = { fontSize: 36, side: 44 };
-  while (button.fontSize > 26 && rightEdge(button) > CAT_LEFT - 12) {
+  while (button.fontSize > SMALLEST_BUTTON && !isClearOfCat(label, button, column)) {
     const fontSize = button.fontSize - 2;
     button = { fontSize, side: fontSize < 32 ? 28 : 36 };
   }
   return button;
+}
+
+/** Whether a button of a size ends before the cat. */
+function isClearOfCat(label: string, { fontSize, side }: FittedButton, column: PageColumn): boolean {
+  return column.left + textWidth(label, 'inter-600', fontSize) + 2 * side <= CAT_LEFT - 12;
+}
+
+/**
+ * Whether a button's words have room beside the cat.
+ *
+ * @param label - its words
+ * @param column - where the words stand
+ * @returns false when even the smallest words would touch the cat, so the picture needs a shorter button
+ */
+export function buttonHasRoom(label: string, column: PageColumn): boolean {
+  return isClearOfCat(label, fitPageButton(label, column), column);
 }

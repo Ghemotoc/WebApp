@@ -1,7 +1,7 @@
 -- Database tests for the link preview pictures in every language of the site (S1-E18-36; Robert, 24 Dec 2026).
 -- What it proves:
 -- - a card's language follows the story or member in any of the ten languages, else English;
--- - Romanian and English landing cards keep the details they had, so no such picture is drawn again; a page
+-- - Romanian and English landing cards hold no words of another language; a page
 --   has a card only in the languages it is written in;
 -- - a page asks for a card in its language and gets the English one until that is drawn;
 -- - a private space's page gets the no-name picture in each language, and never the space's name;
@@ -64,8 +64,8 @@ select is((select string_agg(code, ' ' order by code) from landing
            join public.link_cards on subject_kind = 'landing' and subject_id = subject and stale), 'en ro sv',
   'publishing a page gives it a card in each language it is written in, not in one with an empty title');
 select is(public.link_card_details('landing', (select subject from landing where code = 'en')) -> 'hero',
-  '{"ro": {"title": "Iarna", "intro": "Azi."}, "en": {"title": "Winter", "intro": "Today."}}'::jsonb,
-  'the English card''s details are as they were, so it is not drawn again');
+  '{"kind": "hero", "ro": {"title": "Iarna", "intro": "Azi."}, "en": {"title": "Winter", "intro": "Today."}}'::jsonb,
+  'the English card holds its own words and the Romanian ones, and no Swedish');
 select is(public.link_card_details('landing', (select subject from landing where code = 'sv')) #>> '{hero,sv,title}',
   'Vinter', 'the Swedish card carries the Swedish words');
 select is(public.link_card_details('landing', (select subject from landing where code = 'de')), null,

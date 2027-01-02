@@ -9,8 +9,8 @@ import { describe, expect, it } from 'vitest';
 import englishWords from '../../../src/locales/en/linkCards.json';
 import romanianWords from '../../../src/locales/ro/linkCards.json';
 
+import { canDrawCard } from './can-draw';
 import {
-  canDrawCard,
   cardColours,
   type CardBrand,
   type CardChild,

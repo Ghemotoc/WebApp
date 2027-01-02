@@ -19,8 +19,9 @@ Robert, 11 Dec 2026: "Supabase, on each change").
   private space, class), `website-drawings.ts` (site, help page, guide, landing page, join,
   invitation; board P05), `card-parts.ts` (the shared pieces) and `cards.ts` (types, colours,
   words): what each card holds, as plain trees, so Vitest checks the P07 rules without drawing.
-  `website-words.ts` picks a website card's words the same way the page heads do
-  (`src/lib/searchWords.ts`). Tested by `cards.test.ts`, `more-drawings.test.ts` and
+  `page-content.ts` says what the picture of a page from the staff editor shows (S1-E18-65),
+  `quote-marks.ts` gives its texts curly quotation marks in each language's own style, and
+  `can-draw.ts` whether the fonts hold its letters. Tested by `cards.test.ts`, `more-drawings.test.ts` and
   `website-drawings.test.ts`.
 - `page-card.ts`, `page-fit.ts`, `page-look.ts`, `page-pieces.ts` (Robert, 2 Jan 2027, S1-E18-65): the link
   picture of a page of the website, in the color of its hero, with a piece of the page beside its title.

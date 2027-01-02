@@ -78,6 +78,11 @@
     <string name="linkCards__card__actions__landing__contest">Partecipa al concorso</string>
     <string name="linkCards__card__actions__landing__campaign">Guarda la campagna</string>
     <string name="linkCards__card__actions__landing__information">Leggi di più</string>
+    <string name="linkCards__card__piece__chapterTitle">Titolo del capitolo</string>
+    <string name="linkCards__card__piece__startWriting">Comincia a scrivere qui.</string>
+    <string name="linkCards__card__piece__sayHello">Saluta</string>
+    <string name="linkCards__card__piece__swapChapter">Scambia un primo capitolo</string>
+    <string name="linkCards__card__piece__nowReading">Che cosa stai leggendo?</string>
     <!-- %1 = count -->
     <plurals name="linkCards__card__chapters">
         <item quantity="one">%1$s capitolo</item>

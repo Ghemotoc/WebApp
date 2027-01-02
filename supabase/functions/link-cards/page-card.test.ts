@@ -95,6 +95,17 @@ describe('the title of a page’s picture', () => {
     expect(home.titleSize).toBe(wideColumn.sizes[0]);
   });
 
+  it('leaves no word alone in the middle of three lines', () => {
+    const { titleLines } = fitPage([lineOf('Where to post your writing online')], '', narrowColumn);
+    expect(titleLines.slice(0, -1).every((line) => line.length > 1)).toBe(true);
+  });
+
+  it('has at most two rows of words under it beside a piece, and more without one', () => {
+    const line = 'A page that asks a writer one question after the other until a whole story stands there, from the first idea on.';
+    expect(fitPage([lineOf('Story ideas')], line, narrowColumn).lineRows).toEqual([]);
+    expect(fitPage([lineOf('Story ideas')], line, wideColumn).lineRows.length).toBeGreaterThan(2);
+  });
+
   it('breaks where the page breaks it, with the last part in raspberry italics', () => {
     const tree = pageCardTree(cardWith({ title: ['Read more.', 'Write more.'], titleAccent: 'Talk about it.' }), brand);
     const accent = nodesOf(tree).filter((node) => node.props.style?.fontStyle === 'italic');
@@ -114,6 +125,19 @@ function nodesOf(child: CardChild | CardChild[] | undefined): CardNode[] {
   if (Array.isArray(child)) return child.flatMap(nodesOf);
   return [child, ...nodesOf(child.props.children)];
 }
+
+describe('the two steps of a guide', () => {
+  it('get smaller when they are long, and the second one goes before it is cut', () => {
+    const sizesOf = (headings: string[]) =>
+      nodesOf(pageCardTree(cardWith({ piece: { kind: 'guide', headings } }), brand))
+        .filter((node) => node.props.style?.fontFamily === 'Literata' && headings.join(' ').includes(textsOf(node).join(' ')))
+        .map((node) => Number(node.props.style?.fontSize));
+    expect(sizesOf(['Watch it work', 'Find the slips'])).toEqual([42, 42]);
+    const long = ['What Chekhov wrote to a younger writer', 'How to give constructive feedback in three parts'];
+    expect(Math.max(...sizesOf(long))).toBeLessThan(42);
+    expect(sizesOf(['A step that goes on and on '.repeat(5), 'The second step'])).toHaveLength(1);
+  });
+});
 
 describe('the pictures of the app’s own pages in ten languages', () => {
   it.each(pictures)('$page in $language keeps every word inside its room', ({ card }) => {

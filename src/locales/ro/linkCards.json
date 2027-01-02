@@ -85,6 +85,13 @@
         "campaign": "Vezi campania",
         "information": "Citește mai mult"
       }
+    },
+    "piece": {
+      "chapterTitle": "Titlul capitolului",
+      "startWriting": "Începe să scrii aici.",
+      "sayHello": "Salută",
+      "swapChapter": "Fă schimb de capitole",
+      "nowReading": "Ce citești?"
     }
   },
   "alt": {

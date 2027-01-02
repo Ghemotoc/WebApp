@@ -88,6 +88,13 @@
         "campaign": "Guarda la campagna",
         "information": "Leggi di più"
       }
+    },
+    "piece": {
+      "chapterTitle": "Titolo del capitolo",
+      "startWriting": "Comincia a scrivere qui.",
+      "sayHello": "Saluta",
+      "swapChapter": "Scambia un primo capitolo",
+      "nowReading": "Che cosa stai leggendo?"
     }
   },
   "alt": {

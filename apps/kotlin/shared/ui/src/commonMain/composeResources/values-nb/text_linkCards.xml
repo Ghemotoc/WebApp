@@ -78,6 +78,11 @@
     <string name="linkCards__card__actions__landing__contest">Delta i konkurransen</string>
     <string name="linkCards__card__actions__landing__campaign">Se kampanjen</string>
     <string name="linkCards__card__actions__landing__information">Les mer</string>
+    <string name="linkCards__card__piece__chapterTitle">Kapitteltittel</string>
+    <string name="linkCards__card__piece__startWriting">Begynn å skrive her.</string>
+    <string name="linkCards__card__piece__sayHello">Si hei</string>
+    <string name="linkCards__card__piece__swapChapter">Bytt et første kapittel</string>
+    <string name="linkCards__card__piece__nowReading">Hva leser du?</string>
     <!-- %1 = count -->
     <plurals name="linkCards__card__chapters">
         <item quantity="one">%1$s kapittel</item>

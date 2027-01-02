@@ -24,7 +24,7 @@
  *    (the same key). Until both are set the job does nothing and pages keep the colour square.
  * Supabase gives every Edge Function SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
  *
- * Fonts: Inter 400 and 600 and Literata 600 as WOFF files in fonts/, one a
+ * Fonts: Inter 400 and 600 and Literata 600, upright and italic, as WOFF files in fonts/, one a
  * weight with every letter set merged in (the drawing library reads TTF, OTF and WOFF, not
  * WOFF2; scripts/link-cards/merge-card-fonts.py), from Fontsource, SIL Open Font Licence
  * (fonts/OFL-*.txt). The brand is the quiet cat from the brand kit, in brand/.
@@ -52,15 +52,17 @@ declare const Deno: {
 type CardFont = DrawingFont;
 
 /**
- * The font files: family, file prefix and weight. Each is ONE file holding every letter set
+ * The font files: family, file, weight and style. Each is ONE file holding every letter set
  * (latin, latin-ext, cyrillic, greek, vietnamese), merged by
  * scripts/link-cards/merge-card-fonts.py: given separate letter-set files the drawing library
  * fell back between them letter by letter, drawing Ă in the wrong weight and Ț as a box.
  */
-const fontFiles: Array<{ name: string; prefix: string; weight: 400 | 600 | 700 }> = [
-  { name: 'Inter', prefix: 'inter', weight: 400 },
-  { name: 'Inter', prefix: 'inter', weight: 600 },
-  { name: 'Literata', prefix: 'literata', weight: 600 },
+const fontFiles: Array<{ name: string; file: string; weight: 400 | 600; style: 'normal' | 'italic' }> = [
+  { name: 'Inter', file: 'inter-400', weight: 400, style: 'normal' },
+  { name: 'Inter', file: 'inter-600', weight: 600, style: 'normal' },
+  { name: 'Literata', file: 'literata-600', weight: 600, style: 'normal' },
+  // For the colored end of a headline and the directions of a play. It holds the Latin letters only.
+  { name: 'Literata', file: 'literata-600-italic', weight: 600, style: 'italic' },
 ];
 
 /**
@@ -89,9 +91,9 @@ let loadedFonts: Promise<CardFont[]> | null = null;
 function cardFonts(): Promise<CardFont[]> {
   if (loadedFonts === null) {
     const reads = fontFiles.map(async (family): Promise<CardFont> => {
-      const bytes = await readOwnFile(`fonts/${family.prefix}-${family.weight}.woff`);
+      const bytes = await readOwnFile(`fonts/${family.file}.woff`);
       const data = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
-      return { name: family.name, data, weight: family.weight, style: 'normal' };
+      return { name: family.name, data, weight: family.weight, style: family.style };
     });
     loadedFonts = Promise.all(reads);
   }

@@ -11,8 +11,8 @@ import englishWords from '../../../src/locales/en/linkCards.json';
 import romanianWords from '../../../src/locales/ro/linkCards.json';
 import { linkPreviewPalette } from '../../../server/link-preview-palette';
 
+import { canDrawCard } from './can-draw';
 import {
-  canDrawCard,
   cardColours,
   cardTitleSize,
   chaptersPhrase,

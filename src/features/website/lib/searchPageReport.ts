@@ -6,13 +6,12 @@
  * words with the same functions the Cloudflare handlers use (src/lib/searchWords.ts) and only
  * adds what the screen needs on top: the share picture, the pictures without alt text and the
  * main heading.
- * - The home page and help pages share the site's large share picture, whose alt text is the
- *   site's name (server/website-head.ts), and show one main heading: the headline or the title.
- * - A landing page's card is its theme's colour card, whose alt text is the page's title
- *   (server/landing-preview.ts); its own pictures need alt text in both languages, and its one
- *   main heading is the hero's title.
+ * - Every row shows the site's own picture, which a page has until its picture is drawn (S1-E18-65).
+ * - The home page and help pages show one main heading: the headline or the title.
+ * - A landing page's own pictures need alt text in both languages, and its one main heading is the
+ *   hero's title.
  * Who calls it: api/staff/searchPages.ts, for each row admin_search_pages() answers.
- * What it calls: src/lib/searchWords.ts and the link preview colours (server/link-preview-palette.ts).
+ * What it calls: src/lib/searchWords.ts and the drawn pictures (server/page-pictures.ts).
  */
 import { brand } from '@/config/brand';
 import { fitSearchTitle } from '@/lib/searchTitle';
@@ -26,7 +25,6 @@ import {
   type SearchWarning,
 } from '@/lib/searchWords';
 
-import { linkPreviewPalette } from '../../../../server/link-preview-palette';
 import { pagePicture } from '../../../../server/page-pictures';
 
 import { withBrand } from './brandText';
@@ -63,12 +61,8 @@ export interface SearchPageReport {
   warnings: SearchWarning[];
 }
 
-/** The colours public/link-previews/ has a card for, the same list the landing handler reads. */
-const landingCardColours = Object.keys(linkPreviewPalette);
-
 /** A landing page's content, as far as the report reads it. */
 interface LandingContent {
-  theme?: unknown;
   blocks?: unknown;
   search?: { hidden?: unknown; ro?: unknown };
 }
@@ -93,6 +87,16 @@ function objectOf(content: unknown): Record<string, unknown> {
  */
 function isBlank(value: unknown): boolean {
   return typeof value !== 'string' || value.trim() === '';
+}
+
+/**
+ * The site's own share picture.
+ *
+ * @param language - the language of its headline
+ * @returns its path on the site
+ */
+function generalPicture(language: string): string {
+  return pagePicture('general', language, { siteName: brand.productName, origin: '' }).url;
 }
 
 /**
@@ -124,7 +128,7 @@ function websiteReport(
   return {
     words,
     resultTitle,
-    sharePicture: pagePicture('general', language, { siteName: brand.productName, origin: '' }).url,
+    sharePicture: generalPicture(language),
     warnings,
   };
 }
@@ -147,8 +151,6 @@ function landingReport(
   ).length;
   // Step 2: the one main heading is the hero's title (LandingPageView).
   const heroTitle = landingPageWords({ blocks }).title;
-  const theme = typeof content.theme === 'string' ? content.theme : '';
-  const colour = landingCardColours.includes(theme) ? theme : 'plum';
   const warnings = searchWarnings({
     words,
     hasSharePicture: true,
@@ -158,7 +160,8 @@ function landingReport(
   return {
     words,
     resultTitle: fitSearchTitle(words.title, [], brand.productName),
-    sharePicture: `/link-previews/${colour}.png`,
+    // The screen reads the page in Romanian, as landingPageWords() does.
+    sharePicture: generalPicture('ro'),
     warnings,
   };
 }

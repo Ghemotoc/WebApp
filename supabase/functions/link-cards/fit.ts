@@ -99,6 +99,9 @@ export function fitsOneLine(text: string, style: TextStyle, width: number): bool
   return textWidth(text, style.font, style.fontSize, style.letterSpacing ?? 0) <= width;
 }
 
+/** The room between two words where a line may end: not before "?" or "»" and not after "«", as in French. */
+export const LINE_MAY_END = /(?<![«\s])\s+(?![\s?!:;»])/u;
+
 /**
  * Splits words into lines that each fit the width, filling each line before starting the next.
  * A word wider than the width alone gets a line of its own (the cut step deals with it).
@@ -111,7 +114,7 @@ export function fitsOneLine(text: string, style: TextStyle, width: number): bool
 export function wrapWords(text: string, style: TextStyle, width: number): string[] {
   const lines: string[] = [];
   let current = '';
-  for (const word of text.trim().split(/\s+/u)) {
+  for (const word of text.trim().split(LINE_MAY_END)) {
     const longer = current === '' ? word : `${current} ${word}`;
     if (current !== '' && !fitsOneLine(longer, style, width)) {
       lines.push(current);
