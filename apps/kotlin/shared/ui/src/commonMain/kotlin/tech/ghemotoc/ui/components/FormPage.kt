@@ -48,6 +48,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * @param title what the page is for, in a few words.
  * @param line what the person needs to know before the first field, or null.
  * @param onBack goes back one step inside the screen; null when Back leaves the screen.
+ * @param startsLower true when messages follow this page, so the title stands where theirs stands.
  */
 @Composable
 fun FormPage(
@@ -55,10 +56,11 @@ fun FormPage(
     modifier: Modifier = Modifier,
     line: String? = null,
     onBack: (() -> Unit)? = null,
+    startsLower: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     PaperPage(modifier, onBack) {
-        FormColumn(top = GhemotocSpace.small) {
+        FormColumn(top = if (startsLower) GhemotocSpace.messageTop else GhemotocSpace.small) {
             FormTitle(title, line)
             content()
         }
