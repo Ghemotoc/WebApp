@@ -107,7 +107,10 @@ def grid(table):
                 i = occ.get((k, c))
                 if i is not None and i not in used and i not in ids: ids.append(i)
             used.update(ids)
-            t = SEP.join(cells[i][0] for i in ids if cells[i][0] not in LAYOUT)
+            t = ""
+            for x in (cells[i][0] for i in ids if cells[i][0] not in LAYOUT):
+                # a cell that already ends with a punctuation mark is joined to the next with a space only
+                t = x if not t else t + (" " if unicodedata.category(t[-1]).startswith("P") else SEP) + x
             if t: row.append(t)
         if row: out.append(row)
     # a cell mark "|" left in a cell's text is a cell break when the row then has as many cells as the others
