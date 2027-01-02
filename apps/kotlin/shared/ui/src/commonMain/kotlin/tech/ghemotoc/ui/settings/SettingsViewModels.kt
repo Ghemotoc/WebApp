@@ -25,7 +25,7 @@ class MessageSettingsViewModel(backend: GhemotocBackend) : ViewModel() {
 /** Notifications. */
 class EmailSettingsViewModel(backend: GhemotocBackend) : ViewModel() {
     /** Its state and changes. */
-    val model = SettingsPageModel(viewModelScope, backend.session.signInState, backend.memberSettings::emails)
+    val model = SettingsPageModel(viewModelScope, backend.session.signInState, backend.memberSettings::emailSettings)
 }
 
 /** Blocked accounts. */

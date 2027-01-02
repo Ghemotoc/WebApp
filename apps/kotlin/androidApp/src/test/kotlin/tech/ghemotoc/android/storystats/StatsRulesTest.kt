@@ -12,6 +12,7 @@ import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.ui.storystats.StatsCsvWords
 import tech.ghemotoc.ui.storystats.busiestHour
 import tech.ghemotoc.ui.storystats.chaptersFoldedAway
+import tech.ghemotoc.ui.storystats.followerHeights
 import tech.ghemotoc.ui.storystats.rateText
 import tech.ghemotoc.ui.storystats.statsCsvText
 import tech.ghemotoc.ui.storystats.statsFileName
@@ -91,5 +92,19 @@ class StatsRulesTest {
         assertEquals("9.4", rateText(9.4))
         assertEquals("9", rateText(9.0))
         assertEquals("0.5", rateText(0.5))
+    }
+
+    @Test
+    fun `the line of followers ends three round steps up, as on the website`() {
+        // 244 needs steps of 100, so the top is 300.
+        assertEquals(listOf(0.0, 0.5, 244 / 300.0), followerHeights(listOf(0, 150, 244)))
+        // A few followers never fill the chart: the top is at least 6.
+        assertEquals(listOf(1.0), followerHeights(listOf(6)))
+    }
+
+    @Test
+    fun `fewer than five followers stand at one height, whatever their number`() {
+        assertEquals(listOf(2.5 / 6, 5.0 / 6), followerHeights(listOf(null, 5)))
+        assertEquals(emptyList(), followerHeights(emptyList()))
     }
 }

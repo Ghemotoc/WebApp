@@ -3,7 +3,7 @@
  * get fixed answers; Supabase Auth and the sign-up trigger are tested in
  * supabase/tests/database/023 and 157 and in e2e/sign-up.spec.ts.
  */
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -18,6 +18,7 @@ import { useAgeRules } from '../hooks/useAgeRules';
 import { useInviteCheck } from '../hooks/useInviteCheck';
 import { checkPasswordLeak } from '../lib/passwordLeak';
 
+import { inviteRuleWaitMilliseconds } from '../hooks/useInviteRule';
 import { SignUpPage } from './SignUpPage';
 
 vi.mock('@/features/account/api/accountNames', () => ({ checkHandle: vi.fn() }));
@@ -582,5 +583,40 @@ describe('SignUpPage with the waiting list (WAITLIST-1)', () => {
     expect(
       screen.queryByRole('radiogroup', { name: 'What do you want to do here?' }),
     ).not.toBeInTheDocument();
+  });
+});
+
+describe('before the page knows whether joining is by invitation (S1-E2-37)', () => {
+  /** The switches as they are before an answer: every switch answers with the caller's default. */
+  function unansweredFlags(hasFailed: boolean) {
+    vi.mocked(useFeatureFlags).mockReturnValue({
+      isOn: (_key: string, safeDefault: boolean) => safeDefault,
+      isLoaded: false,
+      hasFailed,
+    });
+  }
+
+  it('shows grey shapes while the answer is on its way, never the invitation words', () => {
+    unansweredFlags(false);
+    openSignUp('/sign-up');
+    expect(screen.getByTestId('sign-up-placeholder')).toBeInTheDocument();
+    expect(screen.queryByText('The test is by invitation')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Email')).not.toBeInTheDocument();
+  });
+
+  it('shows the form when the answer does not come', () => {
+    unansweredFlags(true);
+    openSignUp('/sign-up');
+    expect(screen.getByLabelText('Email')).toBeInTheDocument();
+    expect(screen.queryByText('The test is by invitation')).not.toBeInTheDocument();
+  });
+
+  it('shows the form after five seconds of silence', () => {
+    vi.useFakeTimers();
+    unansweredFlags(false);
+    openSignUp('/sign-up');
+    act(() => vi.advanceTimersByTime(inviteRuleWaitMilliseconds));
+    expect(screen.getByLabelText('Email')).toBeInTheDocument();
+    vi.useRealTimers();
   });
 });

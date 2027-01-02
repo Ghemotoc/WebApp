@@ -22,22 +22,38 @@ import tech.ghemotoc.ui.state.PageLoader
 /** Something that didn't work, said in one line at the foot of the page. */
 enum class WriterNotice { FollowNotSaved, FollowNotAllowed, NotUnblocked }
 
-/** One writer's page. @param handle the writer's username. @param onFollowed the reader now follows them. */
+/**
+ * One writer's page.
+ *
+ * @param handle the writer's username.
+ * @param isOnline asks the database whether that writer shows as online to the reader.
+ * @param onFollowed the reader now follows them.
+ */
 class WriterLoader(
     private val scope: CoroutineScope,
     signInState: Flow<SignInState>,
     private val repository: WriterRepository,
     private val handle: String,
+    private val isOnline: suspend (handle: String) -> Boolean,
     private val onFollowed: () -> Unit = {},
 ) {
     /** The page's loading rules and state. */
     val loader = PageLoader(scope, signInState) { isMember -> repository.page(handle, isMember) }
 
     private val currentNotice = MutableStateFlow<WriterNotice?>(null)
+    private val online = MutableStateFlow(false)
     private var isSaving = false
 
     /** The line to show, or null. */
     val notice: StateFlow<WriterNotice?> = currentNotice.asStateFlow()
+
+    /** True while the writer shows as online to the reader (S1-E16-98). */
+    val isWriterOnline: StateFlow<Boolean> = online.asStateFlow()
+
+    /** Asks again whether the writer is online; only for a page whose [WriterContent.canBeOnline] is true. */
+    fun askOnline() {
+        scope.launch { online.value = isOnline(handle) }
+    }
 
     /** The line was shown. */
     fun noticeShown() {
@@ -85,6 +101,7 @@ class WriterViewModel(backend: GhemotocBackend, language: String, handle: String
         backend.session.signInState,
         WriterRepository(backend.calls, language),
         handle,
+        backend.onlineStatus::isOnline,
         backend.phoneNotifications::followed,
     )
 }

@@ -59,9 +59,9 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The state under the bar. */
+/** The state under the bar. @param isOnline the writer shows as online to the reader. */
 @Composable
-internal fun WriterBody(state: ScreenState<WriterContent>, actions: WriterActions) {
+internal fun WriterBody(state: ScreenState<WriterContent>, isOnline: Boolean, actions: WriterActions) {
     val failedTries = rememberFailedTries(state)
     when (state) {
         ScreenState.Loading -> PageSection { WriterSkeleton() }
@@ -70,7 +70,7 @@ internal fun WriterBody(state: ScreenState<WriterContent>, actions: WriterAction
             DataProblem.NotFound -> WriterUnavailable()
             else -> StartPage { CouldNotLoad(state.problem, failedTries, actions.tryAgain) }
         }
-        is ScreenState.Ready -> WriterPage(state.value, actions)
+        is ScreenState.Ready -> WriterPage(state.value, isOnline, actions)
     }
 }
 
@@ -81,10 +81,10 @@ internal fun WriterUnavailable() =
 
 /** The page of a writer who is there. */
 @Composable
-internal fun WriterPage(content: WriterContent, actions: WriterActions) {
+internal fun WriterPage(content: WriterContent, isOnline: Boolean, actions: WriterActions) {
     val profile = content.profile
     PageList {
-        item(key = "head") { WriterHead(content) }
+        item(key = "head") { WriterHead(content, isOnline) }
         if (content.canFollow) {
             item(key = "follow") {
                 PageSection { FollowButton(content.follow.following, profile.displayName, actions.follow) }

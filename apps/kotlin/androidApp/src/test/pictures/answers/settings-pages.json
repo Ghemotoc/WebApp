@@ -1,4 +1,51 @@
 {
+    "my_writing_days {}": {
+        "today": "2026-12-24",
+        "is_week_shown": true,
+        "are_milestones_shown": true,
+        "days_per_week": 4,
+        "month_goal": 15000,
+        "can_show_streak": true,
+        "shows_streak": false,
+        "week": [
+            {
+                "day": "2026-12-21",
+                "wrote": true
+            },
+            {
+                "day": "2026-12-22",
+                "wrote": false
+            },
+            {
+                "day": "2026-12-23",
+                "wrote": true
+            },
+            {
+                "day": "2026-12-24",
+                "wrote": true
+            },
+            {
+                "day": "2026-12-25",
+                "wrote": false
+            },
+            {
+                "day": "2026-12-26",
+                "wrote": false
+            },
+            {
+                "day": "2026-12-27",
+                "wrote": false
+            }
+        ],
+        "streak": null,
+        "month": {
+            "start": "2026-12-01",
+            "last_day": "2026-12-31",
+            "words": 6240,
+            "goal": 15000
+        },
+        "milestones": null
+    },
     "get_chapter {\"chapter_code\":\"smp00103\",\"story_slug\":\"sample-1\"}": {
         "id": "e3b9387e-7816-469c-b617-b0011baa408f",
         "body": "The lamps went out at nine, as they did every Thursday, and the singing started.\n\nMara had counted forty voices on her first night. Tonight she counted **forty-one**. The last one was low and a little late, the way an echo is late, but no wall in the salt mine had ever known the words.\n\n> “Again,” said the foreman. “From the river.”\n\nSo they sang it again, from the river. Mara put down her pencil. *She had not written that verse.* Nobody had.\n\n***\n\nIn the morning there were footprints in the salt, small ones, going the wrong way.\n\n## Below the third gallery\n\nThe foreman kept a list of things that should not be there:\n\n- a window\n- the smell of apples\n- a child’s glove, still warm\n\nHe read it to the new men on their first day. He never said which of them he had seen for himself, and nobody had the courage to ask. The lift went down for eleven minutes. After the ninth minute people stopped talking.\n\n“You’ll hear it,” he said. “Everybody hears it. The trick is not to answer.”\n\nMara had answered on the very first night.",
@@ -1287,6 +1334,7 @@
             "handle": "teacher"
         }
     ],
+    "profiles?marketing_email_opt_in": [{ "marketing_email_opt_in": false }],
     "profiles?handle,pen_name,bio,headline,website_url,initials_colour": [
         {
             "handle": "teacher",

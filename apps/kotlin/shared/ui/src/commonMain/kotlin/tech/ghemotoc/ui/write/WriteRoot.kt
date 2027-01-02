@@ -28,6 +28,7 @@ import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DeletedStory
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.data.WritingDays
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.EmptyPage
 import tech.ghemotoc.ui.components.IconButton
@@ -62,10 +63,13 @@ import tech.ghemotoc.ui.resources.appEmptyPages__headline__writeVisitor
 import tech.ghemotoc.ui.resources.appEmptyPages__line__write
 import tech.ghemotoc.ui.resources.appWrite__characterNames
 import tech.ghemotoc.ui.resources.appWrite__start__title
+import tech.ghemotoc.ui.resources.atlas__words__numbers
 import tech.ghemotoc.ui.resources.common__nav__menu__writingGuides
 import tech.ghemotoc.ui.resources.common__nav__write
+import tech.ghemotoc.ui.resources.hub__hub__writingDays__heading
 import tech.ghemotoc.ui.resources.prompts__topic__back
 import tech.ghemotoc.ui.resources.storyStats__title
+import tech.ghemotoc.ui.resources.writing__allComments__heading
 import tech.ghemotoc.ui.resources.yourWriting__newStory
 import tech.ghemotoc.ui.signin.JoinFree
 import tech.ghemotoc.ui.signin.JoinOrLogIn
@@ -224,7 +228,7 @@ private fun StoriesPage(content: WriteContent, onSolved: () -> Unit) {
     PageList {
         topOfPage(content, onSolved)
         storyRows(content) { navigator.open(AppRoute.StoryChapters(it)) }
-        item(key = "links") { PageSection(top = GhemotocSpace.section) { WriterLinks(content.deleted) } }
+        item(key = "links") { PageSection(top = GhemotocSpace.section) { WriterLinks(content) } }
     }
 }
 
@@ -240,15 +244,30 @@ private fun LazyListScope.topOfPage(content: WriteContent, onSolved: () -> Unit)
     }
 }
 
-/** How the stories are read (on the website), the deleted ones, the prompts, the names and the guides. */
+/** How the stories are read, what readers wrote, the writing days, the deleted ones, the prompts, the names and the guides. */
 @Composable
-internal fun WriterLinks(deleted: List<DeletedStory>) {
+internal fun WriterLinks(content: WriteContent) {
     val navigator = LocalAppNavigator.current
     Column {
         SettingRow(stringResource(Res.string.storyStats__title), onOpen = { navigator.open(AppRoute.StoryStats()) })
-        RecentlyDeletedRow(deleted)
+        SettingRow(stringResource(Res.string.writing__allComments__heading), onOpen = { navigator.open(AppRoute.ReaderComments) })
+        WritingDaysRow(content.writingDays)
+        RecentlyDeletedRow(content.deleted)
         PromptsAndGuides()
     }
+}
+
+/** The way to the writing days, with "3 of 4" for a member with a target; gone while the team has switched them off. */
+@Composable
+private fun WritingDaysRow(days: WritingDays?) {
+    if (days?.isWeekShown == false) return
+    val navigator = LocalAppNavigator.current
+    val target = days?.daysPerWeek
+    SettingRow(
+        stringResource(Res.string.hub__hub__writingDays__heading),
+        onOpen = { navigator.open(AppRoute.WritingDays) },
+        value = if (target == null) null else stringResource(Res.string.atlas__words__numbers, days.daysWritten, target),
+    )
 }
 
 /** The way to the writing prompts, the names for characters and the writing guides, always the last rows. */

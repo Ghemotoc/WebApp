@@ -13,7 +13,6 @@
     <string name="appAtlas__eventFailed">O evento não foi excluído. Tente de novo.</string>
     <!-- %1 = title -->
     <string name="appAtlas__deleteEvent">Excluir “%1$s”? Não dá para desfazer.</string>
-    <string name="appAtlas__characterHint">Os leitores veem este personagem enquanto Personagens, o mapa ou a árvore forem públicos.</string>
     <!-- %1 = number, %2 = name -->
     <string name="appAtlas__actHeading">Ato %1$s. %2$s</string>
     <string name="appAtlas__limit">No plano Grátis, uma história não comporta mais.</string>

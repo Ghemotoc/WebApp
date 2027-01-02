@@ -12,12 +12,14 @@ package tech.ghemotoc.data
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.nullable
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 import tech.ghemotoc.core.database.GetWriterProfileRpc
+import tech.ghemotoc.core.database.MyFollowersRpc
 import tech.ghemotoc.core.database.SetMyBioRpc
 import tech.ghemotoc.core.database.SetMyHandleRpc
 import tech.ghemotoc.core.database.SetMyHeadlineAndWebsiteRpc
@@ -113,6 +115,13 @@ private data class SettingValueRow(val key: String, val value: JsonElement? = nu
 
 /** Reads and changes the member's own profile. */
 class MyProfileRepository(private val calls: DatabaseCalls, private val tables: TableReads) {
+    /**
+     * The member's own followers, the newest first. The database answers only the caller's list
+     * (Q50: nobody sees who follows another writer).
+     */
+    suspend fun followers(): DataResult<List<MyFollowersRpc.Row>> =
+        calls.call(MyFollowersRpc.NAME, JsonObject(emptyMap()), MyFollowersRpc.result)
+
     /** The member's own words and names. */
     suspend fun own(): DataResult<OwnProfile> =
         when (val rows = tables.rows("profiles", OWN_COLUMNS, OwnProfile.serializer())) {

@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Slip en fil her",
-      "kinds": "Word (.docx), LibreOffice (.odt), RTF (.rtf), EPUB (.epub), webside (.html), almindelig tekst (.txt) eller Markdown (.md)",
+      "kinds": "Word (.docx), PDF (.pdf), LibreOffice (.odt), RTF (.rtf), EPUB (.epub), webside (.html), almindelig tekst (.txt) eller Markdown (.md)",
       "rights": "Importér kun det, du selv har skrevet eller har ret til at dele.",
       "kept": "Vi beholder ikke filen. Kapitlerne gemmes som kladder, og andre medlemmer kan ikke se dem, før du publicerer."
     },
@@ -69,7 +69,7 @@
   },
   "problems": {
     "kind": "Vi kan ikke læse {{extension}}-filer. Gem den som .docx, .txt eller .md, og vælg den nye fil.",
-    "unknown": "Vi kan ikke læse filen. Vælg en fil, der er .docx, .odt, .rtf, .epub, .html, .txt eller .md.",
+    "unknown": "Vi kan ikke læse filen. Vælg en fil, der er .docx, .pdf, .odt, .rtf, .epub, .html, .txt eller .md.",
     "password": "Filen har en adgangskode. Gem en kopi uden, og vælg kopien.",
     "locked": "Bogen er låst mod kopiering, så vi kan ikke åbne den. Vælg en anden fil.",
     "broken": "Vi kunne ikke læse filen. Gem den som .docx igen, og vælg den nye fil.",

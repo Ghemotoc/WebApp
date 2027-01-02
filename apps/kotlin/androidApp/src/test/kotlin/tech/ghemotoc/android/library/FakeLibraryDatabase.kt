@@ -42,6 +42,7 @@ class FakeLibraryDatabase(var onShelf: List<String> = listOf("salt", "poppy")) :
         "my_follows" to """{"writers":[{"handle":"inkwolf","display_name":"inkwolf"}],"stories":[],
             "genres":["poetry"],"tags":["sea"]}""",
         "my_reading_habit" to "null",
+        "my_reading_goal" to """{"is_shown":true,"goal":null,"finished_this_month":0}""",
         "age_band" to "\"18_plus\"",
         "create_reading_list" to """{"id":"new"}""",
     )

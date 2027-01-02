@@ -9,6 +9,7 @@
     <string name="appSettings__whoSeesProfile">Who can see it</string>
     <string name="appSettings__peopleWithAccount">People with an account</string>
     <string name="appSettings__showOnline">Show when online</string>
+    <string name="appSettings__showOnlineHint">Only people you follow can see it.</string>
     <string name="appSettings__suggestToOthers">Suggest to other readers</string>
     <string name="appSettings__onProfile">On the profile</string>
     <string name="appSettings__reading">Reading</string>

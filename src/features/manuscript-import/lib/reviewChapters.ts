@@ -164,3 +164,31 @@ export function joinWithAbove(chapters: ReviewChapter[], id: string): ReviewChap
     return [chapter.id === upper.id ? joined : chapter];
   });
 }
+
+/**
+ * Carries the writer's names and left-out chapters over to the same file read another way
+ * (S1-E3-41, the switch for a PDF's lines).
+ *
+ * Splits and joins can't be carried over, because the text is cut anew.
+ *
+ * @param next - the chapters read the other way
+ * @param found - the chapters as they were found, before any change
+ * @param changed - the list as the writer has it now
+ * @returns the new list, and true when a split or a join was undone
+ */
+export function withChanges(
+  next: ReviewChapter[],
+  found: ReviewChapter[],
+  changed: ReviewChapter[],
+): [ReviewChapter[], boolean] {
+  const isSameCut =
+    changed.length === found.length &&
+    changed.length === next.length &&
+    changed.every((chapter, index) => chapter.id === found[index]?.id);
+  if (!isSameCut) return [next, true];
+  const carried = next.map((chapter, index) => {
+    const { title = chapter.title, isLeftOut = false } = changed[index] ?? {};
+    return { ...chapter, title, isLeftOut };
+  });
+  return [carried, false];
+}

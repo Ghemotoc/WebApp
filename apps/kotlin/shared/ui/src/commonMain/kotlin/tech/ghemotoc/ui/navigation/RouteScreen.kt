@@ -46,13 +46,14 @@ import tech.ghemotoc.ui.legal.LegalDocumentScreen
 import tech.ghemotoc.ui.library.EditShelfScreen
 import tech.ghemotoc.ui.library.FollowingScreen
 import tech.ghemotoc.ui.library.LibraryListScreen
+import tech.ghemotoc.ui.library.ReadingDaysScreen
 import tech.ghemotoc.ui.library.ShelfScreen
-import tech.ghemotoc.ui.ownstory.LeaveWhenDeleted
-import tech.ghemotoc.ui.ownstory.StorySettingsScreen
-import tech.ghemotoc.ui.parentconsent.ParentConsentScreen
 import tech.ghemotoc.ui.names.CharacterNamesScreen
 import tech.ghemotoc.ui.names.NameSearchScreen
 import tech.ghemotoc.ui.names.NamesByLetterScreen
+import tech.ghemotoc.ui.ownstory.LeaveWhenDeleted
+import tech.ghemotoc.ui.ownstory.StorySettingsScreen
+import tech.ghemotoc.ui.parentconsent.ParentConsentScreen
 import tech.ghemotoc.ui.prompts.EarlierPromptsScreen
 import tech.ghemotoc.ui.prompts.OnePromptScreen
 import tech.ghemotoc.ui.prompts.PromptListScreen
@@ -74,11 +75,14 @@ import tech.ghemotoc.ui.storylanguages.StoryLanguagesScreen
 import tech.ghemotoc.ui.storylanguages.TranslateChapterScreen
 import tech.ghemotoc.ui.storylanguages.TranslationChaptersScreen
 import tech.ghemotoc.ui.storystats.StoryStatsScreen
+import tech.ghemotoc.ui.write.ReaderCommentsScreen
+import tech.ghemotoc.ui.storyworld.SharedPlace
 import tech.ghemotoc.ui.storyworld.StoryWorldScreen
 import tech.ghemotoc.ui.write.ChapterEditorPage
 import tech.ghemotoc.ui.write.StoryChaptersScreen
 import tech.ghemotoc.ui.writer.WriterScreen
 import tech.ghemotoc.ui.writer.WriterShelvesScreen
+import tech.ghemotoc.ui.writingdays.WritingDaysScreen
 
 /**
  * Draws one pushed screen.
@@ -90,10 +94,11 @@ import tech.ghemotoc.ui.writer.WriterShelvesScreen
 fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
     // Logging in as someone else stays possible while an account is closing.
     if (route.isWayIn) {
-        ScreenOf(route, modifier)
+        NoticeOverPage(modifier) { page -> ScreenOf(route, page) }
     } else {
-        val noted = modifier.noteBeingHere(isReading = route is AppRoute.Chapter)
-        AccountClosingGate(noted) { ScreenOf(route, noted) }
+        NoticeOverPage(modifier.noteBeingHere(isReading = route is AppRoute.Chapter)) { page ->
+            AccountClosingGate(page) { ScreenOf(route, page) }
+        }
     }
 }
 
@@ -156,13 +161,16 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         }
         is AppRoute.StorySettings -> StorySettingsScreen(route.storySlug, modifier)
         is AppRoute.StoryStats -> StoryStatsScreen(route.storySlug, modifier)
+        AppRoute.ReaderComments -> ReaderCommentsScreen(modifier)
+        AppRoute.WritingDays -> WritingDaysScreen(modifier)
+        AppRoute.ReadingDays -> ReadingDaysScreen(modifier)
         is AppRoute.ChapterEditor -> ChapterEditorPage(route.chapterCode, modifier)
         is AppRoute.StoryLanguages -> StoryLanguagesScreen(route.storySlug, modifier)
         is AppRoute.TranslationChapters -> TranslationChaptersScreen(route.editionSlug, modifier)
         is AppRoute.TranslateChapter -> TranslateChapterScreen(route.chapterCode, modifier)
         is AppRoute.ChapterHistory -> ChapterHistoryScreen(route.chapterCode, modifier)
         is AppRoute.Atlas -> AtlasScreen(route.storySlug, route.page, route.itemId, modifier)
-        is AppRoute.StoryWorld -> StoryWorldScreen(route.storySlug, route.itemId, modifier)
+        is AppRoute.StoryWorld -> StoryWorldScreen(SharedPlace(route.storySlug), route.itemId, modifier)
         is AppRoute.StorySeries -> SeriesScreen(route.storySlug, modifier)
         is AppRoute.Series -> PublicSeriesScreen(route.seriesSlug, modifier)
         is AppRoute.HelpTopic -> HelpTopicScreen(route.topic, modifier)

@@ -8,7 +8,7 @@
     <string name="appSettings__newChapters">Neue Kapitel</string>
     <string name="appSettings__whoSeesProfile">Wer es sehen kann</string>
     <string name="appSettings__peopleWithAccount">Menschen mit einem Konto</string>
-    <string name="appSettings__showOnline">Zeigen, wenn ich online bin</string>
+    <string name="appSettings__showOnline">Zeigen, wann ich online bin</string>
     <string name="appSettings__suggestToOthers">Anderen Lesenden vorschlagen</string>
     <string name="appSettings__onProfile">Im Profil</string>
     <string name="appSettings__reading">Lesen</string>
@@ -52,4 +52,5 @@
     <string name="appSettings__phoneNotifications__blocked">Benachrichtigungen von %1$s sind in den Geräteeinstellungen ausgeschaltet.</string>
     <string name="appSettings__phoneNotifications__openSettings">Geräteeinstellungen öffnen</string>
     <string name="appSettings__phoneNotifications__failed">Die Benachrichtigungen ließen sich nicht einschalten. Versuche es später noch einmal.</string>
+    <string name="appSettings__showOnlineHint">Only people you follow can see it.</string>
 </resources>

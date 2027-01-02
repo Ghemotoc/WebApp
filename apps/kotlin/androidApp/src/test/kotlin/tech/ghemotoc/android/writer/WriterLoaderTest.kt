@@ -28,11 +28,12 @@ class WriterLoaderTest {
     private val scope = CoroutineScope(Job() + Dispatchers.Unconfined)
     private val signIn = MutableStateFlow(SignInState.SignedIn)
     private val database = FakeWriterDatabase()
+    private val onlineNow = mutableSetOf<String>()
 
     @AfterTest
     fun stop() = scope.cancel()
 
-    private fun open(): WriterLoader = WriterLoader(scope, signIn, WriterRepository(database, "en"), "inkwolf")
+    private fun open(): WriterLoader = WriterLoader(scope, signIn, WriterRepository(database, "en"), "inkwolf", isOnline = { it in onlineNow })
 
     private val WriterLoader.shown: WriterContent get() = assertNotNull(loader.page)
 
@@ -66,6 +67,29 @@ class WriterLoaderTest {
         assertFalse(open().shown.canFollow)
         database.answers["get_writer_profile"] = profileJson(iBlocked = true)
         assertFalse(open().shown.canFollow)
+    }
+
+    @Test
+    fun `a writer shows as online while the database says so`() {
+        val writer = open()
+        writer.askOnline()
+        assertFalse(writer.isWriterOnline.value)
+        onlineNow += "inkwolf"
+        writer.askOnline()
+        assertTrue(writer.isWriterOnline.value)
+        onlineNow.clear()
+        writer.askOnline()
+        assertFalse(writer.isWriterOnline.value)
+    }
+
+    @Test
+    fun `nobody asks whether they are online themselves, and a visitor never asks`() {
+        assertTrue(open().shown.canBeOnline)
+        database.answers["get_writer_profile"] = profileJson(isMe = true)
+        assertFalse(open().shown.canBeOnline)
+        database.answers["get_writer_profile"] = profileJson()
+        signIn.value = SignInState.SignedOut
+        assertFalse(open().shown.canBeOnline)
     }
 
     @Test

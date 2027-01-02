@@ -339,6 +339,21 @@ sealed interface AppRoute {
         override val key: String get() = listOfNotNull(STORY_STATS, storySlug).joinToString("/")
     }
 
+    /** Every comment readers wrote under the member's own chapters. */
+    data object ReaderComments : AppRoute {
+        override val key: String get() = READER_COMMENTS
+    }
+
+    /** This week's writing days, the words of the month and the member's own target (S1-E16-103). */
+    data object WritingDays : AppRoute {
+        override val key: String get() = WRITING_DAYS
+    }
+
+    /** Reading days, their reminder and the reading goal (S1-E16-109). */
+    data object ReadingDays : AppRoute {
+        override val key: String get() = READING_DAYS
+    }
+
     /** The chapter editor. @property chapterCode the member's own chapter. */
     data class ChapterEditor(val chapterCode: String) : AppRoute {
         override val key: String get() = "$CHAPTER_EDITOR/$chapterCode"
@@ -456,6 +471,9 @@ sealed interface AppRoute {
         private const val STORY_CHAPTERS = "story-chapters"
         private const val STORY_SETTINGS = "story-settings"
         private const val STORY_STATS = "story-stats"
+        private const val READER_COMMENTS = "reader-comments"
+        private const val WRITING_DAYS = "writing-days"
+        private const val READING_DAYS = "reading-days"
         private const val CHAPTER_EDITOR = "chapter-editor"
         private const val STORY_LANGUAGES = "story-languages"
         private const val TRANSLATION_CHAPTERS = "translation-chapters"
@@ -478,6 +496,7 @@ sealed interface AppRoute {
             listOf(
                 Browse, Classics, Search, Settings, Following, Inbox, MessageRequests, Together, ForumSearch(),
                 Spaces, SpaceSearch, JoinClass(), Certificates, Prompts, EarlierPrompts(), Guides, StoryStats(),
+                ReaderComments, WritingDays, ReadingDays,
             ).plus(formRoutes).associateBy { it.key }
         }
 

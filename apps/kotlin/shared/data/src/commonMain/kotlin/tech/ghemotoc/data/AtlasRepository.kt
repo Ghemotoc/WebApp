@@ -3,13 +3,12 @@
  * (S1-E16-28; src/features/atlas/api/ on the website).
  * Who calls it: the Atlas screens, through GhemotocBackend.atlas.
  * What it calls next: the Atlas functions of the database, which answer only for the member's own
- * stories and hold every limit. What readers see is also decided there, never in the app.
+ * stories and hold every limit; ReaderViewRepository for what readers see.
  */
 package tech.ghemotoc.data
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
-import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -25,13 +24,10 @@ import tech.ghemotoc.core.database.DeleteBibleEntryRpc
 import tech.ghemotoc.core.database.DeleteCharacterRelationshipRpc
 import tech.ghemotoc.core.database.DeleteStoryCharacterRpc
 import tech.ghemotoc.core.database.DeleteStoryEventRpc
-import tech.ghemotoc.core.database.PreviewStoryPlanRpc
 import tech.ghemotoc.core.database.SearchStoryRpc
-import tech.ghemotoc.core.database.SetPlanItemPrivacyRpc
 import tech.ghemotoc.core.database.StoryBibleRpc
 import tech.ghemotoc.core.database.StoryCastRpc
 import tech.ghemotoc.core.database.StoryIdeasRpc
-import tech.ghemotoc.core.database.StoryPlanVisibilityRpc
 import tech.ghemotoc.core.database.StoryStorylineRpc
 import tech.ghemotoc.core.database.UpdateBibleEntryRpc
 import tech.ghemotoc.core.database.UpdateStoryCharacterRpc
@@ -58,13 +54,6 @@ data class NewRelationship(
     val cousinDegree: Int? = null,
     val cousinRemoved: Int? = null,
 )
-
-/** Whether one item is kept back from readers. */
-@Serializable
-private data class ItemVisibility(@SerialName("is_private") val isPrivate: Boolean = false)
-
-@Serializable
-private data class VisibilityAnswer(val items: Map<String, ItemVisibility> = emptyMap())
 
 @Serializable
 private data class SearchAnswer(val results: List<Mention> = emptyList())
@@ -93,11 +82,8 @@ class AtlasRepository(private val calls: DatabaseCalls) {
         calls.ask(AtlasSectionCountsRpc.NAME, AtlasSectionCountsRpc.Args(storySlug), AtlasSectionCountsRpc.Args.serializer(), AtlasCounts.serializer())
 
     /** The Atlas as readers get it, or null while no part is shared. */
-    private suspend fun seenByReaders(storySlug: String, counts: AtlasCounts): DataResult<SharedWorld?> {
-        if (counts.readers == 0) return DataResult.Success(null)
-        val args = PreviewStoryPlanRpc.Args(storySlug)
-        return calls.ask(PreviewStoryPlanRpc.NAME, args, PreviewStoryPlanRpc.Args.serializer(), SharedWorld.serializer())
-    }
+    private suspend fun seenByReaders(storySlug: String, counts: AtlasCounts): DataResult<SharedWorld?> =
+        if (counts.readers == 0) DataResult.Success(null) else ReaderViewRepository(calls).preview(storySlug)
 
     /** The characters and how they are connected. */
     suspend fun cast(storySlug: String): DataResult<AtlasCast> =
@@ -114,15 +100,6 @@ class AtlasRepository(private val calls: DatabaseCalls) {
     /** The questions, ideas, to-dos and decisions. */
     suspend fun notes(storySlug: String): DataResult<StoryNotes> =
         calls.ask(StoryIdeasRpc.NAME, StoryIdeasRpc.Args(storySlug), StoryIdeasRpc.Args.serializer(), StoryNotes.serializer())
-
-    /** The IDs of the characters and entries kept back from readers. */
-    suspend fun keptPrivate(storySlug: String): DataResult<Set<String>> =
-        calls.ask(
-            StoryPlanVisibilityRpc.NAME,
-            StoryPlanVisibilityRpc.Args(storySlug),
-            StoryPlanVisibilityRpc.Args.serializer(),
-            VisibilityAnswer.serializer(),
-        ).map { answer -> answer.items.filterValues { it.isPrivate }.keys }
 
     /** The characters, entries and chapters that link to the entry called [title], written [[title]]. */
     suspend fun mentionsOf(storySlug: String, entryId: String, title: String): DataResult<List<Mention>> =
@@ -209,8 +186,4 @@ class AtlasRepository(private val calls: DatabaseCalls) {
         val changes = JsonObject(mapOf("is_done" to JsonPrimitive(isDone)))
         return calls.change(UpdateStoryIdeaRpc.NAME, UpdateStoryIdeaRpc.Args(changes, noteId), UpdateStoryIdeaRpc.Args.serializer())
     }
-
-    /** Keeps a character or an entry back from readers, or lets them see it. */
-    suspend fun setKeptPrivate(itemId: String, isPrivate: Boolean): DataResult<Unit> =
-        calls.change(SetPlanItemPrivacyRpc.NAME, SetPlanItemPrivacyRpc.Args(itemId, isPrivate), SetPlanItemPrivacyRpc.Args.serializer())
 }

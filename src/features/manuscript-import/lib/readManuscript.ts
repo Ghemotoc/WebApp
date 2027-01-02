@@ -35,9 +35,10 @@ function askWorker(order: ManuscriptOrder, signal: AbortSignal): Promise<Manuscr
       MAXIMUM_READING_MILLISECONDS,
     );
     signal.addEventListener('abort', stop, { once: true });
-    worker.addEventListener('message', (event: MessageEvent<ManuscriptAnswer>) =>
-      finish(event.data),
-    );
+    // The PDF library greets whoever started the worker; only our own answers have a "result".
+    worker.addEventListener('message', (event: MessageEvent<Partial<ManuscriptAnswer>>) => {
+      if (event.data.result !== undefined) finish(event.data as ManuscriptAnswer);
+    });
     // The worker ran out of memory, or its own file didn't load.
     worker.addEventListener('error', () => finish({ result: 'problem', problem: 'broken' }));
     // The bytes move to the worker instead of being copied.

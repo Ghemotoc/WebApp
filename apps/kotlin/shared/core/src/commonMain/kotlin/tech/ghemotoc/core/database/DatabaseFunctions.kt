@@ -1994,6 +1994,24 @@ object MyCertificatesRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function my_chapter_comments(). */
+object MyChapterCommentsRpc {
+    /** The name to call it by. */
+    const val NAME = "my_chapter_comments"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("older_than") val olderThan: String? = null,
+        @SerialName("older_than_id") val olderThanId: String? = null,
+        @SerialName("only_story_slug") val onlyStorySlug: String? = null,
+        @SerialName("page_size") val pageSize: Double? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function my_chapter_last_state(). */
 object MyChapterLastStateRpc {
     /** The name to call it by. */
@@ -3904,6 +3922,22 @@ object SetCharacterPictureRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function set_character_public_parts(). */
+object SetCharacterPublicPartsRpc {
+    /** The name to call it by. */
+    const val NAME = "set_character_public_parts"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("character_id") val characterId: String,
+        @SerialName("parts") val parts: List<String>,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function set_checks_personal_details(). */
 object SetChecksPersonalDetailsRpc {
     /** The name to call it by. */
@@ -4280,6 +4314,23 @@ object SetPlanItemPrivacyRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function set_plan_item_show_from(). */
+object SetPlanItemShowFromRpc {
+    /** The name to call it by. */
+    const val NAME = "set_plan_item_show_from"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("chapter_code") val chapterCode: String,
+        @SerialName("in_story_slug") val inStorySlug: String? = null,
+        @SerialName("item_id") val itemId: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function set_profile_audience(). */
 object SetProfileAudienceRpc {
     /** The name to call it by. */
@@ -4420,6 +4471,22 @@ object SetStoryInReadingListRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function set_story_public_areas(). */
+object SetStoryPublicAreasRpc {
+    /** The name to call it by. */
+    const val NAME = "set_story_public_areas"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("areas") val areas: List<String>,
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function set_suggest_me(). */
 object SetSuggestMeRpc {
     /** The name to call it by. */
@@ -4528,6 +4595,21 @@ object SpaceListRpc {
         @SerialName("joined") val joined: Boolean? = null,
         @SerialName("skip") val skip: Double? = null,
         @SerialName("sort") val sort: String? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function space_member_list(). */
+object SpaceMemberListRpc {
+    /** The name to call it by. */
+    const val NAME = "space_member_list"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("slug") val slug: String,
     )
 
     /** Reads what it returns: JsonElement. */
@@ -5502,6 +5584,21 @@ object WriterFollowStateRpc {
     @Serializable
     data class Args(
         @SerialName("wanted_handle") val wantedHandle: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function writer_followers_line(). */
+object WriterFollowersLineRpc {
+    /** The name to call it by. */
+    const val NAME = "writer_followers_line"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("range_days") val rangeDays: Double,
     )
 
     /** Reads what it returns: JsonElement. */

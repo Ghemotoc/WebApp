@@ -108,6 +108,53 @@
         ],
         "total": 3
     },
+    "my_writing_days {}": {
+        "today": "2026-12-24",
+        "is_week_shown": true,
+        "are_milestones_shown": true,
+        "days_per_week": 4,
+        "month_goal": 15000,
+        "can_show_streak": true,
+        "shows_streak": false,
+        "week": [
+            {
+                "day": "2026-12-21",
+                "wrote": true
+            },
+            {
+                "day": "2026-12-22",
+                "wrote": false
+            },
+            {
+                "day": "2026-12-23",
+                "wrote": true
+            },
+            {
+                "day": "2026-12-24",
+                "wrote": true
+            },
+            {
+                "day": "2026-12-25",
+                "wrote": false
+            },
+            {
+                "day": "2026-12-26",
+                "wrote": false
+            },
+            {
+                "day": "2026-12-27",
+                "wrote": false
+            }
+        ],
+        "streak": null,
+        "month": {
+            "start": "2026-12-01",
+            "last_day": "2026-12-31",
+            "words": 6240,
+            "goal": 15000
+        },
+        "milestones": null
+    },
     "age_band {}": "18_plus",
     "browse_stories {\"completion\":\"completed\",\"list_key\":\"salt\",\"list_kind\":\"search\",\"page_offset\":0,\"page_size\":24,\"sort_order\":\"relevance\"}": {
         "total": 1,
@@ -6134,6 +6181,12 @@
         "shows_stories_in_search": true,
         "can_show_stories_in_search": true
     },
+    "my_reading_goal {}": {
+        "is_shown": true,
+        "month_start": "2026-12-01",
+        "goal": null,
+        "finished_this_month": 0
+    },
     "my_reading_habit {}": null,
     "my_reading_languages {}": null,
     "my_reading_lists {}": [
@@ -9654,6 +9707,7 @@
             "show_until": null
         }
     ],
+    "who_is_online {\"wanted_handles\":[\"adult_writer\"]}": ["adult_writer"],
     "writer_follow_state {\"wanted_handle\":\"adult_writer\"}": {
         "following": true,
         "follower_count": 2

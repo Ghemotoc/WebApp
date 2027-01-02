@@ -182,4 +182,7 @@ class NewChatViewModel(backend: GhemotocBackend) : ViewModel() {
     val people = PageLoader(viewModelScope, backend.session.signInState) { isMember ->
         forMember(isMember) { repository.newChatPeople() }
     }
+
+    /** Who has the typed username [handle], or null when the member can't write to them. */
+    suspend fun find(handle: String): ChatPersonAnswer? = repository.personToWrite(handle)
 }

@@ -16,7 +16,6 @@
   "upToChapter": "Bis Kapitel {{number}}",
   "eventFailed": "Das Ereignis wurde nicht gelöscht. Versuche es noch einmal.",
   "deleteEvent": "„{{title}}“ löschen? Das lässt sich nicht rückgängig machen.",
-  "characterHint": "Lesende sehen diese Figur, solange Figuren, die Karte oder der Stammbaum öffentlich ist.",
   "actHeading": "Akt {{number}}. {{name}}",
   "limit": "Im Tarif Kostenlos passt nicht mehr in eine Geschichte.",
   "person": "Person",

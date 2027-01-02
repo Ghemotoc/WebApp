@@ -171,8 +171,9 @@ export function HelpPageView() {
   if (movedTo !== null) return <Navigate replace to={linkTo(movedTo)} />;
   const page = entries.find((entry) => entry.entryKey === slug);
   return (
-    // Board J26: the article on the left, its side column at the right.
-    <PageContainer className="flex flex-col gap-4 pt-10 pb-16">
+    // Board J26: the article on the left, its side column at the right. At least as tall as the
+    // window, so the footer doesn't show first and jump (S1-E5-46).
+    <PageContainer className="flex min-h-dvh flex-col gap-4 pt-10 pb-16">
       {page !== undefined && <HelpArticle page={page} />}
       {page === undefined && readFailed && <Notice tone="error">{t('website.readFailed')}</Notice>}
       {page === undefined && isLoaded && !readFailed && (

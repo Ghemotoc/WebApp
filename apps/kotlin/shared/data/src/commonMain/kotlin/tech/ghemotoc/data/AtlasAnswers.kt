@@ -19,6 +19,8 @@ import tech.ghemotoc.core.api.PictureStateAnswer
  * @property sheet what the writer filled in, by the field's name in the database.
  * @property ownValues what stands in the writer's own details, by the detail's ID.
  * @property picture their drawing and where its check stands, or null without one.
+ * @property showsFrom the chapter readers get to first, in the writer's preview only; the same in the
+ *   relationships and entries below.
  */
 @Serializable
 data class AtlasCharacter(
@@ -32,6 +34,7 @@ data class AtlasCharacter(
     @SerialName("custom_values") val ownValues: Map<String, String?> = emptyMap(),
     val picture: PictureStateAnswer? = null,
     @SerialName("picture_alt") val pictureAlt: String = "",
+    @SerialName("show_from") val showsFrom: ShowsFrom? = null,
 ) {
     /** What stands in [field], or null when it is empty. */
     fun detail(field: String): String? = sheet[field]?.trim()?.takeIf { it.isNotEmpty() }
@@ -55,6 +58,7 @@ data class AtlasRelationship(
     @SerialName("reverse_label") val reverseLabel: String = "",
     @SerialName("cousin_degree") val cousinDegree: Int? = null,
     @SerialName("cousin_removed") val cousinRemoved: Int? = null,
+    @SerialName("show_from") val showsFrom: ShowsFrom? = null,
 )
 
 /** A chapter as the Atlas names it. @property kind "chapter", or a named part such as "prologue". */
@@ -118,6 +122,7 @@ data class WorldEntry(
     val tags: List<String> = emptyList(),
     val body: String = "",
     @SerialName("updated_at") val updatedAt: String? = null,
+    @SerialName("show_from") val showsFrom: ShowsFrom? = null,
 )
 
 /** The story world. */

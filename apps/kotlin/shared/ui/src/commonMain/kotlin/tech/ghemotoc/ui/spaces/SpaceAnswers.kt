@@ -21,7 +21,12 @@ enum class SpaceAgeGroup {
     Under16,
 }
 
-/** What this reader is in the space and may do there. @property membership owner, moderator, member, pending or null. */
+/**
+ * What this reader is in the space and may do there.
+ *
+ * @property membership owner, moderator, member, pending or null.
+ * @property powers what a moderator, or the owner, may look after: "members" among them.
+ */
 @Serializable
 data class SpaceViewer(
     val membership: String? = null,
@@ -30,12 +35,16 @@ data class SpaceViewer(
     @SerialName("can_post") val canPost: Boolean = false,
     @SerialName("waits_for_account") val waitsForAccount: Boolean = false,
     @SerialName("is_blocked") val isBlocked: Boolean = false,
+    val powers: List<String> = emptyList(),
 ) {
     /** True for someone who belongs to the space, whatever they do in it. */
     val isIn: Boolean get() = membership == OWNER || membership == "moderator" || membership == "member"
 
     /** True for the one who made it: they can't leave. */
     val isOwner: Boolean get() = membership == OWNER
+
+    /** True for who may see the list of members, as on the website. */
+    val seesMembers: Boolean get() = "members" in powers
 
     /** True while a request to join waits for the owner. */
     val isWaiting: Boolean get() = membership == "pending"
@@ -83,6 +92,14 @@ data class SpaceAnswer(
 /** A page of spaces. */
 @Serializable
 data class SpaceListAnswer(val spaces: List<SpaceAnswer> = emptyList(), val total: Int = 0)
+
+/** One person in the list of members. @property role owner, moderator or member. */
+@Serializable
+data class SpaceMemberAnswer(
+    val person: ForumPerson? = null,
+    val role: String = "member",
+    @SerialName("joined_at") val joinedAt: String? = null,
+)
 
 /** Someone who helps run the space. */
 @Serializable

@@ -89,10 +89,10 @@ class TimeZoneKeeperTest {
     fun theChoicesAreReadAndSavedInOnePiece() = runTest {
         val answer = """{"audience":"nobody","age_group":"adult","adults_may_message":false,
             "email":{"emails_on":false,"quiet_hours_on":false,"quiet_from":"23:00","quiet_until":"08:00","must_keep_quiet_hours":false}}"""
-        val read = MemberSettingsRepository(DatabaseByName(mapOf("my_message_settings" to answer))).messages()
+        val read = MemberSettingsRepository(DatabaseByName(mapOf("my_message_settings" to answer)), UnavailableTableReads).messages()
         val emails = assertIs<DataResult.Success<MessageSettings>>(read).value.emails
         assertFalse(emails.areOn || emails.showsHours)
-        assertEquals(DataResult.Success(Unit), MemberSettingsRepository(calls).setMessageEmails(emails.copy(areOn = true)))
+        assertEquals(DataResult.Success(Unit), MemberSettingsRepository(calls, UnavailableTableReads).setMessageEmails(emails.copy(areOn = true)))
         assertEquals(
             """{"wanted_emails_on":true,"wanted_from":"23:00","wanted_quiet_hours_on":false,"wanted_until":"08:00"}""",
             calls.sentArgs["set_message_emails"].toString(),
