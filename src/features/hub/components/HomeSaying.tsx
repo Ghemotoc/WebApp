@@ -18,6 +18,7 @@ import type { AppNotification } from '@/features/notifications/api/notifications
 import { useNotifications } from '@/features/notifications/hooks/useNotifications';
 import { notificationText } from '@/features/notifications/lib/notificationText';
 import { useNotificationsTranslation } from '@/features/notifications/registerNotificationsTranslations';
+import { firstLetterOf } from '@/lib/first-letter';
 
 import { useHubTranslation } from '../registerHubTranslations';
 
@@ -51,7 +52,7 @@ function SayingPost({ notification }: { notification: AppNotification }) {
           aria-hidden="true"
           className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-paper font-semibold text-ink-heading"
         >
-          {firstName.slice(0, 1).toUpperCase()}
+          {firstLetterOf(firstName).toUpperCase()}
         </span>
         <div className="min-w-0">
           <p className="m-0 break-words text-ink">

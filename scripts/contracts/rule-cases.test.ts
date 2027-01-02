@@ -34,6 +34,7 @@ import {
   type CoverTitleFontKey,
   type CoverTitleLook,
 } from '../../src/lib/cover-title';
+import { firstLetterOf } from '../../src/lib/first-letter';
 import { keptApart, textDirectionFromLetters, textDirectionOf } from '../../src/lib/text-direction';
 
 /** Reads one case file. */
@@ -221,6 +222,14 @@ describe('the shared cases of which way a language runs', () => {
 
   it.each(file.keptApart)('keeps "$words" apart only when it must', ({ words, expected }) => {
     expect(keptApart(words)).toBe(expected);
+  });
+});
+
+describe('the shared cases of the first letter of a name', () => {
+  const file = cases<{ cases: { text: string; letter: string; why: string }[] }>('first-letter');
+
+  it.each(file.cases)('starts "$text" with "$letter" ($why)', ({ text, letter }) => {
+    expect(firstLetterOf(text)).toBe(letter);
   });
 });
 

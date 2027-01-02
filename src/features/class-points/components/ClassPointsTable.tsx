@@ -15,6 +15,7 @@ import { useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
+import { firstLetterOf } from '@/lib/first-letter';
 
 import type { TablePupil } from '../api/classPointsTable';
 import { type PupilSort, sortedPupils } from '../lib/sortPupils';
@@ -38,7 +39,7 @@ const cellClasses = 'border-t border-border px-3 py-3 text-left align-top';
  */
 function PupilRow({ pupil, onReport }: { pupil: TablePupil; onReport: () => void }) {
   const { t } = useClassPointsTranslation();
-  const initial = pupil.displayName.slice(0, 1).toUpperCase();
+  const initial = firstLetterOf(pupil.displayName).toUpperCase();
   return (
     <tr>
       <th scope="row" className={`${cellClasses} font-normal`}>
