@@ -55,6 +55,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import tech.ghemotoc.android.notifying.OpenPressedNotification
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.Fold
 import tech.ghemotoc.ui.components.hasSideMenu
@@ -140,6 +141,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController(), fold:
                 LocalFold provides fold,
                 LocalMenuShelves provides menuShelves,
             ) {
+                OpenPressedNotification(appNavigator)
                 PutOpenPageBesideItsList(navController, backStackEntry)
                 Row(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
                     if (menu != SideMenu.None) {

@@ -42,14 +42,18 @@ internal class BackendServices(
 
 /** The repositories every screen reads from, over one Supabase client. */
 class GhemotocBackend private constructor(services: BackendServices) {
-    /** The sign-in state, and signing out. */
-    val session: SessionRepository = services.session
+    /** Database functions, for repositories area builders add. */
+    val calls: DatabaseCalls = services.calls
+
+    /** Notifications on this phone; the frame connects the phone's own service (S1-E16-42). */
+    val phoneNotifications: PhoneNotifications =
+        PhoneNotifications(calls, services.tables, services.session, services.neverBackedUp)
+
+    /** The sign-in state, and signing out, which lets the phone's address go first. */
+    val session: SessionRepository = ForgetsPhoneOnSignOut(services.session, phoneNotifications)
 
     /** What a visitor answered on age and historical-document questions, while the app runs. */
     val visitor: VisitorAnswers = services.visitor
-
-    /** Database functions, for repositories area builders add. */
-    val calls: DatabaseCalls = services.calls
 
     /** Signing in: password, emailed code, Google and Apple. */
     val signIn: SignInRepository = SignInRepository(services.auth, calls)

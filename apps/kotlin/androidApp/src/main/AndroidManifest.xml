@@ -19,12 +19,18 @@
   queries lets the app find the phone's email app, which "Open the email app" opens (S1-E16-21).
   FileProvider lends a downloaded classic to the reading app the reader picks, one file at a time
   and nothing else (res/xml/book_folder.xml; S1-E16-32).
+  POST_NOTIFICATIONS, the messaging service and the firebase lines are for notifications
+  (S1-E16-42). Nothing of Firebase may start before the member turns them on, so its own start-up
+  provider is taken out and auto-init is off; GooglePhoneAddress starts it by hand. ic_notification
+  is the emblem in one color, as Android asks (made by npm run apps:theme).
   allowBackup="false" with dataExtractionRules keeps the app's data out of Google backups and
   phone-to-phone transfers on every Android version (res/xml/data_extraction_rules.xml).
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <queries>
         <intent>
@@ -79,6 +85,29 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/book_folder" />
         </provider>
+        <service
+            android:name=".notifying.NotificationService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <provider
+            android:name="com.google.firebase.provider.FirebaseInitProvider"
+            android:authorities="${applicationId}.firebaseinitprovider"
+            tools:node="remove" />
+        <meta-data
+            android:name="firebase_messaging_auto_init_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="@string/notification_channel" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/ghemotoc_notification" />
         <activity-alias
             android:name=".signin.CheckedReturn"
             android:enabled="@bool/ghemotoc_is_return_checked"

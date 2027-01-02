@@ -22,12 +22,13 @@ import tech.ghemotoc.ui.state.PageLoader
 /** Something that didn't work, said in one line at the foot of the page. */
 enum class WriterNotice { FollowNotSaved, FollowNotAllowed, NotUnblocked }
 
-/** One writer's page. @param handle the writer's username. */
+/** One writer's page. @param handle the writer's username. @param onFollowed the reader now follows them. */
 class WriterLoader(
     private val scope: CoroutineScope,
     signInState: Flow<SignInState>,
     private val repository: WriterRepository,
     private val handle: String,
+    private val onFollowed: () -> Unit = {},
 ) {
     /** The page's loading rules and state. */
     val loader = PageLoader(scope, signInState) { isMember -> repository.page(handle, isMember) }
@@ -46,7 +47,10 @@ class WriterLoader(
     /** Follows the writer, or stops following them. */
     fun follow(shouldFollow: Boolean) = save {
         when (val answer = repository.setFollow(handle, shouldFollow)) {
-            is DataResult.Success -> loader.change { it.copy(follow = answer.value) }
+            is DataResult.Success -> {
+                loader.change { it.copy(follow = answer.value) }
+                if (shouldFollow) onFollowed()
+            }
             is DataResult.Failure -> {
                 val isRefused = answer.problem == DataProblem.NotAllowed
                 currentNotice.value = if (isRefused) WriterNotice.FollowNotAllowed else WriterNotice.FollowNotSaved
@@ -81,5 +85,6 @@ class WriterViewModel(backend: GhemotocBackend, language: String, handle: String
         backend.session.signInState,
         WriterRepository(backend.calls, language),
         handle,
+        backend.phoneNotifications::followed,
     )
 }

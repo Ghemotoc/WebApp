@@ -1,8 +1,8 @@
 /*
- * Settings › Notifications: which emails arrive (APPS-ME-1; as rows since S1-E16-22; board J02,
- * story S1-E7-02 on the website). The phone's own notifications come with the push story (S1-E7-03).
+ * Settings › Notifications: the switch for this device (S1-E16-42) and which emails arrive
+ * (APPS-ME-1; as rows since S1-E16-22; board J02, story S1-E7-02 on the website).
  * Who calls it: SettingsPartScreen.
- * What it calls next: EmailSettingsViewModel.
+ * What it calls next: PhoneNotificationsGroup and EmailSettingsViewModel.
  */
 package tech.ghemotoc.ui.settings
 
@@ -19,6 +19,7 @@ import tech.ghemotoc.ui.components.PickRow
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.notifying.PhoneNotificationsGroup
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSettings__byEmail
 import tech.ghemotoc.ui.resources.appSettings__newChapters
@@ -46,6 +47,7 @@ internal fun EmailSettingsScreen(modifier: Modifier) {
             title,
             stringResource(Res.string.notifications__emailSettings__saveFailed),
         ) { choices ->
+            PhoneNotificationsGroup(backend.phoneNotifications)
             EmailGroup(choices) { kind, delivery ->
                 model.change(
                     { rows -> rows.withDelivery(kind, delivery) },

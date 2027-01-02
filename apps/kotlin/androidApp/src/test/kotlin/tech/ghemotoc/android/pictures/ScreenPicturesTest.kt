@@ -75,6 +75,7 @@ class ScreenPicturesTest {
         walkWithTheTimer()
         walkThroughNamesAndPrompts()
         timerOnOtherScreens()
+        walkWithTheNotifications()
         walkThroughPublishing()
         publishOnOtherScreens()
         walkThroughSearch()
