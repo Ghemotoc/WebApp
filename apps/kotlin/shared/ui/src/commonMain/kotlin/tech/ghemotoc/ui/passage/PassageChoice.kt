@@ -2,7 +2,7 @@
  * The words a reader selected in the chapter (S1-E16-36; board B12). There is one run of words at a
  * time, inside one paragraph, stanza or speech, because a note belongs to one.
  * Who calls it: ReaderPage keeps it; ChoosablePart for a long press, SelectionDots for the two dots,
- * PassageBar for the buttons.
+ * PassageBar for the buttons, WordsWindow for the list of a paragraph's words.
  * What it calls next: PassagePicker, which knows the words under a finger.
  */
 package tech.ghemotoc.ui.passage
@@ -29,6 +29,24 @@ class PassageChoice {
     /** True while a finger moves an end: the buttons wait until it stops. */
     var isMoving: Boolean by mutableStateOf(false)
         private set
+
+    /** The part whose words are listed for somebody who can't press one on the page, or null (S1-E16-91). */
+    var listed: Int? by mutableStateOf(null)
+        private set
+
+    /** Lists the words of the part at [index]. */
+    fun listWords(index: Int) {
+        clear()
+        listed = index
+    }
+
+    /** The text of the listed part, or null while none is. */
+    fun listedText(): String? = listed?.let { pickers[it]?.plain }
+
+    /** The list was closed. */
+    fun closeList() {
+        listed = null
+    }
 
     /** The picker of the part at [index]. It stays when the part scrolls out of sight and back. */
     fun pickerOf(index: Int, plain: String): PassagePicker =

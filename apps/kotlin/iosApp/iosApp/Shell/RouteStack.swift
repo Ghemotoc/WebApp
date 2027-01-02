@@ -1,7 +1,8 @@
 // One navigation stack's list of pushed screens, kept as route keys (APPS-IOS-4, APPS Apple).
 // Who calls it: ShellStacks (which owns one per tab), NavigationHost, and the Kotlin navigator through
 // the closures NavigationHost passes.
-// What it calls next: PhoneShellBridgeKt.isKnownRouteKey, to drop keys an older version saved.
+// What it calls next: PhoneShellBridgeKt.isKnownRouteKey, to drop keys an older version saved, and
+// PagesOwnerBridgeKt.pagesStamp, to drop the pages of a member who has left (S1-E16-92).
 import Observation
 import SharedUi
 
@@ -40,17 +41,19 @@ final class RouteStack {
 
     /// The list as one string for SceneStorage, which can't keep an array. Keys never hold a
     /// line break (AppRoute builds them from IDs, handles and fixed words), so it separates them.
+    /// The first line is the stamp that says whose pages they are.
     var savedForm: String {
-        routeKeys.joined(separator: "\n")
+        ([PagesOwnerBridgeKt.pagesStamp()] + routeKeys).joined(separator: "\n")
     }
 
     /// Restores a list saved by ``savedForm`` once per launch, leaving out keys today's app no
-    /// longer knows. Later calls do nothing.
+    /// longer knows. A list of a member who has left is not brought back. Later calls do nothing.
     func restoreOnce(from saved: String) {
         guard !hasRestored else { return }
         hasRestored = true
-        let savedKeys = saved.split(separator: "\n").map(String.init)
-        routeKeys = savedKeys.filter { PhoneShellBridgeKt.isKnownRouteKey(routeKey: $0) }
+        let lines = saved.split(separator: "\n").map(String.init)
+        guard lines.first == PagesOwnerBridgeKt.pagesStamp() else { return }
+        routeKeys = lines.dropFirst().filter { PhoneShellBridgeKt.isKnownRouteKey(routeKey: $0) }
     }
 }
 
@@ -70,5 +73,10 @@ final class ShellStacks {
         let created = RouteStack()
         stacks[selection] = created
         return created
+    }
+
+    /// Closes every screen of every tab: the member they belong to has left (S1-E16-92).
+    func closeAll() {
+        stacks.values.forEach { $0.popToRoot() }
     }
 }

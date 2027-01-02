@@ -1,10 +1,10 @@
 /*
  * The few steps the website's own server does for a signed-in member (S1-E16-21): starting an age
  * check and emailing a parent. They need a secret that never leaves that server.
- * Who calls it: AgeCheckRepository and ParentConsentRepository.
- * What it calls next: POST /api/… on the website, with the member's own sign-in.
+ * Who calls it: AgeCheckRepository, ParentConsentRepository and, without a sign-in, WordMeaningRepository.
+ * What it calls next: POST /api/… on the website.
  *
- * Nothing sent or answered here is ever logged: it holds addresses and a sign-in (CLAUDE.md rule 12).
+ * Nothing sent or answered here is ever logged: it holds addresses, a sign-in and words (CLAUDE.md rule 12).
  */
 package tech.ghemotoc.data
 
@@ -42,6 +42,13 @@ fun interface WebsiteCalls {
      * @return the answer, a refusal included; a failure only when nobody is signed in or no answer came.
      */
     suspend fun post(path: String, body: JsonObject): DataResult<WebsiteAnswer>
+
+    /**
+     * The same without saying who asks, signed in or not (S1-E4-18b).
+     *
+     * @return the answer, a refusal included; a failure only when no answer came.
+     */
+    suspend fun postAsNobody(path: String, body: JsonObject): DataResult<WebsiteAnswer> = DataResult.Failure(DataProblem.ServerError)
 }
 
 /** [WebsiteCalls] with the session of [client]. */
@@ -54,12 +61,15 @@ internal class SignedInWebsiteCalls(
         return runCatchingData { send(path, body, signIn) }
     }
 
+    override suspend fun postAsNobody(path: String, body: JsonObject): DataResult<WebsiteAnswer> =
+        runCatchingData { send(path, body, signIn = null) }
+
     /** One request with its own client, closed straight after: these steps are rare. */
-    private suspend fun send(path: String, body: JsonObject, signIn: String): WebsiteAnswer {
+    private suspend fun send(path: String, body: JsonObject, signIn: String?): WebsiteAnswer {
         val website = HttpClient { install(HttpTimeout) { requestTimeoutMillis = WEBSITE_TIMEOUT_MILLIS } }
         try {
             val response = website.post("$siteUrl$path") {
-                bearerAuth(signIn)
+                signIn?.let(::bearerAuth)
                 contentType(ContentType.Application.Json)
                 setBody(body.toString())
             }

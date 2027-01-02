@@ -85,4 +85,15 @@ class PassageWordsTest {
         // A paragraph taller than the page: the bar stands over its last lines.
         assertEquals(752, barPlace(bar, Rect(0f, -50f, 400f, 900f), room, under = 16).y)
     }
+
+    @Test
+    fun `a card on a phone stands in the middle of the page`() {
+        val card = IntSize(360, 200)
+        val atTheEdge = Rect(0f, 300f, 60f, 330f)
+        val phone = BarRoom(width = 400, top = 60, bottom = 800, gap = 8, centersWide = true)
+        assertEquals(20, barPlace(card, atTheEdge, phone, under = 16).x)
+        // On a tablet it stays at the word.
+        val tablet = BarRoom(width = 1200, top = 60, bottom = 800, gap = 8, centersWide = true)
+        assertEquals(8, barPlace(card, atTheEdge, tablet, under = 16).x)
+    }
 }

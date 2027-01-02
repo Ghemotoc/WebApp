@@ -65,6 +65,7 @@ class ScreenPicturesTest {
         walkThroughTheFreeRoom()
         walkThroughTheTabletMenu()
         walkWithTheKeyboard()
+        walkPastALogOut()
         openTheSampleOfAnExercise()
         walkThroughLanguages()
         walkThroughThePlan()
@@ -194,7 +195,7 @@ class ScreenPicturesTest {
             historical.copy(name = "reader-historical-large", textSize = LARGEST_TEXT),
             Shot("reader-hebrew", route = chapterOf("hebrew")),
             Shot("comments-hebrew", route = AppRoute.ChapterComments("hebrew", "rdr1")),
-        ) + commentShots() + noteShots()
+        ) + commentShots() + noteShots() + wordShots()
     }
 
     /** A comment that waits for the yes to new terms. */

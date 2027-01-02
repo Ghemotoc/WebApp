@@ -23,4 +23,5 @@
     <!-- %1 = words -->
     <string name="appReader__quote__words">“%1$s”</string>
     <string name="appReader__quote__photos">Um cartão com citação é salvo no Fotos quando você escolhe Salvar Imagem.</string>
+    <string name="appReader__lookUpWord">Look up a word</string>
 </resources>
