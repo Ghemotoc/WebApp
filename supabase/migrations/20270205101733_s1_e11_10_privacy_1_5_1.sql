@@ -14,7 +14,7 @@
  * texts by hand. Two things differ from the output: a version counts from the start of 4 January
  * 2027, or from an hour ago on a database that runs this earlier, and the last step adds the line
  * about what changed. Another release day means another date here and in the ten drafts.
- * Who runs it: Supabase's GitHub integration when main changes, after 101720 and 101721. Who reads
+ * Who runs it: Supabase's GitHub integration when main changes, after 101731 and 101732. Who reads
  * the result: the Legal centre. Guarded by supabase/tests/database/761-legal-privacy-1-5-1.test.sql.
  */
 insert into public.legal_document_versions (

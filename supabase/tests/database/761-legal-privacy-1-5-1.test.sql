@@ -3,7 +3,7 @@
 -- language says a closed notice is kept until the browser's storage is cleared and no longer that it
 -- goes when the tab closes; and every language has its line about what changed.
 -- Who runs it: CI's database job. What it checks: the rows written by migration
--- 20270205101722_s1_e11_10_privacy_1_5_1.sql. Personas: none. Test data: none; reads only.
+-- 20270205101733_s1_e11_10_privacy_1_5_1.sql. Personas: none. Test data: none; reads only.
 begin;
 
 create extension if not exists pgtap with schema extensions;
