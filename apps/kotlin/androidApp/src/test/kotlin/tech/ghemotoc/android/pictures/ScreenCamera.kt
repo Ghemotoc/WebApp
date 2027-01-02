@@ -206,6 +206,7 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
                 when (shot.testPage) {
                     TestPage.Parts -> PartsPage()
                     TestPage.Covers -> CoversPage()
+                    TestPage.FloatingTabs -> TabUnderFloatingTabs(shot.tab, backend)
                     null -> PhoneFrame(navigation, pretendFold.value)
                 }
             }
@@ -214,7 +215,8 @@ fun openApp(shot: Shot, backend: GhemotocBackend): OpenApp {
     controller.get().showApp()
     letItSettle()
 
-    // Step 3: the tab, then the screen on top of it.
+    // Step 3: the tab, then the screen on top of it. A test page has no tabs to go to.
+    if (shot.testPage != null) return OpenApp(controller, showApp)
     if (shot.tab != TopLevelDestination.start) navigation.navigate(shot.tab.route)
     shot.route?.let { navigation.navigate(pushedScreenRoute(MenuPage.of(shot.tab), it)) }
     letItSettle()
@@ -268,6 +270,16 @@ class OpenApp(private val controller: ActivityController<ComponentActivity>, pri
             .build()
         ViewCompat.dispatchApplyWindowInsets(controller.get().window.decorView, keyboard)
         letItSettle()
+    }
+
+    /** Lets the phone's own bars cover [height] pixels of the page's foot, as an iPhone's tabs do. */
+    fun coverTheFoot(height: Int) {
+        val bars = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, height))
+            .build()
+        ViewCompat.dispatchApplyWindowInsets(controller.get().window.decorView, bars)
+        letItSettle()
+        measureParts()
     }
 
     /** Draws the screen once: Robolectric measures a new screen only then, so its parts are there after it. */
