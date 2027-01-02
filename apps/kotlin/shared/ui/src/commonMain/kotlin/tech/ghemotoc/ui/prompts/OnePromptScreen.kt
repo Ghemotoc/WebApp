@@ -40,6 +40,8 @@ import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.SettingsGroup
+import tech.ghemotoc.ui.components.hasSideMenu
+import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
@@ -111,7 +113,12 @@ private fun OnePrompt(page: OneLibraryPrompt, model: OnePromptViewModel) {
                 Column {
                     PromptWords(prompt, GhemotocText.passage)
                     if (page.isListed) {
-                        ButtonGroup(Modifier.padding(top = GhemotocSpace.large, bottom = GhemotocSpace.small), fillsColumn = true) {
+                        // As on the card: across a phone, and from where the words start on a tablet.
+                        ButtonGroup(
+                            Modifier.padding(top = GhemotocSpace.large, bottom = GhemotocSpace.small),
+                            fillsColumn = true,
+                            isBesideCover = hasSideMenu(windowSize()),
+                        ) {
                             MainButton(startWords(prompt.kind), startFrom(prompt))
                         }
                     }
