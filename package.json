@@ -14,6 +14,7 @@
     "format": "prettier --write .",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
+    "pictures:draw": "tsx --tsconfig tsconfig.app.json scripts/link-cards/draw-page-pictures.ts",
     "promises:stamp": "tsx scripts/legal/legal-promises.ts",
     "test:watch": "vitest",
     "test:e2e": "playwright test",

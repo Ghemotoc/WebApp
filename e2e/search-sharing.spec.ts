@@ -75,7 +75,7 @@ test.describe('Staff › Website › Search and sharing (S1-E11-39)', () => {
         .first(),
     ).toBeVisible();
     await expect(homeRow.getByText('Share card')).toBeVisible();
-    await expect(homeRow.locator('img[src="/link-previews/share.png"]')).toHaveCount(1);
+    await expect(homeRow.locator('img[src^="/link-previews/pages/general-en-"]')).toHaveCount(1);
     // A help page is listed with its own address.
     await expect(page.getByText('/help/getting-started', { exact: true }).first()).toBeVisible();
 

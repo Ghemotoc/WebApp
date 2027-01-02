@@ -23,8 +23,8 @@
  */
 import { FONT_WIDTHS } from './font-widths.ts';
 
-/** The three card fonts, named like their files in fonts/. */
-export type CardFont = 'inter-400' | 'inter-600' | 'literata-600';
+/** The four card fonts, named like their files in fonts/. */
+export type CardFont = 'inter-400' | 'inter-600' | 'literata-600' | 'literata-600-italic';
 
 /**
  * Kerning is left out of the width tables; it moves a line by about 1 %, so every measured width

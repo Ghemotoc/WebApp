@@ -22,9 +22,17 @@ Robert, 11 Dec 2026: "Supabase, on each change").
   `website-words.ts` picks a website card's words the same way the page heads do
   (`src/lib/searchWords.ts`). Tested by `cards.test.ts`, `more-drawings.test.ts` and
   `website-drawings.test.ts`.
+- `page-card.ts`, `page-fit.ts`, `page-look.ts`, `page-pieces.ts` (Robert, 2 Jan 2027, S1-E18-65): the link
+  picture of a page of the website, in the color of its hero, with a piece of the page beside its title.
+  `page-look.ts` holds the colors, `page-fit.ts` finds the sizes, `page-pieces.ts` draws the pieces. The
+  app's own pages (Read, Prompts, Names and so on) have pictures that are drawn beforehand:
+  `scripts/link-cards/page-pictures.ts` says what each shows, `npm run pictures:draw` draws them with
+  `node-drawing.ts` into `public/link-previews/pages/`, and `server/page-pictures.ts` gives a page its
+  picture. Tested by `page-card.test.ts` and `server/page-pictures.test.ts`, which fails when a page's words
+  changed and its picture didn't. The italic font is for the end of the home page's title.
 - `card-words.ts`: the site's own words on the cards, in every language (S1-E18-36), from the locale
   files. Tested by `card-words.test.ts`.
-- `fonts/`: Inter 400 and 600 and Literata 600 as WOFF (satori can't read
+- `fonts/`: Inter 400 and 600, Literata 600 and its italic (Latin only) as WOFF (satori can't read
   WOFF2), from Fontsource, under the SIL Open Font Licence (`fonts/OFL-*.txt`). Each weight is one
   file with every letter set merged in by `scripts/link-cards/merge-card-fonts.py`: with separate
   letter-set files satori drew Ă in the wrong weight and Ț as an empty box.

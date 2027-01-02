@@ -432,16 +432,16 @@ describe('link cards (NEWLOOK-13b, board P05)', () => {
     expect(tags).toContain('<meta property="og:image" content="https://db.example.test/card.png">');
     expect(tags).toContain('<meta property="og:image:alt" content="Example: read and write.">');
     expect(tags).toContain('<meta name="twitter:card" content="summary_large_image">');
-    expect(tags.join('')).not.toContain('share.png');
+    expect(tags.join('')).not.toContain('/link-previews/');
   });
 
-  it('keeps the site’s share picture while no card is drawn', () => {
+  it('shows the general picture in the page’s language while no card is drawn', () => {
     const tags = pictureTagsOf(
       { ...romanianHome, card: null },
       { siteName: 'Brand', origin: 'https://example.test' },
     );
-    expect(tags).toContain(
-      '<meta property="og:image" content="https://example.test/link-previews/share.png">',
+    expect(tags[0]).toMatch(
+      /content="https:\/\/example\.test\/link-previews\/pages\/general-ro-[0-9a-f]{10}\.png"/u,
     );
   });
 
@@ -453,7 +453,7 @@ describe('link cards (NEWLOOK-13b, board P05)', () => {
     );
     const html = await response.text();
     expect(html).toContain('og:image" content="https://db.example.test/site-ro.png"');
-    expect(html).not.toContain('share.png');
+    expect(html).not.toContain('/link-previews/');
   });
 });
 
@@ -489,8 +489,8 @@ describe('handleWebsitePage', () => {
       '<link rel="alternate" hreflang="x-default" href="https://example.test/">',
     );
     expect(html).toContain('<meta property="og:site_name" content="Brand">');
-    // The large share picture, shown large on every card (S1-E11-38).
-    expect(html).toContain('og:image" content="https://example.test/link-previews/share.png"');
+    // The general picture in the page's language, shown large (S1-E18-65).
+    expect(html).toContain('og:image" content="https://example.test/link-previews/pages/general-');
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
     // The organisation and website data, named from index.html (S1-E11-38), linked as one
     // entity with the home page's description and the interface's languages (GEO-1).

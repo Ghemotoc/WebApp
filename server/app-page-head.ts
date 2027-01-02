@@ -140,6 +140,7 @@ export function appPageHead(page: AppPage, language: AppPageLanguage): WebsiteHe
     language,
     isHidden: false,
     homeExtras: null,
+    picture: page,
     visible: { heading: words.heading, paragraphs: [words.intro, ...words.more] },
   };
 }
@@ -229,7 +230,8 @@ function appPageWords(page: AppPage, language: AppPageLanguage): AppPageWords {
   const notes = contact.notes;
   return {
     title: contact.pageName,
-    heading: `${contact.titleLine1} ${contact.titleLine2}`,
+    // French breaks its heading at a hyphen ("Écris-" and "nous."), which takes no space after it.
+    heading: `${contact.titleLine1} ${contact.titleLine2}`.replace('- ', '-'),
     intro: contact.lead,
     more: [`${notes.reportTitle} ${notes.reportText}`, `${notes.timeTitle}. ${notes.timeText}`],
   };

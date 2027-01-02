@@ -1,0 +1,590 @@
+{
+  "general": {
+    "en": {
+      "file": "general-en-468ea37648.png",
+      "alt": "{{site}}: Read more. Write more. Talk about it."
+    },
+    "ro": {
+      "file": "general-ro-f464bf88e0.png",
+      "alt": "{{site}}: Citește mai mult. Scrie mai mult. Discută cu lumea."
+    },
+    "sv": {
+      "file": "general-sv-f00ae25f40.png",
+      "alt": "{{site}}: Läs mer. Skriv mer. Prata om det."
+    },
+    "nb": {
+      "file": "general-nb-f9079181ab.png",
+      "alt": "{{site}}: Les mer. Skriv mer. Prat om det."
+    },
+    "da": {
+      "file": "general-da-1e54f4318e.png",
+      "alt": "{{site}}: Læs mere. Skriv mere. Tal om det."
+    },
+    "de": {
+      "file": "general-de-e06b4cce43.png",
+      "alt": "{{site}}: Mehr lesen. Mehr schreiben. Darüber reden."
+    },
+    "fr": {
+      "file": "general-fr-358e1b0744.png",
+      "alt": "{{site}} : Lire plus. Écrire plus. En parler."
+    },
+    "es": {
+      "file": "general-es-cabfa1191a.png",
+      "alt": "{{site}}: Lee más. Escribe más. Coméntalo."
+    },
+    "it": {
+      "file": "general-it-c73eb551d8.png",
+      "alt": "{{site}}: Leggi di più. Scrivi di più. Parliamone."
+    },
+    "pt": {
+      "file": "general-pt-8af86ccb93.png",
+      "alt": "{{site}}: Leia mais. Escreva mais. Converse sobre isso."
+    }
+  },
+  "discover": {
+    "en": {
+      "file": "discover-en-aee9567a31.png",
+      "alt": "Stories, poems, plays and essays on {{site}}."
+    },
+    "ro": {
+      "file": "discover-ro-5b544742dc.png",
+      "alt": "Povești, poezii, piese și eseuri pe {{site}}."
+    },
+    "sv": {
+      "file": "discover-sv-22b09c5095.png",
+      "alt": "Berättelser, dikter, pjäser och essäer på {{site}}."
+    },
+    "nb": {
+      "file": "discover-nb-7ccdb71ff6.png",
+      "alt": "Fortellinger, dikt, skuespill og essay på {{site}}."
+    },
+    "da": {
+      "file": "discover-da-f86d026848.png",
+      "alt": "Fortællinger, digte, skuespil og essays på {{site}}."
+    },
+    "de": {
+      "file": "discover-de-1e2e1f2efd.png",
+      "alt": "Geschichten, Gedichte, Theaterstücke und Essays auf {{site}}."
+    },
+    "fr": {
+      "file": "discover-fr-0ed5e20411.png",
+      "alt": "Histoires, poèmes, pièces de théâtre et essais sur {{site}}."
+    },
+    "es": {
+      "file": "discover-es-44ad463ee9.png",
+      "alt": "Historias, poemas, obras de teatro y ensayos en {{site}}."
+    },
+    "it": {
+      "file": "discover-it-a79bc37db5.png",
+      "alt": "Storie, poesie, opere teatrali e saggi su {{site}}."
+    },
+    "pt": {
+      "file": "discover-pt-3724cd48b3.png",
+      "alt": "Histórias, poemas, peças e ensaios no {{site}}."
+    }
+  },
+  "classics": {
+    "en": {
+      "file": "classics-en-a25f0788a1.png",
+      "alt": "Free classic books to read online on {{site}}."
+    },
+    "ro": {
+      "file": "classics-ro-844487cb52.png",
+      "alt": "Cărți clasice de citit gratuit online pe {{site}}."
+    },
+    "sv": {
+      "file": "classics-sv-7324819dae.png",
+      "alt": "Gratis klassiker att läsa på nätet på {{site}}."
+    },
+    "nb": {
+      "file": "classics-nb-58bacceb89.png",
+      "alt": "Gratis klassikere å lese på nett på {{site}}."
+    },
+    "da": {
+      "file": "classics-da-6426272364.png",
+      "alt": "Gratis klassikere at læse online på {{site}}."
+    },
+    "de": {
+      "file": "classics-de-9b883557a6.png",
+      "alt": "Klassiker kostenlos online lesen auf {{site}}."
+    },
+    "fr": {
+      "file": "classics-fr-a58ea42aa1.png",
+      "alt": "Des classiques à lire en ligne, gratuitement sur {{site}}."
+    },
+    "es": {
+      "file": "classics-es-28a6ba4656.png",
+      "alt": "Libros clásicos gratis para leer en línea en {{site}}."
+    },
+    "it": {
+      "file": "classics-it-f4dd9d3e1c.png",
+      "alt": "Classici da leggere online, gratis su {{site}}."
+    },
+    "pt": {
+      "file": "classics-pt-e2cf48c2b0.png",
+      "alt": "Livros clássicos grátis para ler online no {{site}}."
+    }
+  },
+  "forums": {
+    "en": {
+      "file": "forums-en-e57549cc6d.png",
+      "alt": "Together on {{site}}."
+    },
+    "ro": {
+      "file": "forums-ro-2da201c6fc.png",
+      "alt": "Împreună pe {{site}}."
+    },
+    "sv": {
+      "file": "forums-sv-2a74ef0e56.png",
+      "alt": "Tillsammans på {{site}}."
+    },
+    "nb": {
+      "file": "forums-nb-bc3e66afbb.png",
+      "alt": "Sammen på {{site}}."
+    },
+    "da": {
+      "file": "forums-da-e23c934bba.png",
+      "alt": "Sammen på {{site}}."
+    },
+    "de": {
+      "file": "forums-de-f6e06ef8c2.png",
+      "alt": "Gemeinsam auf {{site}}."
+    },
+    "fr": {
+      "file": "forums-fr-5d67be9b22.png",
+      "alt": "Ensemble sur {{site}}."
+    },
+    "es": {
+      "file": "forums-es-4a8b70658f.png",
+      "alt": "Comunidad en {{site}}."
+    },
+    "it": {
+      "file": "forums-it-b068ae6a0a.png",
+      "alt": "Insieme su {{site}}."
+    },
+    "pt": {
+      "file": "forums-pt-9795c6bca1.png",
+      "alt": "Comunidade no {{site}}."
+    }
+  },
+  "spaces": {
+    "en": {
+      "file": "spaces-en-c72ea82f7e.png",
+      "alt": "Spaces on {{site}}."
+    },
+    "ro": {
+      "file": "spaces-ro-20a39179d1.png",
+      "alt": "Spații pe {{site}}."
+    },
+    "sv": {
+      "file": "spaces-sv-0aead91729.png",
+      "alt": "Rum på {{site}}."
+    },
+    "nb": {
+      "file": "spaces-nb-281cbe2258.png",
+      "alt": "Rom på {{site}}."
+    },
+    "da": {
+      "file": "spaces-da-a02bfdfdec.png",
+      "alt": "Rum på {{site}}."
+    },
+    "de": {
+      "file": "spaces-de-f885dad7bc.png",
+      "alt": "Räume auf {{site}}."
+    },
+    "fr": {
+      "file": "spaces-fr-fe62b741e5.png",
+      "alt": "Espaces sur {{site}}."
+    },
+    "es": {
+      "file": "spaces-es-3612df90d4.png",
+      "alt": "Espacios en {{site}}."
+    },
+    "it": {
+      "file": "spaces-it-3df5001f60.png",
+      "alt": "Spazi su {{site}}."
+    },
+    "pt": {
+      "file": "spaces-pt-aa307de4a8.png",
+      "alt": "Espaços no {{site}}."
+    }
+  },
+  "contact": {
+    "en": {
+      "file": "contact-en-b4911bcaed.png",
+      "alt": "{{site}}: Write to us."
+    },
+    "ro": {
+      "file": "contact-ro-efe1f673b2.png",
+      "alt": "{{site}}: Scrie-ne un mesaj."
+    },
+    "sv": {
+      "file": "contact-sv-c8f8dcc5c3.png",
+      "alt": "{{site}}: Skriv till oss."
+    },
+    "nb": {
+      "file": "contact-nb-d40a0f8b17.png",
+      "alt": "{{site}}: Skriv til oss."
+    },
+    "da": {
+      "file": "contact-da-534764c899.png",
+      "alt": "{{site}}: Skriv til os."
+    },
+    "de": {
+      "file": "contact-de-716767772f.png",
+      "alt": "{{site}}: Schreib uns."
+    },
+    "fr": {
+      "file": "contact-fr-6474d68df8.png",
+      "alt": "{{site}} : Écris-nous."
+    },
+    "es": {
+      "file": "contact-es-b45de92dbe.png",
+      "alt": "{{site}}: Escríbenos aquí."
+    },
+    "it": {
+      "file": "contact-it-8f88c46d27.png",
+      "alt": "{{site}}: Scrivi al team."
+    },
+    "pt": {
+      "file": "contact-pt-326bc16eaf.png",
+      "alt": "{{site}}: Escreva para nós."
+    }
+  },
+  "prompts": {
+    "en": {
+      "file": "prompts-en-e7019632d5.png",
+      "alt": "Writing prompts for stories, poems and plays on {{site}}."
+    },
+    "ro": {
+      "file": "prompts-ro-e0c7d39243.png",
+      "alt": "Teme de scris pentru povești, poezii și piese de teatru pe {{site}}."
+    },
+    "sv": {
+      "file": "prompts-sv-3a112198a6.png",
+      "alt": "Skrivövningar för berättelser, dikter och pjäser på {{site}}."
+    },
+    "nb": {
+      "file": "prompts-nb-3e53cdeb52.png",
+      "alt": "Skriveøvelser for fortellinger, dikt og skuespill på {{site}}."
+    },
+    "da": {
+      "file": "prompts-da-27b22831b9.png",
+      "alt": "Skriveidéer til fortællinger, digte og skuespil på {{site}}."
+    },
+    "de": {
+      "file": "prompts-de-6ffbd72395.png",
+      "alt": "Schreibimpulse für Geschichten, Gedichte und Theaterstücke auf {{site}}."
+    },
+    "fr": {
+      "file": "prompts-fr-d2ee7d164b.png",
+      "alt": "Idées d’écriture pour histoires, poèmes et pièces de théâtre sur {{site}}."
+    },
+    "es": {
+      "file": "prompts-es-9369d4c28a.png",
+      "alt": "Ideas para escribir historias, poemas y obras de teatro en {{site}}."
+    },
+    "it": {
+      "file": "prompts-it-2598e1f306.png",
+      "alt": "Spunti di scrittura per storie, poesie e testi teatrali su {{site}}."
+    },
+    "pt": {
+      "file": "prompts-pt-be518ffcfc.png",
+      "alt": "Ideias para escrever histórias, poemas e peças no {{site}}."
+    }
+  },
+  "earlierPrompts": {
+    "en": {
+      "file": "earlierPrompts-en-6c7da7008c.png",
+      "alt": "Stories from prompts on {{site}}."
+    },
+    "ro": {
+      "file": "earlierPrompts-ro-ad4c24ca0e.png",
+      "alt": "Povești pornite de la teme pe {{site}}."
+    },
+    "sv": {
+      "file": "earlierPrompts-sv-2183b57ac2.png",
+      "alt": "Berättelser från skrivövningarna på {{site}}."
+    },
+    "nb": {
+      "file": "earlierPrompts-nb-e222698108.png",
+      "alt": "Fortellinger fra skriveøvelsene på {{site}}."
+    },
+    "da": {
+      "file": "earlierPrompts-da-26ca9e2fa5.png",
+      "alt": "Fortællinger ud fra skriveidéer på {{site}}."
+    },
+    "de": {
+      "file": "earlierPrompts-de-376832fb1a.png",
+      "alt": "Geschichten zu Schreibimpulsen auf {{site}}."
+    },
+    "fr": {
+      "file": "earlierPrompts-fr-a66828ca3b.png",
+      "alt": "Histoires nées d’une idée sur {{site}}."
+    },
+    "es": {
+      "file": "earlierPrompts-es-690af211ee.png",
+      "alt": "Historias que nacieron de una idea en {{site}}."
+    },
+    "it": {
+      "file": "earlierPrompts-it-c37e5f9e6e.png",
+      "alt": "Storie nate dagli spunti su {{site}}."
+    },
+    "pt": {
+      "file": "earlierPrompts-pt-dc734c4fd1.png",
+      "alt": "Histórias que nasceram de uma ideia no {{site}}."
+    }
+  },
+  "storyPrompts": {
+    "en": {
+      "file": "storyPrompts-en-0b34a183e9.png",
+      "alt": "Short story prompts on {{site}}."
+    },
+    "ro": {
+      "file": "storyPrompts-ro-edacb34cbe.png",
+      "alt": "Teme pentru povestiri pe {{site}}."
+    },
+    "sv": {
+      "file": "storyPrompts-sv-c62d10e62f.png",
+      "alt": "Skrivövningar för noveller på {{site}}."
+    },
+    "nb": {
+      "file": "storyPrompts-nb-9188093dce.png",
+      "alt": "Skriveøvelser for noveller på {{site}}."
+    },
+    "da": {
+      "file": "storyPrompts-da-fb4dc92bc1.png",
+      "alt": "Skriveidéer til noveller på {{site}}."
+    },
+    "de": {
+      "file": "storyPrompts-de-0ecba61af0.png",
+      "alt": "Schreibimpulse für Kurzgeschichten auf {{site}}."
+    },
+    "fr": {
+      "file": "storyPrompts-fr-e760472428.png",
+      "alt": "Idées de nouvelles à écrire sur {{site}}."
+    },
+    "es": {
+      "file": "storyPrompts-es-4ce2a8d6dd.png",
+      "alt": "Ideas para escribir cuentos en {{site}}."
+    },
+    "it": {
+      "file": "storyPrompts-it-6d9439b460.png",
+      "alt": "Spunti per racconti su {{site}}."
+    },
+    "pt": {
+      "file": "storyPrompts-pt-2545940038.png",
+      "alt": "Ideias para escrever contos no {{site}}."
+    }
+  },
+  "poemPrompts": {
+    "en": {
+      "file": "poemPrompts-en-f7a9d879c1.png",
+      "alt": "Poem ideas on {{site}}."
+    },
+    "ro": {
+      "file": "poemPrompts-ro-451b94d4da.png",
+      "alt": "Idei de poezii pe {{site}}."
+    },
+    "sv": {
+      "file": "poemPrompts-sv-22e99b1253.png",
+      "alt": "Diktidéer på {{site}}."
+    },
+    "nb": {
+      "file": "poemPrompts-nb-b9a3b018d1.png",
+      "alt": "Diktideer på {{site}}."
+    },
+    "da": {
+      "file": "poemPrompts-da-e2186eb540.png",
+      "alt": "Idéer til digte på {{site}}."
+    },
+    "de": {
+      "file": "poemPrompts-de-2067eb0f84.png",
+      "alt": "Ideen für Gedichte auf {{site}}."
+    },
+    "fr": {
+      "file": "poemPrompts-fr-7923769beb.png",
+      "alt": "Idées de poèmes sur {{site}}."
+    },
+    "es": {
+      "file": "poemPrompts-es-3d882ea2ee.png",
+      "alt": "Ideas para poemas en {{site}}."
+    },
+    "it": {
+      "file": "poemPrompts-it-c853a54573.png",
+      "alt": "Idee per poesie su {{site}}."
+    },
+    "pt": {
+      "file": "poemPrompts-pt-b0995706b9.png",
+      "alt": "Ideias para poemas no {{site}}."
+    }
+  },
+  "playPrompts": {
+    "en": {
+      "file": "playPrompts-en-dac7e22c03.png",
+      "alt": "Scene prompts for plays on {{site}}."
+    },
+    "ro": {
+      "file": "playPrompts-ro-6cf2a17739.png",
+      "alt": "Teme de scene pentru teatru pe {{site}}."
+    },
+    "sv": {
+      "file": "playPrompts-sv-80544005b4.png",
+      "alt": "Scenidéer för pjäser på {{site}}."
+    },
+    "nb": {
+      "file": "playPrompts-nb-d08568be51.png",
+      "alt": "Sceneideer til skuespill på {{site}}."
+    },
+    "da": {
+      "file": "playPrompts-da-25efe56397.png",
+      "alt": "Sceneidéer til skuespil på {{site}}."
+    },
+    "de": {
+      "file": "playPrompts-de-373508ec02.png",
+      "alt": "Szenenideen für Theaterstücke auf {{site}}."
+    },
+    "fr": {
+      "file": "playPrompts-fr-d70f381b24.png",
+      "alt": "Idées de scènes pour le théâtre sur {{site}}."
+    },
+    "es": {
+      "file": "playPrompts-es-b2c41590b8.png",
+      "alt": "Ideas de escenas para teatro en {{site}}."
+    },
+    "it": {
+      "file": "playPrompts-it-a535b6678c.png",
+      "alt": "Spunti di scene per il teatro su {{site}}."
+    },
+    "pt": {
+      "file": "playPrompts-pt-16c35558ea.png",
+      "alt": "Ideias de cenas para teatro no {{site}}."
+    }
+  },
+  "firstNames": {
+    "en": {
+      "file": "firstNames-en-46b43b7ecc.png",
+      "alt": "Character name generator on {{site}}."
+    },
+    "ro": {
+      "file": "firstNames-ro-73169eec00.png",
+      "alt": "Generator de nume de personaje pe {{site}}."
+    },
+    "sv": {
+      "file": "firstNames-sv-1220c71be2.png",
+      "alt": "Namngenerator för karaktärer på {{site}}."
+    },
+    "nb": {
+      "file": "firstNames-nb-796cbee836.png",
+      "alt": "Navnegenerator for karakterer på {{site}}."
+    },
+    "da": {
+      "file": "firstNames-da-3ee7eaa9f6.png",
+      "alt": "Navnegenerator til karakterer på {{site}}."
+    },
+    "de": {
+      "file": "firstNames-de-44e83f9d25.png",
+      "alt": "Namens­generator für Figuren auf {{site}}."
+    },
+    "fr": {
+      "file": "firstNames-fr-80839fbb57.png",
+      "alt": "Générateur de noms de personnages sur {{site}}."
+    },
+    "es": {
+      "file": "firstNames-es-d6904aa4a0.png",
+      "alt": "Generador de nombres de personajes en {{site}}."
+    },
+    "it": {
+      "file": "firstNames-it-59901b1091.png",
+      "alt": "Generatore di nomi per personaggi su {{site}}."
+    },
+    "pt": {
+      "file": "firstNames-pt-f93d05c37f.png",
+      "alt": "Gerador de nomes de personagens no {{site}}."
+    }
+  },
+  "lastNames": {
+    "en": {
+      "file": "lastNames-en-a5894bf9f4.png",
+      "alt": "Last names for characters on {{site}}."
+    },
+    "ro": {
+      "file": "lastNames-ro-80f7d08e42.png",
+      "alt": "Nume de familie pentru personaje pe {{site}}."
+    },
+    "sv": {
+      "file": "lastNames-sv-b5693c23be.png",
+      "alt": "Efternamn till karaktärer på {{site}}."
+    },
+    "nb": {
+      "file": "lastNames-nb-d34686093b.png",
+      "alt": "Etternavn til karakterer på {{site}}."
+    },
+    "da": {
+      "file": "lastNames-da-2e117bc82a.png",
+      "alt": "Efternavne til karakterer på {{site}}."
+    },
+    "de": {
+      "file": "lastNames-de-f57aa22195.png",
+      "alt": "Nachnamen für Figuren auf {{site}}."
+    },
+    "fr": {
+      "file": "lastNames-fr-577c497add.png",
+      "alt": "Noms de famille pour personnages sur {{site}}."
+    },
+    "es": {
+      "file": "lastNames-es-2a35c622d8.png",
+      "alt": "Apellidos para personajes en {{site}}."
+    },
+    "it": {
+      "file": "lastNames-it-50d9901ee9.png",
+      "alt": "Cognomi per personaggi su {{site}}."
+    },
+    "pt": {
+      "file": "lastNames-pt-3bb5d4eef5.png",
+      "alt": "Sobrenomes para personagens no {{site}}."
+    }
+  },
+  "help": {
+    "en": {
+      "file": "help-en-c3df089591.png",
+      "alt": "{{site}}: How can we help?"
+    },
+    "ro": {
+      "file": "help-ro-daf0487dc5.png",
+      "alt": "{{site}}: Cu ce te putem ajuta?"
+    },
+    "sv": {
+      "file": "help-sv-3bf9619176.png",
+      "alt": "{{site}}: Vad behöver du hjälp med?"
+    },
+    "nb": {
+      "file": "help-nb-53e11bf091.png",
+      "alt": "{{site}}: Hva kan vi hjelpe med?"
+    },
+    "da": {
+      "file": "help-da-e5b2ff76f8.png",
+      "alt": "{{site}}: Hvad kan vi hjælpe med?"
+    },
+    "de": {
+      "file": "help-de-4edb891854.png",
+      "alt": "{{site}}: Wie können wir helfen?"
+    },
+    "fr": {
+      "file": "help-fr-7f8cad7b2d.png",
+      "alt": "{{site}} : Comment pouvons-nous t’aider ?"
+    },
+    "es": {
+      "file": "help-es-7a017782a8.png",
+      "alt": "{{site}}: ¿Cómo podemos ayudarte?"
+    },
+    "it": {
+      "file": "help-it-1476bfae58.png",
+      "alt": "{{site}}: Come possiamo aiutarti?"
+    },
+    "pt": {
+      "file": "help-pt-fc5e683177.png",
+      "alt": "{{site}}: Como podemos ajudar?"
+    }
+  }
+}

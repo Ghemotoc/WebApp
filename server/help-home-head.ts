@@ -41,6 +41,8 @@ export interface HelpHomeHead {
   language: string;
   isHidden: boolean;
   homeExtras: null;
+  /** The name of its link picture (server/page-pictures.ts). */
+  picture: 'help';
   visible: { heading: string; paragraphs: string[] };
 }
 
@@ -77,6 +79,7 @@ export function helpHomeHead(place: WebsitePlace): HelpHomeHead {
     language: code,
     isHidden: false,
     homeExtras: null,
+    picture: 'help',
     visible: { heading: words.heading, paragraphs: [words.intro] },
   };
 }

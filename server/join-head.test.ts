@@ -155,7 +155,7 @@ describe('joinHeadTags', () => {
     expect(metaContent(tags, 'property', 'og:url')).toBe('https://example.test/join/AbC123');
   });
 
-  it('gives the log-in page the share picture while its card is not drawn', () => {
+  it('gives the log-in page the general picture while its card is not drawn', () => {
     const tags = joinHeadTags({
       ...page,
       page: 'signIn',
@@ -163,8 +163,8 @@ describe('joinHeadTags', () => {
       card: null,
       pathname: '/sign-in',
     }).join('\n');
-    expect(metaContent(tags, 'property', 'og:image')).toBe(
-      'https://example.test/link-previews/share.png',
+    expect(metaContent(tags, 'property', 'og:image')).toContain(
+      'https://example.test/link-previews/pages/general-en-',
     );
   });
 
@@ -264,7 +264,7 @@ describe('handleJoinPage', () => {
     );
     const html = await response.text();
     expect(response.status).toBe(200);
-    expect(html).not.toContain('og:image');
+    expect(metaContent(html, 'property', 'og:image')).toContain('/pages/general-en-');
     expect(metaContent(html, 'name', 'description')).toBe(
       joinPageWords('join', 'en', 'Brand').description,
     );

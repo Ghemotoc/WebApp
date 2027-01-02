@@ -330,6 +330,7 @@ function namesResponse(
       language,
       isHidden: false,
       homeExtras: null,
+      picture: address.kind === 'first' ? 'firstNames' : 'lastNames',
     },
     {
       url: `${site.origin}${appPagePathIn(canonicalLanguage, path)}`,
