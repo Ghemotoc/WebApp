@@ -168,6 +168,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Notes that the member used the app today. Made on first use, like [accountDeletion]. */
     val memberMinutes: MemberMinutes by lazy { MemberMinutes(calls, session) }
 
+    /** Who is online now. Made on first use, like [accountDeletion]. */
+    val onlineStatus: OnlineStatusKeeper by lazy { OnlineStatusKeeper(calls, memberSettings, session) }
+
     /** The member's own stories, drafts and chapters. */
     val writing: WritingRepository = WritingRepository(calls, services.tables)
 

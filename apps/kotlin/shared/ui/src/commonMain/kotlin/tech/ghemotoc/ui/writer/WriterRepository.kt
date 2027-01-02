@@ -37,6 +37,9 @@ data class WriterContent(
     /** A member follows someone else, and nobody they block. */
     val canFollow: Boolean get() = isMember && !profile.isMe && !profile.iBlocked
 
+    /** Nobody is asked about themselves, and a visitor never learns who is online. */
+    val canBeOnline: Boolean get() = isMember && !profile.isMe
+
     /** The stories the page lists. */
     val firstStories: List<WriterStoryAnswer> get() = profile.stories.take(STORIES_ON_PROFILE)
 

@@ -25,6 +25,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
+import tech.ghemotoc.data.ONLINE_REFRESH_MILLIS
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.BandTopBar
 import tech.ghemotoc.ui.components.Notice
@@ -39,6 +40,7 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.people__follow__failed
 import tech.ghemotoc.ui.resources.people__follow__readOnly
 import tech.ghemotoc.ui.resources.people__safety__unblockFailed
+import tech.ghemotoc.ui.state.RepeatWhileInView
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -87,12 +89,15 @@ fun WriterScreen(handle: String, modifier: Modifier = Modifier) {
         writer.loader.refreshQuietly()
         onPauseOrDispose { }
     }
+    val isOnline by writer.isWriterOnline.collectAsStateWithLifecycle()
+    val canBeOnline = content?.canBeOnline == true
+    if (canBeOnline) RepeatWhileInView(writer, ONLINE_REFRESH_MILLIS, writer::askOnline)
     Box(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
         Column(Modifier.fillMaxSize()) {
             BandTopBar(GhemotocTokens.colors.cardPink) {
                 if (content != null) WriterMenuButtons(content, actions)
             }
-            WriterBody(state, actions)
+            WriterBody(state, isOnline && canBeOnline, actions)
         }
         Notice(notice?.let { stringResource(wordsFor(it)) }, writer::noticeShown, Modifier.align(Alignment.BottomCenter))
     }

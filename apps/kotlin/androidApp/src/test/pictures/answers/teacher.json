@@ -9537,6 +9537,7 @@
             "show_until": null
         }
     ],
+    "who_is_online {\"wanted_handles\":[\"adult_writer\"]}": ["adult_writer"],
     "writer_follow_state {\"wanted_handle\":\"adult_writer\"}": {
         "following": true,
         "follower_count": 2

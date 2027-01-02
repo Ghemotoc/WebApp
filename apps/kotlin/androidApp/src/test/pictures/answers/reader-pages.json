@@ -1974,6 +1974,7 @@
     "percent": 60
   },
   "my_place_in_chapter {\"chapter_code\":\"rdr1\",\"story_slug\":\"translated\"}": null,
+  "my_privacy_settings {}": { "shows_online_status": false },
   "my_reading_languages {}": [
     "en"
   ],

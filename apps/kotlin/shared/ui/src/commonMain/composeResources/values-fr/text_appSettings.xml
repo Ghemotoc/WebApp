@@ -52,4 +52,5 @@
     <string name="appSettings__phoneNotifications__blocked">Les notifications de %1$s sont désactivées dans les réglages de l’appareil.</string>
     <string name="appSettings__phoneNotifications__openSettings">Ouvrir les réglages de l’appareil</string>
     <string name="appSettings__phoneNotifications__failed">Impossible d’activer les notifications. Réessaie plus tard.</string>
+    <string name="appSettings__showOnlineHint">Only people you follow can see it.</string>
 </resources>
