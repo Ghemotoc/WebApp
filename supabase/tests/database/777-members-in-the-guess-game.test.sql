@@ -279,6 +279,40 @@ select public.stop_my_guess_game('game-777');
 select pg_temp.as_postgres();
 select is((select count(*) from public.guess_game_picks), 0::bigint, 'allowed: the writer stops it, also while the switch is off');
 
+/* ---------- 7b. A title and a name as a wrong choice, and gone after the stop ---------- */
+
+-- A second member's story, by another writer, with a yes. Both stories are in the game now.
+update public.feature_flags set is_enabled = true where key = 'guess_game_members';
+update public.chapters set published_word_count = 400 where code = 'ga72aaaa';
+insert into public.stories (user_id, slug, title, blurb, language_code, category_id, completion_status, rating,
+  first_published_at, last_chapter_published_at, genre_slugs)
+values ('00000000-0000-4000-8000-000000000007', 'game-778', 'A Map of Kitchens', 'x', 'en',
+  (select id from public.categories where slug = 'fiction'), 'completed', 'all_ages', now(), now(), array['short_stories']);
+insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count, status,
+  published_title, published_body, published_word_count, first_published_at)
+select stories.id, stories.user_id, 'ga72bbbb', 1, 'Chapter 1', 'x', 1, 'published', 'Chapter 1', words_777.two, 400, now()
+from public.stories, words_777 where stories.slug = 'game-778';
+insert into public.guess_game_picks (user_id, story_id, chapter_id, paragraph_key)
+select chapters.user_id, chapters.story_id, chapters.id, public.paragraph_key_of(words_777.two)
+from public.chapters, words_777 where chapters.code in ('ga72aaaa', 'ga72bbbb');
+-- How often the first story's title or writer stands anywhere in the game: as the answer or as a choice.
+create function pg_temp.turns_with_first_story(as_wrong_choice boolean) returns bigint language sql as $$
+  select count(*) from generate_series(1, 60) as tries (number)
+  cross join lateral (select public.game_passage('en', null) as answer where tries.number > 0) as turn
+  where turn.answer::text ~ '(Under the Lift|Lia Scrie)'
+    and (not as_wrong_choice or turn.answer ->> 'story_slug' = 'game-778');
+$$;
+grant execute on function pg_temp.turns_with_first_story(boolean) to anon, authenticated;
+select pg_temp.as_visitor();
+select cmp_ok(pg_temp.turns_with_first_story(true), '>', 0::bigint,
+  'a member''s title and name can be a wrong choice under another paragraph, as the words beside the yes say');
+select pg_temp.sign_in('01');
+select public.stop_my_guess_game('game-777');
+select pg_temp.as_visitor();
+select is(pg_temp.turns_with_first_story(false), 0::bigint, 'after the stop the title and the name are in no choice either');
+select pg_temp.as_postgres();
+delete from public.guess_game_picks;
+
 /* ---------- 8. Who may call what, and where the yes goes ---------- */
 
 select is((select count(*) from unnest(array['my_guess_game(text)', 'my_guess_game_paragraphs(text,text)',

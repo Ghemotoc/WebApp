@@ -7,7 +7,7 @@
   "page": {
     "heading": "Indovina il titolo",
     "settings": "Impostazioni della storia",
-    "why": "Chi visita la pagina iniziale può vedere questi paragrafi in Indovina il titolo. Dopo la risposta vede il titolo e il tuo pseudonimo o nome utente. Non cambiamo le tue parole e non le usiamo per nient’altro. Puoi smettere in qualsiasi momento nelle impostazioni della storia.",
+    "why": "Chi visita la pagina iniziale può vedere questi paragrafi in Indovina il titolo. Sotto ogni paragrafo sceglie tra tre titoli, ognuno con il nome di chi l’ha scritto. Uno è il tuo titolo con il tuo pseudonimo o nome utente. Il tuo titolo e il tuo nome possono anche essere una risposta sbagliata sotto un altro paragrafo. Non cambiamo le tue parole e non le usiamo per nient’altro. Puoi smettere in qualsiasi momento nelle impostazioni della storia.",
     "save": "Mostra nel gioco"
   }
 }

@@ -7,7 +7,7 @@
   "page": {
     "heading": "Gjett tittelen",
     "settings": "Innstillinger for fortellingen",
-    "why": "Besøkende på forsiden kan få se disse avsnittene i Gjett tittelen. Etter gjetningen ser de tittelen og pseudonymet eller brukernavnet ditt. Vi endrer ikke ordene dine, og vi bruker dem ikke til noe annet. Du kan slutte når som helst i innstillingene for fortellingen.",
+    "why": "Besøkende på forsiden kan få se disse avsnittene i Gjett tittelen. Under hvert avsnitt velger de mellom tre titler, hver med sin skribent. En av dem er tittelen din med pseudonymet eller brukernavnet ditt. Tittelen og navnet ditt kan også være et galt svar under et annet avsnitt. Vi endrer ikke ordene dine, og vi bruker dem ikke til noe annet. Du kan slutte når som helst i innstillingene for fortellingen.",
     "save": "Vis i spillet"
   }
 }

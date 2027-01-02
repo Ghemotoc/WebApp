@@ -7,7 +7,7 @@
   "page": {
     "heading": "Adivina el título",
     "settings": "Configuración de la historia",
-    "why": "Quienes visitan la página de inicio pueden ver estos párrafos en Adivina el título. Después de responder, ven el título y tu seudónimo o nombre de usuario. No cambiamos tus palabras ni las usamos para nada más. Puedes dejar de mostrarlos cuando quieras en la configuración de la historia.",
+    "why": "Quienes visitan la página de inicio pueden ver estos párrafos en Adivina el título. Debajo de cada párrafo eligen entre tres títulos, cada uno con el nombre de quien lo escribió. Uno de ellos es tu título con tu seudónimo o nombre de usuario. Tu título y tu nombre también pueden ser una respuesta incorrecta debajo de otro párrafo. No cambiamos tus palabras ni las usamos para nada más. Puedes dejar de mostrarlos cuando quieras en la configuración de la historia.",
     "save": "Mostrar en el juego"
   }
 }

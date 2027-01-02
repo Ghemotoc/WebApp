@@ -7,7 +7,7 @@
   "page": {
     "heading": "Adivinhe o título",
     "settings": "Configurações da história",
-    "why": "Quem visita a página inicial pode ver estes parágrafos em Adivinhe o título. Depois da resposta, a pessoa vê o título e seu pseudônimo ou nome de usuário. Não mudamos suas palavras e não as usamos para mais nada. Você pode parar a qualquer momento nas configurações da história.",
+    "why": "Quem visita a página inicial pode ver estes parágrafos em Adivinhe o título. Embaixo de cada parágrafo, a pessoa escolhe entre três títulos, cada um com o nome de quem o escreveu. Um deles é o seu título com seu pseudônimo ou nome de usuário. Seu título e seu nome também podem ser uma resposta errada embaixo de outro parágrafo. Não mudamos suas palavras e não as usamos para mais nada. Você pode parar a qualquer momento nas configurações da história.",
     "save": "Mostrar no jogo"
   }
 }
