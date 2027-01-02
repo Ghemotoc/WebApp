@@ -17449,6 +17449,29 @@ COMMENT ON FUNCTION "public"."admin_waiting_decision_email_count"() IS 'Staff: h
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_waiting_link_pictures"() RETURNS integer
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: the database decides who may know the number, never the page (architecture 1.8.1).
+  if not public.staff_may('safeguarding', 'view') then
+    raise exception 'Only safeguarding staff can see this.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the worker tries every two minutes, so a file that waits for 30 needs a person.
+  return (select count(*)::integer from public.link_card_files_to_delete
+          where link_card_files_to_delete.created_at < now() - interval '30 minutes');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_waiting_link_pictures"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_waiting_link_pictures"() IS 'Safeguarding staff: how many link picture files have waited for more than 30 minutes to be deleted (S1-E10-45).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_waitlist"("wanted_interest" "text" DEFAULT NULL::"text", "wanted_country" "text" DEFAULT NULL::"text", "page_size" integer DEFAULT 50, "page_offset" integer DEFAULT 0) RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -109701,6 +109724,11 @@ GRANT ALL ON FUNCTION "public"."admin_user_lookup"("search_text" "text") TO "aut
 
 REVOKE ALL ON FUNCTION "public"."admin_waiting_decision_email_count"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_waiting_decision_email_count"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_waiting_link_pictures"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_waiting_link_pictures"() TO "authenticated";
 
 
 

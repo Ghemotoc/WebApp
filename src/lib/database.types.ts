@@ -16744,6 +16744,7 @@ export type Database = {
         }[];
       };
       admin_waiting_decision_email_count: { Args: Record<PropertyKey, never>; Returns: number };
+      admin_waiting_link_pictures: { Args: Record<PropertyKey, never>; Returns: number };
       admin_waitlist: {
         Args: {
           page_offset?: number;
