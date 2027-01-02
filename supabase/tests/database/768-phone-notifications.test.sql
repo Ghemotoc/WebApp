@@ -13,7 +13,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(35);
+select plan(40);
 
 create function pg_temp.persona(persona_number integer) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-' || lpad(persona_number::text, 12, '0'))::uuid;
@@ -294,6 +294,39 @@ select public.push_worker_finish((select worker_key from worker), '{}', (select 
 select pg_temp.as_postgres();
 select is(pg_temp.queued(7), 0, 'with no phone left, nothing waits');
 select is((select failed_count from public.push_daily_counts), 1, 'and it is counted as failed');
+
+-- Nora, 2 Jan 2027: a 14-year-old and a 16+ story, a chapter staff hid while it waited, and the
+-- night of a member under 18 who saved no quiet hours.
+insert into auth.sessions (id, user_id, created_at, updated_at)
+values ('00000000-0000-4000-a000-000000000003', pg_temp.persona(3), now(), now()) on conflict do nothing;
+select pg_temp.sign_in(3);
+select public.save_phone_address('kid-phone-address-000002', 'android');
+select pg_temp.as_postgres();
+update public.profiles set message_quiet_from = null, message_quiet_until = null where id = pg_temp.persona(3);
+select is(public.instant_email_send_time(pg_temp.persona(3), timestamp '2027-03-01 23:00' at time zone
+    public.person_time_zone(pg_temp.persona(3))),
+  timestamp '2027-03-02 07:00' at time zone public.person_time_zone(pg_temp.persona(3)),
+  'a member under 18 with no saved hours gets nothing at 23:00, and it goes at 07:00');
+select ok(public.phone_message_expires_at(pg_temp.persona(3)) <= now() + interval '4 hours',
+  'a message has an end time');
+
+select pg_temp.reset_outbox();
+update public.stories set rating = '16_plus' where id = (select story_id from target);
+select pg_temp.notify_chapter(3);
+update public.push_outbox set send_after = now() - interval '1 minute';
+update public.profiles
+set message_quiet_from = ((now() at time zone public.person_time_zone(id))::time + interval '6 hours'),
+    message_quiet_until = ((now() at time zone public.person_time_zone(id))::time + interval '7 hours')
+where id = pg_temp.persona(3);
+select is(pg_temp.claim(), 0, 'a 14-year-old gets nothing for a 16+ story');
+select is(pg_temp.queued(3), 0, 'and the row is dropped');
+update public.stories set rating = 'all_ages' where id = (select story_id from target);
+
+select pg_temp.notify_chapter(3);
+update public.push_outbox set send_after = now() - interval '1 minute';
+insert into public.moderated_items (user_id, item_type, item_id, state, moderated_by_user_id, note)
+select pg_temp.persona(1), 'chapter', chapter_id, 'hidden', pg_temp.persona(9), 'test' from target;
+select is(pg_temp.claim(), 0, 'a chapter that staff hid while it waited is not sent');
 
 select * from finish();
 

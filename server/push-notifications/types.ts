@@ -18,6 +18,8 @@ export interface PhoneMessage {
   notification_id: string;
   /** The writer's pen name or username; null when several came together. */
   writer_name: string | null;
+  /** The latest moment the phone may still get it (ISO time). */
+  expires_at: string;
   phones: Phone[];
 }
 
@@ -26,6 +28,8 @@ export interface PhonePayload {
   text: string;
   kind: PhoneMessage['kind'];
   notificationId: string;
+  /** Apple and Google drop the message after this moment, so nothing arrives in quiet hours. */
+  expiresAt: string;
 }
 
 /** 'dead': Apple or Google no longer knows the address, so it is deleted after this one try. */

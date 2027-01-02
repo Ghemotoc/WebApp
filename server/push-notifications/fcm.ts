@@ -52,6 +52,11 @@ async function outcomeOf(response: Response): Promise<SendOutcome> {
   return codes.includes('UNREGISTERED') ? 'dead' : 'failed';
 }
 
+/** How long Google may keep the message, in whole seconds. */
+function secondsLeft(expiresAt: string): number {
+  return Math.max(0, Math.floor((Date.parse(expiresAt) - Date.now()) / 1000));
+}
+
 /** The message Google carries: only the short text, the kind and the notification's ID. */
 function bodyOf(address: string, payload: PhonePayload): string {
   return JSON.stringify({
@@ -59,7 +64,7 @@ function bodyOf(address: string, payload: PhonePayload): string {
       token: address,
       notification: { body: payload.text },
       data: { kind: payload.kind, notification_id: payload.notificationId },
-      android: { priority: 'NORMAL' },
+      android: { priority: 'NORMAL', ttl: `${secondsLeft(payload.expiresAt)}s` },
     },
   });
 }

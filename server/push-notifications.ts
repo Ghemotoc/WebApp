@@ -75,7 +75,12 @@ export async function payloadFor(
 ): Promise<PhonePayload> {
   const { read } = await emailWordsFor(message.language, options);
   const text = read(lineKeys[message.kind], { name: message.writer_name ?? '' });
-  return { text, kind: message.kind, notificationId: message.notification_id };
+  return {
+    text,
+    kind: message.kind,
+    notificationId: message.notification_id,
+    expiresAt: message.expires_at,
+  };
 }
 
 /** Sends one message to each phone of the recipient and notes what happened. */

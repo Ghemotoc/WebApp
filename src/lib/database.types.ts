@@ -22704,6 +22704,10 @@ export type Database = {
         Args: { identity_data: Json; provider_name: string; target_user_id: string };
         Returns: boolean;
       };
+      phone_message_expires_at: {
+        Args: { target_user_id: string };
+        Returns: string;
+      };
       phone_message_for: { Args: { target_user_id: string }; Returns: Json };
       phone_notification_may_send: {
         Args: { target: Database['public']['Tables']['notifications']['Row'] };

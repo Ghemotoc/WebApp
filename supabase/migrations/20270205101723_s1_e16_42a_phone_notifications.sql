@@ -242,6 +242,21 @@ $$;
 comment on function public.phone_notification_may_send(public.notifications) is 'Internal: the checks made just before a phone notification goes out (S1-E16-42a).';
 
 /*
+ * When a message that goes out now must not be delivered any more: half an hour before the next
+ * quiet stretch of a member under 18 or of unknown age, otherwise in 4 hours. Without an end time
+ * Apple may keep a message for days and deliver it at night (Quinn and Nora, 2 Jan 2027).
+ */
+create function public.phone_message_expires_at(target_user_id uuid) returns timestamptz
+language sql stable security definer set search_path = '' as $$
+  select coalesce(
+    (select min(half_hour) - interval '30 minutes'
+     from generate_series(now() + interval '30 minutes', now() + interval '4 hours', interval '30 minutes') as half_hour
+     where public.instant_email_send_time(target_user_id, half_hour) > half_hour),
+    now() + interval '4 hours');
+$$;
+comment on function public.phone_message_expires_at(uuid) is 'Internal: the latest moment a phone notification may still be delivered to this member (S1-E16-42a).';
+
+/*
  * One recipient's due notifications as one message, or null when nothing may be sent. It deletes
  * the waiting rows that must not go out and claims the others.
  */
@@ -307,6 +322,7 @@ begin
     'kind', case when cardinality(sendable) > 1 then 'several' else first_notification.kind::text end,
     'notification_id', first_notification.id,
     'writer_name', case when cardinality(sendable) > 1 then null else writer end,
+    'expires_at', public.phone_message_expires_at(target_user_id),
     'phones', phones);
 end;
 $$;
@@ -406,7 +422,9 @@ begin
   perform net.http_post(
     url := worker_url,
     headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
-    body := '{}'::jsonb);
+    body := '{}'::jsonb,
+    -- A run of many phones takes long; a cut-off run would send the same message again.
+    timeout_milliseconds := 50000);
   return true;
 end;
 $$;
@@ -436,6 +454,7 @@ revoke all on function public.forget_phones_of_closed_account() from public, ano
 revoke all on function public.queue_phone_notification() from public, anon, authenticated;
 revoke all on function public.phone_notification_may_send(public.notifications) from public, anon, authenticated;
 revoke all on function public.phone_message_for(uuid) from public, anon, authenticated;
+revoke all on function public.phone_message_expires_at(uuid) from public, anon, authenticated;
 revoke all on function public.push_worker_claim(text, integer) from public, anon, authenticated;
 revoke all on function public.push_worker_finish(text, uuid[], uuid[], uuid[]) from public, anon, authenticated;
 revoke all on function public.run_push_worker() from public, anon, authenticated;

@@ -17,6 +17,25 @@ export interface AppleKeys {
   host?: string;
 }
 
+/** Apple refuses a new token more often than every 20 minutes, and takes one for an hour. */
+const tokenLifetimeMs = 40 * 60 * 1000;
+
+/** The last token made, kept between runs (Quinn, 2 Jan 2027). */
+let kept: { keyId: string; madeAt: number; token: Promise<string> } | null = null;
+
+/** The kept token, or a new one after 40 minutes. */
+function appleToken(keys: AppleKeys): Promise<string> {
+  const now = Date.now();
+  if (kept === null || kept.keyId !== keys.keyId || now - kept.madeAt >= tokenLifetimeMs) {
+    const claims = { iss: keys.teamId, iat: Math.floor(now / 1000) };
+    const token = signToken('ES256', { kid: keys.keyId }, claims, keys.key);
+    kept = { keyId: keys.keyId, madeAt: now, token };
+    // A key that can't be read must not stay kept.
+    token.catch(() => (kept = null));
+  }
+  return kept.token;
+}
+
 /** Apple's answer as an outcome: 410, or a token it calls bad, means the address is gone. */
 async function outcomeOf(response: Response): Promise<SendOutcome> {
   if (response.ok) return 'sent';
@@ -36,34 +55,26 @@ function bodyOf(payload: PhonePayload): string {
 }
 
 /**
- * A sender for Apple. One token serves every phone of one run (Apple accepts a token for an hour).
+ * A sender for Apple.
  *
  * @param keys - the Apple key and identifiers
  * @returns the sender. It answers 'failed' when Apple can't be reached or the key can't be read
  */
 export function appleSender(keys: AppleKeys): SendToPhone {
-  let token: Promise<string> | null = null;
   return async (address, payload) => {
     try {
-      token ??= signToken(
-        'ES256',
-        { kid: keys.keyId },
-        { iss: keys.teamId, iat: Math.floor(Date.now() / 1000) },
-        keys.key,
-      );
-      const response = await fetch(
-        `${keys.host ?? 'https://api.push.apple.com'}/3/device/${encodeURIComponent(address)}`,
-        {
-          method: 'POST',
-          headers: {
-            authorization: `bearer ${await token}`,
-            'apns-topic': keys.topic,
-            'apns-push-type': 'alert',
-            'apns-priority': '5',
-          },
-          body: bodyOf(payload),
+      const host = keys.host ?? 'https://api.push.apple.com';
+      const response = await fetch(`${host}/3/device/${encodeURIComponent(address)}`, {
+        method: 'POST',
+        headers: {
+          authorization: `bearer ${await appleToken(keys)}`,
+          'apns-topic': keys.topic,
+          'apns-push-type': 'alert',
+          'apns-priority': '5',
+          'apns-expiration': String(Math.floor(Date.parse(payload.expiresAt) / 1000)),
         },
-      );
+        body: bodyOf(payload),
+      });
       return await outcomeOf(response);
     } catch {
       return 'failed';

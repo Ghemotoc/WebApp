@@ -28,6 +28,7 @@ const message: PhoneMessage = {
   kind: 'new_chapter',
   notification_id: 'note-1',
   writer_name: 'Lia Scrie',
+  expires_at: '2030-01-01T10:00:00Z',
   phones: [
     { id: 'iphone', address: 'apple-address', platform: 'ios' },
     { id: 'droid', address: 'google-address', platform: 'android' },
@@ -69,6 +70,7 @@ describe('the phone notification sender', () => {
       text: 'Lia Scrie published a new chapter.',
       kind: 'new_chapter',
       notificationId: 'note-1',
+      expiresAt: '2030-01-01T10:00:00Z',
     });
     const several = await payloadFor(
       { ...message, kind: 'several', writer_name: null, language: 'sv' },
@@ -113,6 +115,7 @@ const payload = {
   text: 'X published a new chapter.',
   kind: 'new_chapter' as const,
   notificationId: 'n',
+  expiresAt: '2030-01-01T10:00:00Z',
 };
 
 describe('Apple and Google', () => {
@@ -126,7 +129,11 @@ describe('Apple and Google', () => {
     const send = appleSender({ key, keyId: 'K', teamId: 'T', topic: 'com.example.app' });
     expect(await send('abc', payload)).toBe('sent');
     expect(await send('abc', payload)).toBe('dead');
-    expect(calls[0]?.headers).toMatchObject({ 'apns-priority': '5', 'apns-push-type': 'alert' });
+    expect(calls[0]?.headers).toMatchObject({
+      'apns-priority': '5',
+      'apns-push-type': 'alert',
+      'apns-expiration': String(Date.parse(payload.expiresAt) / 1000),
+    });
     expect(JSON.parse(String(calls[0]?.body))).toEqual({
       aps: { alert: { body: payload.text } },
       kind: 'new_chapter',
@@ -159,6 +166,9 @@ describe('Apple and Google', () => {
     expect(await send('abc', payload)).toBe('dead');
     expect(JSON.parse(bodies[0] ?? '')).toMatchObject({
       message: { android: { priority: 'NORMAL' }, data: { notification_id: 'n' } },
+    });
+    expect(JSON.parse(bodies[0] ?? '')).toMatchObject({
+      message: { android: { ttl: expect.stringMatching(/^[1-9][0-9]+s$/) as unknown } },
     });
   });
 });
