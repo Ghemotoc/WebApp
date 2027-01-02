@@ -65,14 +65,19 @@ async function htmlSections(html: string, rest: Rest): Promise<ManuscriptSection
  * @param manuscript - the text from readManuscript()
  * @param leftOut - what the worker left out
  * @param rest - called between two chapters, so the page doesn't stand still
+ * @param keepsLines - for a PDF: every line stays a line, for poems
  * @returns the sections in order, and what was left out in the end
  */
 export async function manuscriptSections(
   manuscript: ManuscriptText,
   leftOut: LeftOut,
   rest: Rest,
+  keepsLines = false,
 ): Promise<{ sections: ManuscriptSection[]; leftOut: LeftOut }> {
   if (manuscript.form === 'sections') return { sections: manuscript.sections, leftOut };
+  if (manuscript.form === 'pdf') {
+    return { sections: keepsLines ? manuscript.kept : manuscript.joined, leftOut };
+  }
   if (manuscript.form === 'html') {
     return { sections: await htmlSections(manuscript.html, rest), leftOut };
   }

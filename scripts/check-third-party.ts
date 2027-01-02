@@ -49,6 +49,12 @@ const reviewedHosts: Record<string, string> = {
   'www.daisy.org':
     'the NCX table of contents namespace for older e-readers (src/lib/epub); never loaded',
   'answers.microsoft.com': 'a help link in the docx library; never loaded',
+  // The PDF reader of the manuscript import (pdf.js, S1-E3-41): it is handed the file's bytes and
+  // fetches nothing. These are made-up addresses it uses to read a link's shape, and one XML name.
+  a: 'a made-up address pdf.js uses to read the shape of a link; never loaded',
+  x: 'a made-up address pdf.js uses to read the shape of a link; never loaded',
+  'foo.bar': 'a made-up address pdf.js uses to read the shape of a link; never loaded',
+  'www.xfa.org': 'XML form namespaces inside pdf.js; never loaded',
   'stuk.github.io':
     'a link in the ZIP library’s error message when a file isn’t a ZIP; never loaded',
   'rolldown.rs':

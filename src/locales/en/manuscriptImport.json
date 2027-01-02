@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Drop a file here",
-      "kinds": "Word (.docx), LibreOffice (.odt), rich text (.rtf), EPUB (.epub), web page (.html), plain text (.txt) or Markdown (.md)",
+      "kinds": "Word (.docx), PDF (.pdf), LibreOffice (.odt), rich text (.rtf), EPUB (.epub), web page (.html), plain text (.txt) or Markdown (.md)",
       "rights": "Import only what you wrote or have the right to share.",
       "kept": "We don’t keep the file. The chapters are saved as drafts, and other members can’t see them until you publish."
     },
@@ -44,7 +44,11 @@
     "cancel": "Cancel",
     "allLeftOut": "Every chapter is left out. Put one back to save it.",
     "untitled": "Chapter {{number}}",
-    "savesTo": "Saves to"
+    "savesTo": "Saves to",
+    "pdfNote": "Read it through before posting. Some lines of a PDF can break in the wrong place, and text that was hidden in the file can show up. Pictures aren’t copied.",
+    "keepLines": "Keep every line",
+    "keepLinesHint": "For poems. When it’s off, lines are joined into paragraphs.",
+    "cutsUndone": "We read the file again, so chapters that were split or joined by hand are back as they were."
   },
   "split": {
     "title": "Split “{{title}}”",
@@ -69,7 +73,7 @@
   },
   "problems": {
     "kind": "We can’t read {{extension}} files. Save it as .docx, .txt or .md and choose the new file.",
-    "unknown": "We can’t read this file. Choose a .docx, .odt, .rtf, .epub, .html, .txt or .md file.",
+    "unknown": "We can’t read this file. Choose a .docx, .pdf, .odt, .rtf, .epub, .html, .txt or .md file.",
     "password": "This file has a password. Save a copy without it and choose the copy.",
     "locked": "This book is locked against copying, so we can’t open it. Choose another file.",
     "broken": "We couldn’t read this file. Save it again as .docx and choose the new file.",
@@ -77,7 +81,8 @@
     "tooBig": "This file is over 50 MB. Save a copy without pictures and choose the copy.",
     "tooSlow": "Reading took too long, so we stopped. Split the file and import each part.",
     "tooLong": "This file is too long for one import. Split the file and import each part.",
-    "noHeadings": "No chapter headings found, so this is one chapter. You can split it here."
+    "noHeadings": "No chapter headings found, so this is one chapter. You can split it here.",
+    "noText": "This PDF is a picture of the pages, so there’s no text to read. In the program it was written in, save it as Word (.docx) or plain text, then import that file."
   },
   "chapters": {
     "importButton": "Import"

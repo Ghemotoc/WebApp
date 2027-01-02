@@ -20,7 +20,7 @@ import { MAXIMUM_CHAPTERS } from '../lib/importLimits';
 import { useImportTranslation } from '../registerManuscriptImportTranslations';
 
 /** The endings the file window offers; the content is checked after that. */
-const ACCEPTED_FILES = '.docx,.odt,.rtf,.epub,.html,.htm,.xhtml,.txt,.md,.markdown';
+const ACCEPTED_FILES = '.docx,.pdf,.odt,.rtf,.epub,.html,.htm,.xhtml,.txt,.md,.markdown';
 
 /** What the step needs. */
 interface ChooseFileStepProps {

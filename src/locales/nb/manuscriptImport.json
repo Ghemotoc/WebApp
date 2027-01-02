@@ -9,7 +9,7 @@
     },
     "box": {
       "title": "Slipp en fil her",
-      "kinds": "Word (.docx), LibreOffice (.odt), rik tekst (.rtf), EPUB (.epub), nettside (.html), ren tekst (.txt) eller Markdown (.md)",
+      "kinds": "Word (.docx), PDF (.pdf), LibreOffice (.odt), rik tekst (.rtf), EPUB (.epub), nettside (.html), ren tekst (.txt) eller Markdown (.md)",
       "rights": "Importer bare det du selv har skrevet eller har rett til å dele.",
       "kept": "Vi beholder ikke filen. Kapitlene lagres som utkast, og andre medlemmer kan ikke se dem før du publiserer."
     },
@@ -69,7 +69,7 @@
   },
   "problems": {
     "kind": "Vi kan ikke lese {{extension}}-filer. Lagre den som .docx, .txt eller .md, og velg den nye filen.",
-    "unknown": "Vi kan ikke lese denne filen. Velg en fil som er .docx, .odt, .rtf, .epub, .html, .txt eller .md.",
+    "unknown": "Vi kan ikke lese denne filen. Velg en fil som er .docx, .pdf, .odt, .rtf, .epub, .html, .txt eller .md.",
     "password": "Filen har et passord. Lagre en kopi uten passord, og velg kopien.",
     "locked": "Denne boken er låst mot kopiering, så vi kan ikke åpne den. Velg en annen fil.",
     "broken": "Vi kunne ikke lese filen. Lagre den som .docx på nytt, og velg den nye filen.",
