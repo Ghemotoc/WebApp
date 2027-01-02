@@ -1,4 +1,4 @@
 {
   "_about": "Texts that are in English only for now (S1-E19-04). One \"file:key\" per line, for example \"writing:adult.note\"; a plural lists each English form. Other languages show the English words until the translation arrives; then take the line off. Emails and texts about law, age, parents, ratings, reports, safety and choices about data are refused here: they go out in every language together (scripts/texts-in-every-language.ts).",
-  "keys": []
+  "keys": ["writing:adultInApps.line"]
 }

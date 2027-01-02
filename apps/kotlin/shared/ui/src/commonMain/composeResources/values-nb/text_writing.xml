@@ -578,4 +578,5 @@
     <string name="writing__storyPrompt__takenOff">Emneordet er fjernet fra fortellingen.</string>
     <string name="writing__storyPrompt__takeOffFailed">Kunne ikke fjerne emneordet. Prøv igjen.</string>
     <string name="writing__storyPrompt__weekly">Ukas skriveøvelse</string>
+    <string name="writing__adultInApps__line">Our apps don’t show Adult stories to readers.</string>
 </resources>

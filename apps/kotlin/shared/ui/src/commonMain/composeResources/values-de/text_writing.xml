@@ -578,4 +578,5 @@
     <string name="writing__storyPrompt__takenOff">Das Schlagwort ist entfernt.</string>
     <string name="writing__storyPrompt__takeOffFailed">Das Schlagwort konnte nicht entfernt werden. Versuche es noch einmal.</string>
     <string name="writing__storyPrompt__weekly">Schreibimpuls der Woche</string>
+    <string name="writing__adultInApps__line">Our apps don’t show Adult stories to readers.</string>
 </resources>

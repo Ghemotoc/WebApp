@@ -589,4 +589,5 @@
     <string name="writing__storyPrompt__takenOff">A história não tem mais a tag.</string>
     <string name="writing__storyPrompt__takeOffFailed">Não foi possível tirar a tag. Tente de novo.</string>
     <string name="writing__storyPrompt__weekly">Ideia da semana</string>
+    <string name="writing__adultInApps__line">Our apps don’t show Adult stories to readers.</string>
 </resources>

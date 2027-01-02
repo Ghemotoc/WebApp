@@ -32,6 +32,7 @@ import {
   type AiDisclosure,
   type StoryRating,
 } from '@/schemas/story';
+import { waitingTextLanguage } from '@/lib/waiting-texts';
 
 import type { SetStoryAnswer, StoryAnswers, StoryFieldErrors } from '../hooks/storyAnswers';
 import { useRatingsIMayGive } from '../hooks/useRatingsIMayGive';
@@ -143,6 +144,21 @@ function useRatingNote({ answers, errors }: Pick<StoryLabelsSectionProps, 'answe
   return `${note} ${t(limit === 'under_16' ? 'labels.ratingUnderSixteen' : 'labels.ratingUnderEighteen')}`;
 }
 
+/**
+ * The line under the rating while Adult is picked: the apps never show an Adult story to readers
+ * (S1-E5-58), so a writer doesn't count on readers there.
+ *
+ * @returns the line, marked as English while it waits for its translation
+ */
+function NotInAppsLine() {
+  const { t, i18n } = useTranslation('writing');
+  return (
+    <span className="block" lang={waitingTextLanguage('writing:adultInApps.line', i18n.language)}>
+      {t('adultInApps.line')}
+    </span>
+  );
+}
+
 /** The rating row with its "i", and the reasons for 16+ and 18+. */
 function RatingChoice({ answers, errors, set }: StoryLabelsSectionProps) {
   const { t } = useTranslation('writing');
@@ -171,7 +187,12 @@ function RatingChoice({ answers, errors, set }: StoryLabelsSectionProps) {
       <SettingsRow
         id="story-rating"
         label={`${t('labels.rating')} ${t('labels.required')}`}
-        hint={note}
+        hint={
+          <>
+            {note}
+            {chosen === '18_plus' && <NotInAppsLine />}
+          </>
+        }
       >
         <CompactSegments<string>
           legend={`${t('labels.rating')} ${t('labels.required')}`}
