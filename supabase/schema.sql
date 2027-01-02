@@ -60751,13 +60751,13 @@ CREATE OR REPLACE FUNCTION "public"."pick_member_passage"("wanted_language" "tex
       'is_member', true,
       'choices', '[]'::jsonb)
   from (
-    -- Step 1: the stories with a yes, shuffled. "offset 0" keeps Postgres from asking every rule below
-    -- of every story before it sorts.
-    select stories.* from public.stories
+    -- Step 1: the stories with a yes, each with a random number. "offset 0" keeps Postgres from asking
+    -- every rule below of every story before it sorts.
+    select stories.*, random() as luck from public.stories
     where stories.language_code = wanted_language
       and stories.slug is distinct from skip_slug
       and exists (select 1 from public.guess_game_picks where guess_game_picks.story_id = stories.id)
-    order by random() offset 0
+    order by luck offset 0
   ) as shuffled
   join public.profiles on profiles.id = shuffled.user_id
   join public.stories as story on story.id = shuffled.id
@@ -60769,6 +60769,9 @@ CREATE OR REPLACE FUNCTION "public"."pick_member_passage"("wanted_language" "tex
   where public.guess_game_story_fits(story)
     and public.visitor_may_open_rating(story.rating)
     and not public.is_blocked_with(story.user_id)
+  -- Step 4: the lowest number wins. The order is asked for here too, because a join may change the
+  -- order of step 1, and then the same story would come up every time.
+  order by shuffled.luck
   limit 1;
 $$;
 

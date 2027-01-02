@@ -303,7 +303,12 @@ create function pg_temp.turns_with_first_story(as_wrong_choice boolean) returns 
     and (not as_wrong_choice or turn.answer ->> 'story_slug' = 'game-778');
 $$;
 grant execute on function pg_temp.turns_with_first_story(boolean) to anon, authenticated;
+-- Fresh counts make Postgres join in another order, which once lost the shuffle: the same story came up
+-- every time. Both stories must get their turns with fresh counts too.
+analyze public.stories;
 select pg_temp.as_visitor();
+select is((select array_agg(shown.slug order by shown.slug) from unnest(pg_temp.stories_shown()) as shown (slug)
+  where shown.slug like 'game-77%'), array['game-777', 'game-778'], 'two stories with a yes both get their turns');
 select cmp_ok(pg_temp.turns_with_first_story(true), '>', 0::bigint,
   'a member''s title and name can be a wrong choice under another paragraph, as the words beside the yes say');
 select pg_temp.sign_in('01');
