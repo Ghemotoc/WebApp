@@ -48,6 +48,7 @@ class ScreenPicturesTest {
         photograph(READER, memberShots() + poemNoteShots() + mainScreensInOtherLooks() + mainScreensInNewLanguages() + windowShots() + guideShots() + promptShots() + tabletShots() + bookShots())
         photograph("inbox", inboxShots() + inLongLanguages(inboxShots()))
         photograph("forums", forumShots() + inLongLanguages(forumShots()))
+        photograph("forums", listOf(Shot("together-nothing-new", route = AppRoute.Together)), mapOf(FOLLOWED_QUESTION to NOTHING_NEW))
         photograph("classes", classShots() + inLongLanguages(classShots()))
         photograph("settings-pages", settingsShots())
         photograph("atlas-pages", atlasShots())
@@ -497,7 +498,8 @@ class ScreenPicturesTest {
         val search = Shot("forum-search", route = AppRoute.ForumSearch(), searchFor = "present tense")
         return listOf(together, forum, newThread, thread, locked, spaces, space, search).flatMap(::inEveryLook) + listOf(
             Shot("home-with-together"),
-            together.copy(name = "together-unfolded", taps = listOf("Show 2 more")),
+            together.copy(name = "together-foot", isAtFoot = true),
+            together.copy(name = "together-unfolded", taps = listOf("Show 2 more"), isAtFoot = true),
             Shot("tablet-together", device = Device.Tablet, taps = listOf("Together")),
             thread.copy(name = "tablet-thread", device = Device.Tablet),
             newThread.copy(name = "tablet-new-thread", device = Device.Tablet),
@@ -614,6 +616,10 @@ class ScreenPicturesTest {
     private companion object {
         /** The buttons that open what a picture shows, on a phone in Romanian. */
         val IN_ROMANIAN = mapOf("New thread" to "Discuție nouă")
+
+        /** The followed threads, and one of them without a new post. */
+        const val FOLLOWED_QUESTION = "my_followed_threads {\"how_many\":50}"
+        const val NOTHING_NEW = """[{"title":"Jane Eyre, chapters 1 to 10","number":14,"new_count":0,"last_post_at":"2026-12-22T09:00:00+00:00"}]"""
 
         /** The threads of answers/forums.json. */
         const val THREAD = 12L

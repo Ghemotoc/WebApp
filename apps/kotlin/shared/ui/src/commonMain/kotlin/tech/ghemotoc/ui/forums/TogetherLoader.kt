@@ -28,7 +28,13 @@ data class TogetherContent(
     val forums: List<ForumRow>,
     val joined: List<SpaceAnswer>,
     val newCounts: Map<String, Int>,
-)
+) {
+    /** The followed threads with posts the member hasn't read: "New since the last visit" (S1-E16-89). */
+    val followedWithNews: List<FollowedThreadAnswer> get() = followed.filter { it.newCount > 0 }
+
+    /** The other followed threads. */
+    val followedWithoutNews: List<FollowedThreadAnswer> get() = followed.filterNot { it.newCount > 0 }
+}
 
 /** How many followed threads the page reads: the most the database sends. */
 private const val MOST_FOLLOWED = 50
