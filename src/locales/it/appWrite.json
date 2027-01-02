@@ -38,6 +38,7 @@
     "failedTitle": "Questa versione non si è caricata",
     "failedBody": "Controlla la connessione e riprova."
   },
+  "timerClosing": "Se chiudi l’app, il timer si ferma.",
   "notPublished": "Non pubblicato",
   "empty": {
     "body": "Gli altri membri non possono vederla finché non si pubblica il primo capitolo."

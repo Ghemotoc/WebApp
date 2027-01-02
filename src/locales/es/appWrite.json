@@ -38,6 +38,7 @@
     "failedTitle": "Esta versión no se cargó",
     "failedBody": "Comprueba la conexión e inténtalo de nuevo."
   },
+  "timerClosing": "Al cerrar la aplicación se detiene el temporizador.",
   "notPublished": "Sin publicar",
   "empty": {
     "body": "Los demás miembros no la pueden ver hasta que se publica el primer capítulo."

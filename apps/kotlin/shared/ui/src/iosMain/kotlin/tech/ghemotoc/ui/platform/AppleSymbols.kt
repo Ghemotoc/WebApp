@@ -114,6 +114,7 @@ private val symbols: Map<String, String> = mapOf(
     "sun" to "sun.max",
     "table" to "tablecells",
     "target" to "target",
+    "timer" to "timer",
     "translate" to "translate",
     "trophy" to "trophy",
     "undo" to "arrow.uturn.backward",

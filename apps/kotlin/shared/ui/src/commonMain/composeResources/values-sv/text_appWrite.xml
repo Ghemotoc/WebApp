@@ -34,6 +34,7 @@
     <string name="appWrite__compare__other">Annan enhet</string>
     <string name="appWrite__compare__failedTitle">Det gick inte att hämta versionen</string>
     <string name="appWrite__compare__failedBody">Kontrollera anslutningen och försök igen.</string>
+    <string name="appWrite__timerClosing">Timern stannar om du stänger appen.</string>
     <string name="appWrite__notPublished">Inte publicerat</string>
     <string name="appWrite__empty__body">Andra medlemmar kan inte se den förrän det första kapitlet publiceras.</string>
     <!-- %1 = day, %2 = month -->

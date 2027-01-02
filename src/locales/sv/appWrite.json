@@ -38,6 +38,7 @@
     "failedTitle": "Det gick inte att hämta versionen",
     "failedBody": "Kontrollera anslutningen och försök igen."
   },
+  "timerClosing": "Timern stannar om du stänger appen.",
   "notPublished": "Inte publicerat",
   "empty": {
     "body": "Andra medlemmar kan inte se den förrän det första kapitlet publiceras."

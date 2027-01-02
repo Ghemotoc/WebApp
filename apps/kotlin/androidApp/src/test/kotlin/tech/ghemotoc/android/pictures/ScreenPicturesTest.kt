@@ -71,6 +71,8 @@ class ScreenPicturesTest {
         walkThroughSheets()
         walkThroughASeries()
         compareOnOtherScreens()
+        walkWithTheTimer()
+        timerOnOtherScreens()
         walkThroughPublishing()
         publishOnOtherScreens()
         walkThroughSearch()

@@ -238,6 +238,15 @@
       },
       "use": "The large A at its end."
     },
+    "timer": {
+      "value": {
+        "font": "Body",
+        "size": 20,
+        "lineHeight": 24,
+        "weight": 600
+      },
+      "use": "The time of the writing timer."
+    },
     "titleMenuStory": {
       "value": {
         "font": "Heading",
@@ -515,6 +524,10 @@
     "tabsWidest": {
       "value": 300,
       "use": "The widest those tabs grow."
+    },
+    "timerBar": {
+      "value": 120,
+      "use": "The bar of the word target beside the writing timer on a wide page."
     },
     "bar": {
       "value": {
@@ -817,6 +830,10 @@
     }
   },
   "fixed": {
+    "timerRowFrom": {
+      "value": 340,
+      "use": "From this width the buttons of the writing timer stand beside the time; under it they have their own line."
+    },
     "smallTabletFrom": {
       "value": 600,
       "use": "A window this wide takes the small tablet values."

@@ -34,6 +34,7 @@
     <string name="appWrite__compare__other">Altro dispositivo</string>
     <string name="appWrite__compare__failedTitle">Questa versione non si è caricata</string>
     <string name="appWrite__compare__failedBody">Controlla la connessione e riprova.</string>
+    <string name="appWrite__timerClosing">Se chiudi l’app, il timer si ferma.</string>
     <string name="appWrite__notPublished">Non pubblicato</string>
     <string name="appWrite__empty__body">Gli altri membri non possono vederla finché non si pubblica il primo capitolo.</string>
     <!-- %1 = day, %2 = month -->

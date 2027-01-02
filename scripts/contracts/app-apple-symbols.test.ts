@@ -30,7 +30,6 @@ const onlyOnTheWebsite = [
   'join',
   'sceneBreak',
   'split',
-  'timer',
   'tree',
   'treeStructure',
 ];

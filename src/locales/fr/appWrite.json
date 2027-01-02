@@ -38,6 +38,7 @@
     "failedTitle": "Impossible de charger cette version",
     "failedBody": "Vérifie la connexion et réessaie."
   },
+  "timerClosing": "Fermer l’appli arrête le minuteur.",
   "notPublished": "Pas encore publié",
   "empty": {
     "body": "Les autres membres ne peuvent pas la voir avant la publication du premier chapitre."

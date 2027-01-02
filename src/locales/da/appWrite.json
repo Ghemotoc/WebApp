@@ -38,6 +38,7 @@
     "failedTitle": "Versionen kunne ikke hentes",
     "failedBody": "Tjek forbindelsen, og prøv igen."
   },
+  "timerClosing": "Timeren stopper, hvis du lukker appen.",
   "notPublished": "Ikke publiceret",
   "empty": {
     "body": "Andre medlemmer kan ikke se den, før det første kapitel bliver publiceret."

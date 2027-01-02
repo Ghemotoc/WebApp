@@ -34,6 +34,8 @@ import tech.ghemotoc.core.rules.recipeText
 import tech.ghemotoc.core.rules.startFromParagraphs
 import tech.ghemotoc.data.ChapterWords
 import tech.ghemotoc.data.fieldsOf
+import tech.ghemotoc.data.writtenInFields
+import tech.ghemotoc.ui.write.wordCount
 
 /** A number that is typed on the page itself. */
 enum class NumberField { Serves, Prep, Cook, Rest, Hours, Minutes }
@@ -121,6 +123,9 @@ class LayoutPage(
         draft = next
         tell()
     }
+
+    /** The words the writer typed in the fields, for the writing timer. */
+    fun countWords(): Int = wordCount(writtenInFields(fieldsOf(draft)))
 
     private fun tell() = onChange(ChapterWords(title, textOf(draft), fieldsOf(draft)))
 

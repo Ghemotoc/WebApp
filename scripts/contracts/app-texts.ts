@@ -81,8 +81,6 @@ export const websiteOnlyFiles: readonly string[] = [
   'storyPage',
   // The credit of an open-license translation, on the website's story page only (S1-E5-40).
   'translationCredit',
-  // The chapter editor's timer, on the website first; it moves to appFiles when the apps get it (S1-E3-30).
-  'writingTimer',
 ];
 
 /**
@@ -177,6 +175,7 @@ export const appFiles: readonly string[] = [
   'tips',
   'trial',
   'writing',
+  'writingTimer',
   'yourWriting',
 ];
 

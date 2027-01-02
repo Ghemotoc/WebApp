@@ -121,6 +121,10 @@ object GhemotocText {
     val letterLarge: TextStyle
         @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 28, 32, 600, 0.0, false).toTextStyle()
 
+    /** The time of the writing timer. */
+    val timer: TextStyle
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 20, 24, 600, 0.0, false).toTextStyle()
+
     /** The story to continue, at the foot of the side menu. */
     val titleMenuStory: TextStyle
         @Composable get() = GhemotocTextStyle(GhemotocFontRole.Heading, 15, 20, 600, 0.0, false).toTextStyle()
@@ -358,6 +362,10 @@ object GhemotocSize {
     /** The widest those tabs grow. */
     val tabsWidest: Dp
         @Composable get() = 300.dp
+
+    /** The bar of the word target beside the writing timer on a wide page. */
+    val timerBar: Dp
+        @Composable get() = 120.dp
 
     /** The top bar. */
     val bar: Dp
@@ -654,6 +662,9 @@ object GhemotocSize {
 
 /** Lines, corners and the widths where a layout changes: the same in every window. */
 object GhemotocFixed {
+    /** From this width the buttons of the writing timer stand beside the time; under it they have their own line. */
+    val timerRowFrom = 340.dp
+
     /** A window this wide takes the small tablet values. */
     val smallTabletFrom = 600.dp
 
