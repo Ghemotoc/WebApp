@@ -1,6 +1,6 @@
 /*
- * Searches the way a finger does: nothing changes while someone types, only after Search (S1-E5-28;
- * Robert, 25 Dec 2026).
+ * Searches the way a finger does: only matching tags change while someone types; the results come
+ * after Search (S1-E5-28; Robert, 25 Dec 2026; S1-E16-112).
  * Who calls it: ScreenPicturesTest, in its one test (the reason is written there).
  * What it calls next: openApp() over the recorded answers.
  */
@@ -47,10 +47,12 @@ private fun searchStories() {
     val database = SampleDatabase("teacher", live = null)
     val app = openApp(Shot("search-walk", route = AppRoute.Search), backendOver(database))
 
-    // Step 1: half a word asks the database nothing; no answer is recorded for it, so a call would be missed.
+    // Step 1: half a word asks for tag names only (S1-E16-112); any other question has no recorded
+    // answer here, so it would be missed.
     app.typeWords("sa")
+    app.waitFor("the matching tags") { app.showsPart("#sad endings") }
     assertTrue(app.shows("Browse"), "The first page stays while someone types")
-    assertEquals(emptySet(), database.missing, "Typing asked the database")
+    assertEquals(emptySet(), database.missing, "Typing asked for more than tags")
 
     // Step 2: the button on the page searches, as the keyboard's Search key does.
     app.typeWords("salt")

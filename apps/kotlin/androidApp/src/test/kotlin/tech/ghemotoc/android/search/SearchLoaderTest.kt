@@ -1,4 +1,4 @@
-/* What Search asks and shows (APPS-HUB-5; boards A07, A08, X09 and X41). */
+/* What Search asks and shows (APPS-HUB-5; boards A07, A08, X09 and X41; S1-E16-112). */
 package tech.ghemotoc.android.search
 
 import kotlin.test.AfterTest
@@ -7,6 +7,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.time.Duration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -70,6 +71,8 @@ class SearchLoaderTest {
     private val database = FakeListDatabase { question ->
         when (question.about) {
             "search_writers" -> WRITERS
+            "search_tags" -> """{"total":1,"tags":[{"name":"salt","story_count":2}]}"""
+            "trending_tags" -> """["set in romania","choir"]"""
             "search_forum_posts" -> TOGETHER
             "search_spaces" -> """{"spaces":[],"total":0}"""
             "search_suggestion" -> "\"salt mine\""
@@ -87,7 +90,11 @@ class SearchLoaderTest {
         SearchRepository(database, "en"),
         FilterChoicesLoader(scope, MoodsRepository(moods), choicesDatabase),
         RecentSearches(FakeNotes()),
+        typingPause = Duration.ZERO,
     )
+
+    /** The questions a search sends; the popular tags are asked for on opening. */
+    private fun searchQuestions() = database.questions.filterNot { it.name == "trending_tags" }
 
     private fun shownSlugs(): List<String> =
         (loader.foundStories.state.value as ScreenState.Ready).value.items.map { it.slug }
@@ -96,16 +103,35 @@ class SearchLoaderTest {
     fun stop() = scope.cancel()
 
     @Test
-    fun `nothing is asked before a search`() {
+    fun `only the popular tags are asked for before a search`() {
         assertNull(loader.searched.value)
-        assertEquals(0, database.questions.size)
+        assertEquals(listOf("trending_tags"), database.questions.map { it.name })
+        assertEquals(listOf("set in romania", "choir"), loader.trendingTags.value)
+    }
+
+    @Test
+    fun `typing asks for matching tags and nothing else, until a search starts`() {
+        loader.whileTyping("#sal")
+        assertEquals(listOf("salt"), loader.typedTags.value.map { it.name })
+        assertEquals(listOf("search_tags"), searchQuestions().map { it.name })
+        assertEquals("sal", searchQuestions().single()["term"])
+        loader.submit("salt")
+        assertTrue(loader.typedTags.value.isEmpty())
+    }
+
+    @Test
+    fun `one letter asks for no tags`() {
+        loader.whileTyping("sal")
+        loader.whileTyping("s")
+        assertTrue(loader.typedTags.value.isEmpty())
+        assertEquals(1, searchQuestions().size)
     }
 
     @Test
     fun `a search finds stories, best match first, in every language`() {
         assertTrue(loader.submit("  salt "))
         assertEquals(listOf("salt", "wind"), shownSlugs())
-        val asked = database.questions.single()
+        val asked = database.questions.single { it.name == "browse_stories" }
         val sent = listOf("list_kind", "list_key", "sort_order", "language").map { asked[it] }
         assertEquals(listOf("search", "salt", "relevance", null), sent)
         assertEquals(listOf("salt"), loader.recent.terms.value)
@@ -116,45 +142,34 @@ class SearchLoaderTest {
         listOf("", " ", "a", " # ", "#a").forEach { assertFalse(loader.submit(it), it) }
         assertNull(loader.searched.value)
         assertEquals(emptyList(), loader.recent.terms.value)
-        assertEquals(0, database.questions.size)
+        assertEquals(0, searchQuestions().size)
     }
 
     @Test
     fun `a word after the sign is a tag, and is kept with its sign`() {
         assertEquals(Searched("set in romania", isTag = true), searchIn(" #set in romania"))
         loader.submit("#set in romania")
-        assertEquals("tag", database.questions.single()["list_kind"])
+        assertEquals("tag", searchQuestions().single()["list_kind"])
         assertEquals(listOf("#set in romania"), loader.recent.terms.value)
     }
 
     @Test
-    fun `writers are looked for only when their tab opens, and once`() {
+    fun `every tab is looked for with the search, once, so each can say how many it found`() {
         loader.submit("salt")
-        assertFalse(database.questions.any { it.name == "search_writers" })
-        loader.openTab(SearchTab.Writers)
-        loader.openTab(SearchTab.Stories)
-        loader.openTab(SearchTab.Writers)
-        assertEquals(1, database.questions.count { it.name == "search_writers" })
+        listOf(SearchTab.Writers, SearchTab.Together, SearchTab.Spaces, SearchTab.Writers).forEach(loader::openTab)
+        listOf("search_writers", "search_forum_posts", "search_spaces").forEach { name ->
+            assertEquals(1, database.questions.count { it.name == name }, name)
+        }
         assertEquals("saltminer", (loader.foundWriters.state.value as ScreenState.Ready).value.items.single().handle)
-    }
-
-    @Test
-    fun `threads, posts and spaces are looked for when their tab opens, once a search`() {
-        loader.submit("salt")
-        listOf(SearchTab.Together, SearchTab.Spaces, SearchTab.Together).forEach(loader::openTab)
-        val asked = database.questions.map { it.name }.filter { it == "search_forum_posts" || it == "search_spaces" }
-        assertEquals(listOf("search_forum_posts", "search_spaces"), asked)
         val found = (loader.foundTogether.state.value as ScreenState.Ready).value.items
         assertEquals(listOf(true, false), found.map { it.isThread }, "A thread and its first post are two results")
-        loader.submit("wind")
-        assertEquals(ScreenState.Loading, loader.foundTogether.state.value)
     }
 
     @Test
     fun `Try again asks for the open tab only`() {
-        loader.submit("salt")
         val before = database.answer
-        database.answer = { null }
+        database.answer = { if (it.about == "search_spaces") null else before(it) }
+        loader.submit("wind")
         loader.openTab(SearchTab.Spaces)
         assertEquals(ScreenState.Problem(DataProblem.Offline), loader.foundSpaces.state.value)
         database.answer = before
@@ -169,7 +184,8 @@ class SearchLoaderTest {
         loader.openTab(SearchTab.Writers)
         loader.submit("wind")
         assertEquals(SearchTab.Stories, loader.tab.value)
-        assertEquals(ScreenState.Loading, loader.foundWriters.state.value)
+        val asked = database.questions.last { it.name == "search_writers" }
+        assertEquals("wind", asked["term"])
     }
 
     @Test
