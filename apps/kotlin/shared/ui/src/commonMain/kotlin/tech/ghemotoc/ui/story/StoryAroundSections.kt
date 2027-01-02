@@ -1,6 +1,6 @@
 /*
- * Draws what stands around a story, below its chapters: "Ranked", "More like this", more by the
- * writer and stories like this one (S1-E16-107; the website's StoryMainColumn and StorySuggestions).
+ * Draws what stands around a story, below its chapters: "Ranked", more by the writer and
+ * stories like this one with the lists that hold it (S1-E16-107; the website's StoryMainColumn and StorySuggestions).
  * Who calls it: StoryPage.
  * What it calls next: SettingRow for a row, ShelfCovers for covers.
  */
@@ -15,7 +15,6 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.discovery__suggestions__likeThis
 import tech.ghemotoc.ui.resources.discovery__suggestions__moreBy
 import tech.ghemotoc.ui.resources.discovery__suggestions__whyLikeThis
-import tech.ghemotoc.ui.resources.discovery__suggestions__whyMoreBy
 import tech.ghemotoc.ui.resources.reading__storyPage__moreLikeThis
 import tech.ghemotoc.ui.resources.reading__storyPage__rankBadge
 import tech.ghemotoc.ui.resources.reading__storyPage__rankOf
@@ -39,31 +38,16 @@ class AroundActions(
     val openStory: (storySlug: String) -> Unit,
 )
 
-/** Adds the sections that have something to show, in the website's order. */
+/** Adds the sections that have something to show: rank, more by the writer, stories like this. */
 internal fun LazyListScope.storyAround(around: StoryAround, writerName: @Composable () -> String, actions: AroundActions) {
     if (around.tagRanks.isNotEmpty() || around.categoryPlace != null) {
         item(key = "ranked") { RankedSection(around, actions) }
     }
-    if (around.links.isNotEmpty()) item(key = "more-like-this") { LinksSection(around, actions) }
     if (around.moreByWriter.isNotEmpty()) {
-        item(key = "more-by") {
-            CoversSection(
-                stringResource(Res.string.discovery__suggestions__moreBy, writerName()),
-                stringResource(Res.string.discovery__suggestions__whyMoreBy),
-                around.moreByWriter,
-                actions,
-            )
-        }
+        item(key = "more-by") { MoreBySection(writerName(), around.moreByWriter, actions) }
     }
-    if (around.likeThis.isNotEmpty()) {
-        item(key = "like-this") {
-            CoversSection(
-                stringResource(Res.string.discovery__suggestions__likeThis),
-                stringResource(Res.string.discovery__suggestions__whyLikeThis),
-                around.likeThis,
-                actions,
-            )
-        }
+    if (around.likeThis.isNotEmpty() || around.links.isNotEmpty()) {
+        item(key = "like-this") { LikeThisSection(around, actions) }
     }
 }
 
@@ -101,42 +85,74 @@ private fun RankedSection(around: StoryAround, actions: AroundActions) {
     }
 }
 
-/** One row per list that holds the story, named "Fiction · Romance · Dark". */
+/** "More by X" and the covers. The heading says why they are here, so there is no second line. */
 @Composable
-private fun LinksSection(around: StoryAround, actions: AroundActions) {
-    val language = interfaceLanguage()
-    PageSection(top = GhemotocSpace.section) {
-        Column {
-            SectionTitle(stringResource(Res.string.reading__storyPage__moreLikeThis))
-            val rows = around.links.mapNotNull { link ->
-                val category = link.categorySlug?.let { categoryName(it) }?.let { stringResource(it) }
-                val genre = around.genres.firstOrNull { it.slug == link.genreSlug }?.nameIn(language)
-                val mood = around.moods.firstOrNull { it.slug == link.moodSlug }?.nameIn(language)
-                // A name that couldn't be read would send the reader to an unnamed list.
-                val isNamed = (link.genreSlug == null || genre != null) && (link.moodSlug == null || mood != null)
-                val words = listOfNotNull(category, genre, mood).joinToString(" · ")
-                (link to words).takeIf { isNamed && words.isNotEmpty() }
-            }
-            rows.forEachIndexed { index, (link, words) ->
-                val row = @Composable {
-                    SettingRow(words, onOpen = { link.listKey?.let { actions.openList(link.listKind, it, link.moodSlug) } })
+private fun MoreBySection(writerName: String, stories: List<StoryCardAnswer>, actions: AroundActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
+        PageSection(top = GhemotocSpace.section) {
+            SectionTitle(stringResource(Res.string.discovery__suggestions__moreBy, writerName))
+        }
+        ShelfCovers(stories) { actions.openStory(it.slug) }
+    }
+}
+
+/**
+ * One section for everything that is like this story: the covers, then a row for each list that holds
+ * it. With covers it is "Stories like this" and says why they are here. Without covers it holds only
+ * the rows and is called "More like this". Draws nothing when neither has anything to show.
+ */
+@Composable
+private fun LikeThisSection(around: StoryAround, actions: AroundActions) {
+    val rows = listRows(around)
+    val hasCovers = around.likeThis.isNotEmpty()
+    if (!hasCovers && rows.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
+        PageSection(top = GhemotocSpace.section) {
+            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
+                if (hasCovers) {
+                    SectionTitle(stringResource(Res.string.discovery__suggestions__likeThis))
+                    Text(
+                        stringResource(Res.string.discovery__suggestions__whyLikeThis),
+                        style = GhemotocText.meta,
+                        color = GhemotocTokens.colors.meta,
+                    )
+                } else {
+                    SectionTitle(stringResource(Res.string.reading__storyPage__moreLikeThis))
+                    ListRows(rows, actions)
                 }
-                if (index == rows.lastIndex) LastRow(row) else row()
             }
+        }
+        if (hasCovers) {
+            ShelfCovers(around.likeThis) { actions.openStory(it.slug) }
+            if (rows.isNotEmpty()) PageSection(top = GhemotocSpace.none) { ListRows(rows, actions) }
         }
     }
 }
 
-/** A title, why the row is there, and the covers. */
+/** The lists that hold the story, each with its name, such as "Fiction · Romance · Dark". */
 @Composable
-private fun CoversSection(title: String, why: String, stories: List<StoryCardAnswer>, actions: AroundActions) {
-    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
-        PageSection(top = GhemotocSpace.section) {
-            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
-                SectionTitle(title)
-                Text(why, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
+private fun listRows(around: StoryAround): List<Pair<StoryListLink, String>> {
+    val language = interfaceLanguage()
+    return around.links.mapNotNull { link ->
+        val category = link.categorySlug?.let { categoryName(it) }?.let { stringResource(it) }
+        val genre = around.genres.firstOrNull { it.slug == link.genreSlug }?.nameIn(language)
+        val mood = around.moods.firstOrNull { it.slug == link.moodSlug }?.nameIn(language)
+        // A name that couldn't be read would send the reader to an unnamed list.
+        val isNamed = (link.genreSlug == null || genre != null) && (link.moodSlug == null || mood != null)
+        val words = listOfNotNull(category, genre, mood).joinToString(" · ")
+        (link to words).takeIf { isNamed && words.isNotEmpty() }
+    }
+}
+
+/** One row per list. A tap opens that list. */
+@Composable
+private fun ListRows(rows: List<Pair<StoryListLink, String>>, actions: AroundActions) {
+    Column {
+        rows.forEachIndexed { index, (link, words) ->
+            val row = @Composable {
+                SettingRow(words, onOpen = { link.listKey?.let { actions.openList(link.listKind, it, link.moodSlug) } })
             }
+            if (index == rows.lastIndex) LastRow(row) else row()
         }
-        ShelfCovers(stories) { actions.openStory(it.slug) }
     }
 }
