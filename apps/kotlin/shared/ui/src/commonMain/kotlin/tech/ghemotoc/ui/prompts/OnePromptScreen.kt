@@ -127,8 +127,10 @@ private fun OnePrompt(page: OneLibraryPrompt, model: OnePromptViewModel) {
             }
         }
         item(key = "written") {
-            PageSection(top = GhemotocSpace.large) { WrittenTitle(hasStories = page.stories.isNotEmpty(), page.isListed) }
-            if (page.stories.isNotEmpty()) ShelfCovers(page.stories, onOpen = { navigator.open(AppRoute.Story(it.slug)) })
+            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
+                PageSection(top = GhemotocSpace.large) { WrittenTitle(hasStories = page.stories.isNotEmpty(), page.isListed) }
+                if (page.stories.isNotEmpty()) ShelfCovers(page.stories, onOpen = { navigator.open(AppRoute.Story(it.slug)) })
+            }
         }
         item(key = "more") {
             PageSection(top = GhemotocSpace.section) {

@@ -9,6 +9,7 @@
  */
 package tech.ghemotoc.ui.prompts
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
@@ -194,7 +195,7 @@ internal fun PromptWords(prompt: LibraryPrompt, words: TextStyle) {
 @Composable
 private fun ThisWeek(week: PromptAnswer?) {
     val navigator = LocalAppNavigator.current
-    Column {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
         PageSection(top = if (week == null) GhemotocSpace.small else GhemotocSpace.section) {
             Column {
                 if (week != null) WeekWords(week)
