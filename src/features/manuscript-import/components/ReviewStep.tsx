@@ -12,6 +12,7 @@ import { Link } from 'react-router';
 import { BoxNote } from '@/components/ui/BoxNote';
 import { Button } from '@/components/ui/Button';
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { Chip } from '@/components/ui/Chip';
 import { Notice } from '@/components/ui/Notice';
 
 import type { ReadManuscript } from '../hooks/useManuscriptFile';
@@ -68,9 +69,9 @@ function PdfChoice(props: Pick<ReviewStepProps, 'manuscript' | 'onSwitchLines' |
   return (
     <div className="flex flex-col items-start gap-3">
       <BoxNote>{t('review.pdfNote')}</BoxNote>
-      <Button variant="secondary" aria-pressed={pdf.keepsLines} onClick={props.onSwitchLines}>
+      <Chip isPressed={pdf.keepsLines} onPressedChange={props.onSwitchLines}>
         {t('review.keepLines')}
-      </Button>
+      </Chip>
       <p role="status" className="m-0 type-meta text-ink-muted">
         {props.hasLostCuts ? t('review.cutsUndone') : t('review.keepLinesHint')}
       </p>
