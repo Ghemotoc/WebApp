@@ -174,4 +174,11 @@ class SitePathTest {
         assertNull(routeForSitePath("/guides/authors/robert"))
         for (route in listOf(AppRoute.Guides, AppRoute.Guide("x"))) assertEquals(route, AppRoute.fromKey(route.key))
     }
+
+    @Test
+    fun `a classic writer's page opens in the app`() {
+        assertEquals(AppRoute.Author("ana-vesper"), routeForSitePath("/authors/ana-vesper"))
+        assertNull(routeForSitePath("/authors"))
+        assertEquals(AppRoute.Author("ana-vesper"), AppRoute.fromKey(AppRoute.Author("ana-vesper").key))
+    }
 }

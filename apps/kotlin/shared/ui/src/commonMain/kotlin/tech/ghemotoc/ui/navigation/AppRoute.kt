@@ -72,6 +72,11 @@ sealed interface AppRoute {
         override val key: String get() = "$WRITER/$handle"
     }
 
+    /** A classic writer's page (S1-E16-111). @property slug the writer's address name on the website. */
+    data class Author(val slug: String) : AppRoute {
+        override val key: String get() = "$AUTHOR/$slug"
+    }
+
     /** A writer's public bookshelves. @property handle the writer's username. */
     data class WriterShelves(val handle: String) : AppRoute {
         override val key: String get() = "$WRITER_SHELVES/$handle"
@@ -421,6 +426,7 @@ sealed interface AppRoute {
         /** Ends the key of a chapter that opens where the reader stopped. */
         private const val AT_PLACE = "resume"
         private const val WRITER = "writer"
+        private const val AUTHOR = "author"
         private const val WRITER_SHELVES = "writer-shelves"
         private const val STORY_LIST = "stories"
         private const val BROWSE = "browse"
@@ -542,6 +548,7 @@ sealed interface AppRoute {
             STORY -> Story(storySlug = value)
             STORY_CONTENTS -> StoryContents(storySlug = value)
             WRITER -> Writer(handle = value)
+            AUTHOR -> Author(slug = value)
             WRITER_SHELVES -> WriterShelves(handle = value)
             SHELF -> Shelf(shelfId = value)
             EDIT_SHELF -> EditShelf(shelfId = value)

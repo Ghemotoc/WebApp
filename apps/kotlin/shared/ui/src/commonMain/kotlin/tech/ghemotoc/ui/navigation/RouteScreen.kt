@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import tech.ghemotoc.ui.authors.AuthorScreen
 import tech.ghemotoc.ui.account.AccountClosingGate
 import tech.ghemotoc.ui.account.noteBeingHere
 import tech.ghemotoc.ui.agecheck.AgeCheckScreen
@@ -112,6 +113,7 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         is AppRoute.ChapterComments ->
             CommentsScreen(CommentedChapter(route.storySlug, route.chapterCode), route.commentId, modifier)
         is AppRoute.Writer -> WriterScreen(route.handle, modifier)
+        is AppRoute.Author -> AuthorScreen(route.slug, modifier)
         is AppRoute.WriterShelves -> WriterShelvesScreen(route.handle, modifier)
         is AppRoute.StoryList -> StoryListScreen(route.kind, route.listKey, route.language, modifier, route.mood)
         AppRoute.Browse -> BrowseScreen(modifier)

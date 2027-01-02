@@ -16,7 +16,7 @@ import tech.ghemotoc.ui.reader.minutesLeft
  * @property continueChapter opens a chapter where the reader stopped.
  * @property openDetails opens the Details window.
  * @property openEdition shows the same story in another language, by that edition's address.
- * @property openWriter opens the writer's page; a classic's author has none.
+ * @property openWriter opens the writer's page, or a classic writer's author page.
  * @property download opens the Download window of a classic.
  * @property report opens the Report sheet; for a visitor, the website's public form.
  * @property block opens the Block dialog.

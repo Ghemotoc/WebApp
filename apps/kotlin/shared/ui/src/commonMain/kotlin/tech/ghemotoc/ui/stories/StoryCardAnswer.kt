@@ -64,6 +64,7 @@ data class StoryCoverAnswer(
  * @property completionStatus "ongoing" or "completed".
  * @property chapterCount every published part, prologues and epilogues included.
  * @property rating "all_ages", "13_plus", "16_plus" or "18_plus".
+ * @property blurb the writer's short description; only some pages show it.
  */
 @Serializable
 data class StoryCardAnswer(
@@ -78,6 +79,7 @@ data class StoryCardAnswer(
     @SerialName("completion_status") val completionStatus: String? = null,
     @SerialName("chapter_count") val chapterCount: Int = 0,
     @SerialName("last_chapter_published_at") val lastChapterPublishedAt: String? = null,
+    val blurb: String? = null,
 ) {
     /** True when the story's numbered parts are poems. */
     val isPoetry: Boolean get() = categorySlug == POETRY

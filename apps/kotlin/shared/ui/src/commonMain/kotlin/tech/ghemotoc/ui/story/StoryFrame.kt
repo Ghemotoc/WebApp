@@ -8,6 +8,7 @@
  */
 package tech.ghemotoc.ui.story
 
+import tech.ghemotoc.core.api.StoryPageAnswer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -142,7 +143,7 @@ private fun storyActions(
         openDetails = { onOverlay(StoryOverlay.DETAILS) },
         openContents = { navigator.open(AppRoute.StoryContents(storySlug)) },
         openEdition = onOpenEdition,
-        openWriter = { content?.let { navigator.open(AppRoute.Writer(it.story.writer.handle)) } },
+        openWriter = { content?.let { navigator.open(writerRoute(it.story)) } },
         openSeries = { navigator.open(AppRoute.Series(it)) },
         pickShelf = story::pickShelf,
         download = { onOverlay(StoryOverlay.DOWNLOAD) },
@@ -297,3 +298,7 @@ private fun wordsFor(notice: StoryNotice): String = when (notice) {
     StoryNotice.ThanksNotActive -> stringResource(Res.string.library__thanks__notActive)
     is StoryNotice.FileSaved -> stringResource(Res.string.classicDownload__saved, notice.fileName)
 }
+
+/** Where a tap on the writer's name goes: a classic's own author page when there is one (S1-E16-111). */
+fun writerRoute(story: StoryPageAnswer): AppRoute =
+    story.writer.classicAuthor?.slug?.let { AppRoute.Author(it) } ?: AppRoute.Writer(story.writer.handle)
