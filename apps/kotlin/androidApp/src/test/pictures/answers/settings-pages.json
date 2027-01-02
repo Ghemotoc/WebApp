@@ -1005,6 +1005,54 @@
         "can_show_stories_in_search": true
     },
     "my_reading_languages {}": null,
+    "my_data_requests {}": [
+        {
+            "reference": "D-000012",
+            "request_type": "delete",
+            "channel": "email",
+            "received_on": "2026-12-27",
+            "deadline": "2027-01-27",
+            "extension_reason": null,
+            "identity": "asked",
+            "state": "open",
+            "files": []
+        },
+        {
+            "reference": "D-000009",
+            "request_type": "move",
+            "channel": "in_app",
+            "received_on": "2026-12-01",
+            "deadline": "2027-03-01",
+            "extension_reason": "the stories fill more than one file.",
+            "identity": "not_needed",
+            "state": "open",
+            "files": []
+        },
+        {
+            "reference": "D-000004",
+            "request_type": "copy",
+            "channel": "post",
+            "received_on": "2026-11-20",
+            "deadline": "2026-12-20",
+            "extension_reason": null,
+            "identity": "confirmed",
+            "state": "closed",
+            "files": [
+                {
+                    "file_name": "u/1.docx",
+                    "display_name": "The lighthouse keeper.docx",
+                    "file_size": 48200,
+                    "expires_at": "2027-01-03T16:00:00+00:00"
+                },
+                {
+                    "file_name": "u/2.zip",
+                    "display_name": "ghemotoc-data.zip",
+                    "file_size": 2440000,
+                    "expires_at": "2027-01-03T16:00:00+00:00"
+                }
+            ]
+        }
+    ],
     "my_report_detail_requests {}": [
         {
             "request_id": "00000000-0000-4000-8000-000000000097",

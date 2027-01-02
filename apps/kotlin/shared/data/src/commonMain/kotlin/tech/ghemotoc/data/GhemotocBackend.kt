@@ -209,6 +209,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The copies of the whole account (S1-E16-41). */
     val dataCopies: DataCopyRepository = DataCopyRepository(calls, services.tables, services.accountFiles)
 
+    /** The member's own data requests (S1-E16-100). */
+    val dataRequests: DataRequestRepository = DataRequestRepository(calls, services.accountFiles)
+
     /** What writers share of an Atlas with readers. */
     val storyWorld: StoryWorldRepository = StoryWorldRepository(calls)
 

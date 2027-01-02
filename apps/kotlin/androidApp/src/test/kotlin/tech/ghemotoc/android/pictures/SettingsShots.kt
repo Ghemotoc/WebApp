@@ -30,6 +30,7 @@ internal fun settingsShots(): List<Shot> {
     val request = pushed("support-request", AppRoute.SupportRequest(1042))
     val delete = shotOf(SettingsPage.DeleteAccount)
     val reports = shotOf(SettingsPage.ReportsAndDecisions)
+    val requests = shotOf(SettingsPage.DataRequests)
     val decision = pushed("decision", AppRoute.Decision("S-000041"))
     return SettingsPage.entries.map(::shotOf) + listOf(
         shotOf(SettingsPage.Language).copy(name = "settings-language-sv", language = "sv"),
@@ -38,6 +39,12 @@ internal fun settingsShots(): List<Shot> {
         settings.copy(name = "window-report-question", taps = listOf(ABOUT_REPORT)),
         settings.copy(name = "window-report-question-missing", taps = listOf(ABOUT_REPORT, "Send answer")),
         settings.copy(name = "window-report-question-large", textSize = LARGEST, taps = listOf(ABOUT_REPORT)),
+        // Data requests: the question, more time, and a copy with its files (S1-E16-100).
+        requests.copy(name = "settings-data-requests-foot", isAtFoot = true),
+        requests.copy(name = "settings-data-requests-night", device = Device.PhoneNight),
+        requests.copy(name = "settings-data-requests-large", textSize = LARGEST),
+        requests.copy(name = "settings-data-requests-large-foot", textSize = LARGEST, isAtFoot = true),
+        requests.copy(name = "settings-data-requests-tablet", device = Device.Tablet),
         shotOf(SettingsPage.Messages).copy(name = "settings-messages-night", device = Device.PhoneNight),
         shotOf(SettingsPage.Language).copy(name = "settings-language-ro", language = "ro"),
         shotOf(SettingsPage.Privacy).copy(name = "settings-privacy-ro-large", language = "ro", textSize = LARGEST),

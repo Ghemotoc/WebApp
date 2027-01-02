@@ -187,5 +187,6 @@ private fun settingsRoute(place: String): AppRoute? = when (place) {
     "privacy" -> AppRoute.SettingsPart(SettingsPage.Privacy)
     "ways-to-log-in" -> AppRoute.SettingsPart(SettingsPage.EmailAndSignIn)
     "download-my-data" -> AppRoute.SettingsPart(SettingsPage.DownloadData)
+    "data-requests" -> AppRoute.SettingsPart(SettingsPage.DataRequests)
     else -> null
 }

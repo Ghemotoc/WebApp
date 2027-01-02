@@ -49,6 +49,7 @@ import tech.ghemotoc.ui.resources.common__nav__logOut
 import tech.ghemotoc.ui.resources.common__nav__logOutFailed
 import tech.ghemotoc.ui.resources.common__nav__messages
 import tech.ghemotoc.ui.resources.dataExport__settings__heading
+import tech.ghemotoc.ui.resources.dataRequests__mine__heading
 import tech.ghemotoc.ui.resources.legal__sideHeading
 import tech.ghemotoc.ui.resources.notifications__emailSettings__heading
 import tech.ghemotoc.ui.resources.privacy__settings__heading
@@ -58,7 +59,8 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 /** The list. @param modifier size and padding from the frame. */
 @Composable
 fun SettingsScreen(modifier: Modifier = Modifier) {
-    val session = LocalGhemotocBackend.current.session
+    val backend = LocalGhemotocBackend.current
+    val session = backend.session
     val navigator = LocalAppNavigator.current
     val signInState by session.signInState.collectAsState(SignInState.Checking)
     // After logging out, the page under this one shows the ways in.
@@ -74,7 +76,9 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
         } else {
             // First, like on the website: somebody waits for the answer.
             ReportQuestions()
-            PageList(listedPages)
+            // Almost nobody has a data request, so its row is there only with one (S1-E16-100).
+            val hasRequests = !rememberAnswer { backend.dataRequests.requests() }.isNullOrEmpty()
+            PageList(listedPages.filter { (page, _) -> hasRequests || page != SettingsPage.DataRequests })
             LogOut()
         }
     }
@@ -98,6 +102,7 @@ fun SettingsPartScreen(page: SettingsPage, modifier: Modifier = Modifier) {
         SettingsPage.Language -> LanguageScreen(modifier)
         SettingsPage.StoryLanguages -> StoryLanguagesScreen(modifier)
         SettingsPage.DownloadData -> DownloadDataScreen(modifier)
+        SettingsPage.DataRequests -> DataRequestsScreen(modifier)
         SettingsPage.Help -> HelpScreen(modifier)
         SettingsPage.HelpCenter -> HelpCenterScreen(modifier)
         SettingsPage.SupportRequests -> SupportRequestsScreen(modifier)
@@ -121,6 +126,7 @@ private val listedPages: List<Pair<SettingsPage, StringResource>> = listOf(
     SettingsPage.Likes to Res.string.account__onboarding__settings__heading,
     SettingsPage.Language to Res.string.common__language__settingsHeading,
     SettingsPage.DownloadData to Res.string.dataExport__settings__heading,
+    SettingsPage.DataRequests to Res.string.dataRequests__mine__heading,
     SettingsPage.Help to Res.string.appSettings__helpAndSupport,
     SettingsPage.Legal to Res.string.legal__sideHeading,
 )
