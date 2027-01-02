@@ -263,6 +263,7 @@
     <string name="dataExport__guide__tables__forum_thread_follows">Os tópicos dos fóruns que você segue.</string>
     <string name="dataExport__guide__tables__forum_thread_reads">Até onde cada tópico foi lido.</string>
     <string name="dataExport__guide__tables__forum_threads">Os tópicos que você começou.</string>
+    <string name="dataExport__guide__tables__guess_game_picks">Os parágrafos mostrados em Adivinhe o título, e o dia em que você disse sim.</string>
     <string name="dataExport__guide__tables__held_about_you">Sanções, o que os moderadores ocultaram ou removeram, mudanças da equipe em histórias com os motivos, restrições, observações sobre obras copiadas, pedidos de dados, o endereço ilegível de quando a conta foi criada e qualquer função de equipe. Os nomes da equipe e as observações internas ficam de fora.</string>
     <string name="dataExport__guide__tables__historical_document_acceptances">O texto sobre um documento histórico que você aceitou antes de ler: a versão e a data.</string>
     <string name="dataExport__guide__tables__home_comment_picks">Comentários que a equipe pediu para mostrar na página inicial, e a resposta.</string>
@@ -280,6 +281,7 @@
     <string name="dataExport__guide__tables__notification_email_settings">Quais notificações você recebe por e-mail.</string>
     <string name="dataExport__guide__tables__notifications">Notificações.</string>
     <string name="dataExport__guide__tables__parental_consents">O que a mãe, o pai ou o responsável legal aceitou, e quando.</string>
+    <string name="dataExport__guide__tables__phone_addresses">Os telefones que recebem notificações, e quando o app foi aberto neles pela última vez.</string>
     <string name="dataExport__guide__tables__picture_checks">As verificações das imagens que você enviou.</string>
     <string name="dataExport__guide__tables__quote_cards">Os cartões de citação que você fez.</string>
     <string name="dataExport__guide__tables__reading_goals">Meta de leitura: histórias por mês e o tipo delas.</string>

@@ -217,6 +217,8 @@ select results_eq(
        -- genres stay hidden from a visitor, as from anyone too young for 18+ (rule 18).
        ('genres', (select count(*) from public.genres
                    where minimum_rating = 'all_ages' or public.rating_allows(minimum_rating))),
+       -- Paragraphs for Guess the title: the writer's own only; the game answers through a function (S1-E11-114).
+       ('guess_game_picks', 0::bigint),
        -- Guide reviews: staff with the Guides area only; visitors read published_guides() (GUIDES-1).
        ('guide_reviews', 0::bigint),
        -- Historical document acceptances: the member's own only (HISTDOC-1).

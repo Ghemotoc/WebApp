@@ -14,6 +14,9 @@
  * draws it in italics); the first direction straight after an act or scene heading, which sets the
  * scene, also gets `tmc-play-setting` and is centred. The colon after a name stays in the text,
  * hidden from sight, so a screen reader still reads "Mara: Eleven. Twelve."
+ * In an audio drama (S1-E3-26, board D35) a paragraph that starts with "[Sound]" or "[Music]" in
+ * bold stands on a soft box (`tmc-play-sound`): its word with an icon in the names' column, then
+ * what is heard. No earlier play has such a paragraph, so those don't change.
  * Only the paragraph's class and children change: its block marks (data-block, the shared-passage
  * highlight, lib/numberBlocks.ts) stay, so links to a spot and paragraph comments still match.
  * Paragraphs that hold a picture or a card, and anything that is neither a speech nor a
@@ -21,6 +24,9 @@
  * Who uses it: ChapterText (src/features/reading/components/), for chapters whose layout is 'play'.
  */
 import type { Element, ElementContent, Root, RootContent } from 'hast';
+
+import { bracketNameOf } from '@/lib/chapter-bracket-names';
+import { soundKindOf } from '@/lib/layout-words';
 
 /** The longest name a speech may have (the cast's limit, src/schemas/playCast.ts). */
 const MAXIMUM_NAME_LENGTH = 40;
@@ -130,6 +136,31 @@ function drawSpeech(paragraph: Element, parts: SpeechParts) {
 }
 
 /**
+ * Draws a line of sound or music (S1-E3-26): its word in the names' column, then what is heard.
+ * The icon comes from the styles, by the kind; the word says it too.
+ *
+ * @param paragraph - a top-level paragraph
+ * @returns true when the paragraph is such a line, and is changed in place
+ */
+export function drawSound(paragraph: Element): boolean {
+  const [first, ...rest] = paragraph.children;
+  if (first?.type !== 'element' || first.tagName !== 'strong') return false;
+  const word = bracketNameOf(textOf(first));
+  const kind = word === null ? null : soundKindOf(word);
+  if (word === null || kind === null) return false;
+  paragraph.properties.className = ['tmc-play-sound'];
+  paragraph.properties.dataPlaySound = kind;
+  paragraph.children = [
+    span('tmc-play-sound-word', [
+      { type: 'text', value: word },
+      span('sr-only', [{ type: 'text', value: ':' }]),
+    ]),
+    span('tmc-play-sound-text', dropLeading(rest, 0)),
+  ];
+  return true;
+}
+
+/**
  * Rewrites a direction paragraph in place: the italics come from the class, so the <em> wrappers
  * are taken off and their words kept.
  *
@@ -176,7 +207,8 @@ export function playScript() {
       if (part.type !== 'element' || part.tagName !== 'p') continue;
       if (part.children.some((child) => child.type === 'element' && child.tagName === 'img'))
         continue;
-      // Step 3: a speech gets its name column; a direction its italics.
+      // Step 3: a sound or music gets its box, a speech its name column and a direction its italics.
+      if (drawSound(part)) continue;
       const parts = speechParts(part);
       if (parts !== null) drawSpeech(part, parts);
       else if (isDirection(part)) drawDirection(part, opensScene);

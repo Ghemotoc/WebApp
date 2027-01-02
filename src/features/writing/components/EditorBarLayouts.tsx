@@ -13,11 +13,11 @@ import type { ChapterLayout } from '../api/chapters';
 import { MAXIMUM_SIDE_BY_SIDE_LAYOUTS, type ChapterLayoutState } from '../hooks/useChapterLayout';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
-/** The written layouts in the board's order: Prose, Poem, Play. */
-const barLayoutOrder: ChapterLayout[] = ['prose', 'poem', 'play'];
+/** The written layouts in the boards' order: Prose, Poem, Play, Script (boards D05, D36). */
+const barLayoutOrder: ChapterLayout[] = ['prose', 'poem', 'play', 'script'];
 
 /**
- * The bar's layouts: the board's three, then any other the chapter is offered (Recipe on
+ * The bar's layouts: the boards' four, then any other the chapter is offered (Recipe on
  * Non-fiction while the flag is on, COOK-2a), in the order offered.
  *
  * @param offered - the layouts the chapter may switch to (useChapterLayout)
@@ -30,9 +30,9 @@ function barLayouts(offered: readonly ChapterLayout[]): ChapterLayout[] {
 }
 
 /**
- * Prose, Poem and Play as the bar's small segmented track (board D05; LAYOUTS-1). With Recipe and
- * How-to offered too, the five names no longer fit a small laptop, so under 1440 px they become
- * one drop-down (COOK-QA); CSS shows one of the two, and the other is hidden from everyone.
+ * Prose, Poem, Play and Script as the bar's small segmented track (boards D05, D36; LAYOUTS-1,
+ * S1-E3-25). More than three names don't fit a small laptop, so under 1440 px they become one
+ * drop-down (COOK-QA); CSS shows one of the two, and the other is hidden from everyone.
  *
  * @param props.layout - the chapter's layout and the ones it may switch to (useChapterLayout)
  * @returns the track, or the drop-down while the names don't fit

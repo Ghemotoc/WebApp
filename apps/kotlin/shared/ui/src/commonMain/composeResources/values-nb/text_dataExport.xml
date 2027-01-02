@@ -259,6 +259,7 @@
     <string name="dataExport__guide__tables__forum_thread_follows">Forumtrådene du følger.</string>
     <string name="dataExport__guide__tables__forum_thread_reads">Hvor langt du har lest i hver forumtråd.</string>
     <string name="dataExport__guide__tables__forum_threads">Forumtrådene du har startet.</string>
+    <string name="dataExport__guide__tables__guess_game_picks">Avsnitt som vises i Gjett tittelen, og dagen du sa ja.</string>
     <string name="dataExport__guide__tables__held_about_you">Sanksjoner, det moderatorene har skjult eller fjernet, endringer teamet har gjort i fortellinger, med begrunnelse, begrensninger, merknader om kopierte verk, forespørsler om data, den omkodede adressen fra registreringen og eventuelle roller i teamet. Navn på folk i teamet og interne notater er ikke med.</string>
     <string name="dataExport__guide__tables__historical_document_acceptances">Teksten om et historisk dokument som du godtok før du leste det: versjonen og når.</string>
     <string name="dataExport__guide__tables__home_comment_picks">Kommentarer teamet har bedt om å vise på forsiden, og svaret.</string>
@@ -276,6 +277,7 @@
     <string name="dataExport__guide__tables__notification_email_settings">Hvilke varsler du får på e-post.</string>
     <string name="dataExport__guide__tables__notifications">Varsler.</string>
     <string name="dataExport__guide__tables__parental_consents">Hva en forelder eller foresatt har samtykket til, og når.</string>
+    <string name="dataExport__guide__tables__phone_addresses">Telefoner som får varsler, og når appen sist ble åpnet der.</string>
     <string name="dataExport__guide__tables__picture_checks">Kontrollene av bilder du har lastet opp.</string>
     <string name="dataExport__guide__tables__quote_cards">Sitatkortene du har laget.</string>
     <string name="dataExport__guide__tables__reading_goals">Lesemål: fortellinger i måneden og hva slags.</string>

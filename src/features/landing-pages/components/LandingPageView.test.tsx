@@ -50,6 +50,7 @@ const passage = {
   chapterCode: 'c1',
   chapterTitle: 'Playing Pilgrims',
   choices: [],
+  memberChapterId: null,
 };
 
 describe('LandingPageView hero looks', () => {

@@ -31,7 +31,8 @@ export interface LandingPassageState {
  *
  * @param wantedLanguage - the language of the classic to quote ('ro', 'en', …); left out, the
  *   interface language
- * @param place - where in the work the passage comes from: any chapter unless told 'opening'
+ * @param place - where the passage comes from: any chapter of a classic unless told 'opening', or
+ *   'game' on the home page, where each passage after the first can be a member's (S1-E11-114)
  * @returns the passage, whether it is loading, and showAnother()
  */
 export function useLandingPassage(
@@ -51,7 +52,9 @@ export function useLandingPassage(
     queryFn: async () => {
       const client = await getSupabaseClient();
       if (client === null) throw new Error('The app is not connected to its database.');
-      return fetchLandingPassage(client, { language, skipSlug, place });
+      // The first passage of the game is a classic's, as in the page the server sends.
+      const placeNow = place === 'game' && turn === 0 ? 'anywhere' : place;
+      return fetchLandingPassage(client, { language, skipSlug, place: placeNow });
     },
     // Keep the passage on screen while the next one loads, so the panel never jumps.
     placeholderData: (previous) => previous,

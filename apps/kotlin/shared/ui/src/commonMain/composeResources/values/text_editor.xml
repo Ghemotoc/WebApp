@@ -305,11 +305,13 @@
     <string name="editor__layout__options__poem">Poem</string>
     <string name="editor__layout__options__recipe">Recipe</string>
     <string name="editor__layout__options__how_to">How-to</string>
+    <string name="editor__layout__options__script">Script</string>
     <string name="editor__layout__hints__prose">Prose: paragraphs, as in a story.</string>
     <string name="editor__layout__hints__play">Play: acts and scenes, character names, lines and stage directions.</string>
     <string name="editor__layout__hints__poem">Poem: Enter for a new line, twice for a new stanza. Leading spaces stay as written.</string>
     <string name="editor__layout__hints__recipe">Recipe: serves, times, ingredients and steps, each in its own box. Readers can scale the amounts.</string>
     <string name="editor__layout__hints__how_to">How-to: materials, tools, safety notes and steps.</string>
+    <string name="editor__layout__hints__script">Script: scenes, action, character names, dialogue and transitions.</string>
     <string name="editor__layout__failed">Couldn’t change the layout. Try again.</string>
     <string name="editor__saveWord__saved">Saved</string>
     <string name="editor__saveWord__saving">Saving…</string>
@@ -362,13 +364,19 @@
     <string name="editor__play__blocks__name">Character</string>
     <string name="editor__play__blocks__line">Line</string>
     <string name="editor__play__blocks__direction">Direction</string>
+    <string name="editor__play__blocks__sound">Sound</string>
+    <string name="editor__play__blocks__music">Music</string>
     <string name="editor__play__blocksShort__act">Scene</string>
     <string name="editor__play__blocksShort__name">Name</string>
     <string name="editor__play__blocksShort__line">Line</string>
     <string name="editor__play__blocksShort__direction">Direction</string>
+    <string name="editor__play__blocksShort__sound">Sound</string>
+    <string name="editor__play__blocksShort__music">Music</string>
     <string name="editor__play__tags__name">Character · Enter goes to the line</string>
     <string name="editor__play__tags__line">Line · Enter starts the next name</string>
     <string name="editor__play__tags__direction">Direction · Enter starts the next name</string>
+    <string name="editor__play__tags__sound">Sound · Enter starts the next name</string>
+    <string name="editor__play__tags__music">Music · Enter starts the next name</string>
     <string name="editor__play__tags__act">Act · Enter starts the next name</string>
     <string name="editor__play__tags__scene">Scene · Enter starts the next name</string>
     <string name="editor__play__tags__text">Text · Tab makes it a line</string>
@@ -397,11 +405,15 @@
     <string name="editor__play__cast__keys__tab">change the block type</string>
     <string name="editor__play__cast__keys__bracket">at the start: a stage direction</string>
     <string name="editor__play__cast__keys__name">typed or pasted, becomes a line</string>
+    <string name="editor__play__cast__keys__sound">typed or pasted, becomes a sound</string>
+    <string name="editor__play__cast__keys__music">typed or pasted, becomes music</string>
     <string name="editor__play__cast__keys__escape">then Tab: leave the text</string>
     <string name="editor__play__cast__keyNames__enter">Enter</string>
     <string name="editor__play__cast__keyNames__tab">Tab</string>
     <string name="editor__play__cast__keyNames__bracket">(</string>
     <string name="editor__play__cast__keyNames__name">NAME:</string>
+    <string name="editor__play__cast__keyNames__sound">SOUND:</string>
+    <string name="editor__play__cast__keyNames__music">MUSIC:</string>
     <string name="editor__play__cast__keyNames__escape">Esc</string>
     <!-- %1 = count, %2 = name -->
     <plurals name="editor__play__cast__renamed">
@@ -428,6 +440,9 @@
         <item quantity="other">%1$s directions</item>
     </plurals>
     <string name="editor__poem__toolbarLabel">Formatting, poem layout</string>
+    <string name="editor__poem__parts__verse">Verse</string>
+    <string name="editor__poem__parts__chorus">Chorus</string>
+    <string name="editor__poem__parts__bridge">Bridge</string>
     <string name="editor__poem__panelTitle">This poem</string>
     <string name="editor__poem__alignment">Alignment</string>
     <string name="editor__poem__alignments__left">Left</string>
@@ -446,11 +461,13 @@
     <string name="editor__poem__keys__enterTwice">new stanza</string>
     <string name="editor__poem__keys__tab">indent the line, up to 4 steps</string>
     <string name="editor__poem__keys__shiftEnter">never needed: every Enter is a line</string>
+    <string name="editor__poem__keys__part">typed or pasted, names the part</string>
     <string name="editor__poem__keys__escape">then Tab: leave the text</string>
     <string name="editor__poem__keyNames__enter">Enter</string>
     <string name="editor__poem__keyNames__enterTwice">Enter twice</string>
     <string name="editor__poem__keyNames__tab">Tab</string>
     <string name="editor__poem__keyNames__shiftEnter">Shift+Enter</string>
+    <string name="editor__poem__keyNames__part">[Chorus]</string>
     <string name="editor__poem__keyNames__escape">Esc</string>
     <!-- %1 = count -->
     <plurals name="editor__poem__lines">
@@ -720,6 +737,31 @@
     <string name="editor__howTo__missing__materials">At least one material</string>
     <string name="editor__howTo__missing__steps">At least one step</string>
     <string name="editor__howTo__missing__safety_notes">Safety notes</string>
+    <string name="editor__script__toolbarLabel">Formatting, script layout</string>
+    <string name="editor__script__blocks__scene">Scene</string>
+    <string name="editor__script__blocks__action">Action</string>
+    <string name="editor__script__blocks__character">Character</string>
+    <string name="editor__script__blocks__dialogue">Dialogue</string>
+    <string name="editor__script__blocks__transition">Transition</string>
+    <string name="editor__script__tags__scene">Scene · Enter goes to the action</string>
+    <string name="editor__script__tags__action">Action · Enter starts a new action</string>
+    <string name="editor__script__tags__character">Character · Enter goes to the dialogue</string>
+    <string name="editor__script__tags__bracket">How it is said · Enter goes to the dialogue</string>
+    <string name="editor__script__tags__dialogue">Dialogue · Enter starts the next character</string>
+    <string name="editor__script__tags__transition">Transition · Enter starts a new scene</string>
+    <string name="editor__script__count">Script</string>
+    <!-- %1 = count -->
+    <plurals name="editor__script__scenes">
+        <item quantity="one">%1$s scene</item>
+        <item quantity="few">%1$s scenes</item>
+        <item quantity="other">%1$s scenes</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="editor__script__lines">
+        <item quantity="one">%1$s line</item>
+        <item quantity="few">%1$s lines</item>
+        <item quantity="other">%1$s lines</item>
+    </plurals>
     <!-- %1 = count -->
     <plurals name="editor__wordCount">
         <item quantity="one">%1$s word</item>

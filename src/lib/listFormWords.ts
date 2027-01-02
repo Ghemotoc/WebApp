@@ -162,6 +162,7 @@ const genresNamedLikeAForm: ReadonlySet<string> = new Set([
   'myth_retellings',
   'picture_books',
   // Drama.
+  'audio_drama',
   'monologues',
   // Poetry.
   'ballads',
@@ -169,6 +170,7 @@ const genresNamedLikeAForm: ReadonlySet<string> = new Set([
   'epigrams',
   'haiku',
   'odes',
+  'song_lyrics',
   'sonnets',
   // Non-fiction.
   'autobiography',

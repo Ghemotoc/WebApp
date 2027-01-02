@@ -259,6 +259,7 @@
     <string name="dataExport__guide__tables__forum_thread_follows">De tråde i forummer, du følger.</string>
     <string name="dataExport__guide__tables__forum_thread_reads">Hvor langt hver tråd i forummerne er læst.</string>
     <string name="dataExport__guide__tables__forum_threads">De tråde i forummer, du har startet.</string>
+    <string name="dataExport__guide__tables__guess_game_picks">Afsnit, der vises i Gæt titlen, og dagen, hvor du sagde ja.</string>
     <string name="dataExport__guide__tables__held_about_you">Sanktioner, det moderatorerne har skjult eller fjernet, teamets ændringer af fortællinger med begrundelse, begrænsninger, notater om kopierede værker, anmodninger om data, den slørede adresse fra tilmeldingen og eventuelle roller i teamet. Navne på teamets medlemmer og interne noter er ikke med.</string>
     <string name="dataExport__guide__tables__historical_document_acceptances">Teksten om et historisk dokument, som du accepterede, før du læste det: versionen og hvornår.</string>
     <string name="dataExport__guide__tables__home_comment_picks">Kommentarer, som teamet har bedt om at vise på forsiden, og svaret.</string>
@@ -276,6 +277,7 @@
     <string name="dataExport__guide__tables__notification_email_settings">De notifikationer, du får på e-mail.</string>
     <string name="dataExport__guide__tables__notifications">Notifikationer.</string>
     <string name="dataExport__guide__tables__parental_consents">Hvad en forælder eller værge har givet samtykke til og hvornår.</string>
+    <string name="dataExport__guide__tables__phone_addresses">Telefoner, der får notifikationer, og hvornår appen sidst blev åbnet der.</string>
     <string name="dataExport__guide__tables__picture_checks">Kontrollen af billeder, du har uploadet.</string>
     <string name="dataExport__guide__tables__quote_cards">De citatkort, du har lavet.</string>
     <string name="dataExport__guide__tables__reading_goals">Læsemål: antal fortællinger om måneden og deres form.</string>

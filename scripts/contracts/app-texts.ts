@@ -57,6 +57,8 @@ export const websiteOnlyFiles: readonly string[] = [
   // The names of the icons of forums and spaces, on the website's forms only (S1-E20-28).
   'forumIcons',
   'footerPages',
+  // A writer's paragraphs in Guess the title, on the website's settings only (S1-E11-114).
+  'guessGame',
   // The contents bar of a writing guide, on the website's guide page only (S1-E11-123).
   'guidePage',
   // The yellow note on the website's Help page; the apps don't draw it (S1-E20-04).
@@ -77,6 +79,9 @@ export const websiteOnlyFiles: readonly string[] = [
   'storyPage',
   // The credit of an open-license translation, on the website's story page only (S1-E5-40).
   'translationCredit',
+  // The word card of the reader, on the website first; it moves to appFiles when the apps get it
+  // (S1-E4-18b).
+  'wordMeaning',
 ];
 
 /**
