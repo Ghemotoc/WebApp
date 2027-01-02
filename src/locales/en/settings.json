@@ -219,6 +219,13 @@
     "matchLabel": "Blocks it",
     "add": "Reserve",
     "remove": "Free {{name}}",
+    "likeStaff": {
+      "heading": "Members with a staff title",
+      "intro": "These members chose the name before the title was listed. They keep it until staff decide.",
+      "empty": "No member’s name holds a staff title.",
+      "handle": "Username",
+      "pen_name": "Pen name"
+    },
     "rules": {
       "anywhere": "Anywhere in a name",
       "whole_word": "As a whole word",

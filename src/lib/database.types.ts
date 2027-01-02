@@ -15824,6 +15824,14 @@ export type Database = {
       admin_moderator_mail_thread: { Args: { thread_reference: string }; Returns: Json };
       admin_move_category: { Args: { category_slug: string; move_by: number }; Returns: number };
       admin_name_tag: { Args: { names: Json; tag_id: string }; Returns: undefined };
+      admin_names_like_staff: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          name: string;
+          name_kind: string;
+          user_id: string;
+        }[];
+      };
       admin_names_to_write: {
         Args: { wanted_language: string };
         Returns: {
@@ -20587,6 +20595,7 @@ export type Database = {
       is_story_language_code: { Args: { code: string }; Returns: boolean };
       is_story_list_kind: { Args: { list_kind: string }; Returns: boolean };
       is_story_restricted: { Args: { target_story_id: string }; Returns: boolean };
+      is_title_without_spaces: { Args: { title: string }; Returns: boolean };
       is_under_18_or_unknown: { Args: { person_id: string }; Returns: boolean };
       is_workspace_login: {
         Args: { domain: string; login_data: Json; provider_name: string };
@@ -23931,6 +23940,7 @@ export type Database = {
       require_tag_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
       require_teacher_checks_access: { Args: Record<PropertyKey, never>; Returns: undefined };
       require_website_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
+      reserved_reason_of_words: { Args: { matching_words: string[] }; Returns: string };
       restore_archived_rows: {
         Args: { archived_rows: Json; new_user_id: string; table_name: string };
         Returns: number;

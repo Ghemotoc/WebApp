@@ -2,17 +2,21 @@
  * ReservedNamesSection: the names nobody can take as a username or pen name, and adding or freeing
  * one (stories S1-E11-03 and S1-E2-04; board AdminSettings, "Reserved names").
  *
+ * First come the members whose name holds a staff title already (S1-E18-62), because the list of titles
+ * is long: nothing changes by itself, staff open the account and decide.
+ *
  * The platform's own names (reason "system") are listed but can't be freed. Who shows it:
  * SettingsPage. What it calls: useNameRules (shared with NameWordsSection).
  */
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
 
-import type { MatchRule, ReservedName } from '../api/nameRules';
+import type { MatchRule, NameLikeStaff, ReservedName } from '../api/nameRules';
 import type { NameRulesState } from '../hooks/useNameRules';
 
 import { SettingsSection } from './SettingsSection';
@@ -102,6 +106,43 @@ function AddReservedName({ state }: { state: NameRulesState }) {
 }
 
 /**
+ * The members' names that hold a staff title, each a link to the account.
+ *
+ * @param props.names - the names, or undefined while they are read
+ * @returns the heading with the list, or one line when there are none; nothing while it loads
+ */
+function NamesLikeStaff({ names }: { names: NameLikeStaff[] | undefined }) {
+  const { t } = useTranslation('settings');
+  if (names === undefined) return null;
+  return (
+    <div className="flex flex-col gap-2">
+      <h3 className="m-0 type-body font-bold text-ink-heading">{t('names.likeStaff.heading')}</h3>
+      <p className="m-0 type-body text-ink-muted">
+        {t(names.length === 0 ? 'names.likeStaff.empty' : 'names.likeStaff.intro')}
+      </p>
+      {names.length > 0 && (
+        <ul
+          className="m-0 flex list-none flex-col gap-2 p-0"
+          aria-label={t('names.likeStaff.heading')}
+        >
+          {names.map((name) => (
+            <li key={`${name.userId}-${name.kind}`} className="type-body text-ink">
+              <Link
+                to={`/staff/users/${name.userId}`}
+                className="text-link underline wrap-anywhere"
+              >
+                <bdi>{name.name}</bdi>
+              </Link>{' '}
+              <span className="text-ink-muted">· {t(`names.likeStaff.${name.kind}`)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/**
  * Renders the section.
  *
  * @param props.state - the name rules hook's state
@@ -111,6 +152,7 @@ export function ReservedNamesSection({ state }: { state: NameRulesState }) {
   const { t } = useTranslation('settings');
   return (
     <SettingsSection id="names" heading={t('sections.names')} intro={t('names.intro')}>
+      <NamesLikeStaff names={state.namesLikeStaff} />
       <AddReservedName state={state} />
       <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t('names.listLabel')}>
         {state.names.map((name) => (

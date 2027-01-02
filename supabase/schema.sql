@@ -10585,6 +10585,34 @@ COMMENT ON FUNCTION "public"."admin_name_tag"("tag_id" "uuid", "names" "jsonb") 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_names_like_staff"() RETURNS TABLE("user_id" "uuid", "name_kind" "text", "name" "text")
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not public.staff_may('settings', 'view') then
+    raise exception 'Only staff can see these names.' using errcode = 'insufficient_privilege';
+  end if;
+  return query
+  select profiles.id, given.kind, given.name
+  from public.profiles
+  cross join lateral (values ('handle', profiles.handle), ('pen_name', profiles.pen_name)) as given (kind, name)
+  where profiles.deleted_at is null and given.name is not null
+    and public.reserved_reason_of_words(public.name_matching_words(given.name)) = 'staff'
+    and not public.name_is_approved(profiles.id, given.kind, given.name)
+    and not public.is_any_staff_account(profiles.id)
+  order by lower(given.name);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_names_like_staff"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_names_like_staff"() IS 'Staff who may see the settings: members whose username or pen name holds a staff title and wasn''t approved. Changes nothing (S1-E18-62).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_names_to_write"("wanted_language" "text") RETURNS TABLE("kind" "text", "key" "text", "english" "text", "romanian" "text", "is_waiting" boolean)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -45352,6 +45380,22 @@ COMMENT ON FUNCTION "public"."is_story_restricted"("target_story_id" "uuid") IS 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."is_title_without_spaces"("title" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select (public.shortest_handle(title) = 2 and char_length(title) >= 2)
+    or title ~ '^[\u0E00-\u0EFF\u1000-\u109F\u1780-\u17FF]{4,}$';
+$_$;
+
+
+ALTER FUNCTION "public"."is_title_without_spaces"("title" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_title_without_spaces"("title" "text") IS 'Internal: true for a title of at least two Chinese, Japanese or Korean characters, or four in Thai, Lao, Khmer or Burmese, where words stand without spaces (S1-E18-62).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."is_under_18_or_unknown"("person_id" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -57168,24 +57212,32 @@ CREATE OR REPLACE FUNCTION "public"."name_matching_words"("name" "text") RETURNS
     AS $_$
   with folded as (
     select translate(public.username_skeleton(name), '34578@$!', 'eastbasi') as text
+  ),
+  -- S1-E18-62: signs that belong to a letter go, so they don't cut the word. The list after the
+  -- letters is the punctuation of these alphabets, which does cut it.
+  joined as (
+    select regexp_replace(folded.text,
+      '(?![[:alnum:]\u037E\u0387\u055A-\u055F\u0589\u05BE\u05C0\u05C3\u05F3\u05F4\u060C\u061B\u061F\u066A-\u066D\u06D4\u0964\u0965\u0E2F\u10FB])[\u0300-\u1FFF\u302A-\u302F\u3099\u309A]',
+      '', 'g') as text
+    from folded
   )
-  select array[regexp_replace(folded.text, '[^[:alnum:]]', '', 'g')]
+  select array[regexp_replace(joined.text, '[^[:alnum:]]', '', 'g')]
     || coalesce(
       array(
         select word
-        from regexp_split_to_table(folded.text, '[^[:alnum:]]+') as words (word)
+        from regexp_split_to_table(joined.text, '[^[:alnum:]]+') as words (word)
         where word <> ''
       ),
       '{}'
     )
-  from folded;
+  from joined;
 $_$;
 
 
 ALTER FUNCTION "public"."name_matching_words"("name" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."name_matching_words"("name" "text") IS 'The whole name and its words, folded for matching against reserved names and swearwords (S1-E2-04).';
+COMMENT ON FUNCTION "public"."name_matching_words"("name" "text") IS 'Internal: the whole name and its words, folded for matching against reserved names and swearwords, in every alphabet (S1-E2-04, S1-E18-62).';
 
 
 
@@ -57271,17 +57323,9 @@ CREATE OR REPLACE FUNCTION "public"."name_reserved_reason"("name" "text") RETURN
 declare
   matching_words text[] := public.name_matching_words(name);
   whole_name text := matching_words[1];
-  reserved_reason text;
+  reserved_reason text := public.reserved_reason_of_words(matching_words);
 begin
   -- Step 1: staff titles and app addresses from reserved_names; staff wins when both match.
-  select reserved.reason into reserved_reason
-  from public.reserved_names as reserved
-  where (reserved.match_rule = 'whole_name' and whole_name = reserved.folded_name)
-    or (reserved.match_rule <> 'whole_name' and reserved.folded_name = any (matching_words))
-    or (reserved.match_rule = 'anywhere' and char_length(reserved.folded_name) >= 6
-        and strpos(whole_name, reserved.folded_name) > 0)
-  order by reserved.reason = 'staff' desc
-  limit 1;
   if reserved_reason is not null then
     return reserved_reason;
   end if;
@@ -70876,6 +70920,31 @@ ALTER FUNCTION "public"."require_website_staff"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."require_website_staff"() IS 'Internal: refuses anyone who may not edit the website (S1-E11-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reserved_reason_of_words"("matching_words" "text"[]) RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select reserved.reason
+  from public.reserved_names as reserved
+  where (reserved.match_rule = 'whole_name' and matching_words[1] = reserved.folded_name)
+    or (reserved.match_rule <> 'whole_name' and reserved.folded_name = any (matching_words))
+    or (reserved.match_rule = 'anywhere' and strpos(matching_words[1], reserved.folded_name) > 0
+        and (char_length(reserved.folded_name) >= 6 or public.is_title_without_spaces(reserved.name)))
+    -- A short title such as 公式 with only Latin letters or digits beside it.
+    or (reserved.match_rule = 'whole_word' and public.is_title_without_spaces(reserved.name)
+        and regexp_replace(matching_words[1], '[a-z0-9]', '', 'g') = reserved.folded_name)
+  order by reserved.reason = 'staff' desc
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."reserved_reason_of_words"("matching_words" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reserved_reason_of_words"("matching_words" "text"[]) IS 'Internal: staff when the words of a name hold a staff title, system when the name is an app address, else null (S1-E2-04, S1-E18-62).';
 
 
 
@@ -110002,6 +110071,11 @@ GRANT ALL ON FUNCTION "public"."admin_name_tag"("tag_id" "uuid", "names" "jsonb"
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_names_like_staff"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_names_like_staff"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_names_to_write"("wanted_language" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_names_to_write"("wanted_language" "text") TO "authenticated";
 
@@ -114841,6 +114915,10 @@ GRANT ALL ON FUNCTION "public"."is_story_restricted"("target_story_id" "uuid") T
 
 
 
+REVOKE ALL ON FUNCTION "public"."is_title_without_spaces"("title" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."is_under_18_or_unknown"("person_id" "uuid") FROM PUBLIC;
 
 
@@ -118344,6 +118422,10 @@ REVOKE ALL ON FUNCTION "public"."require_teacher_checks_access"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."require_website_staff"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."reserved_reason_of_words"("matching_words" "text"[]) FROM PUBLIC;
 
 
 

@@ -6,7 +6,7 @@
  * What it calls next: the reserved_names and username_word_lists tables (owner and admin read them
  * through reserved_names_select_admin and username_word_lists_select_admin) and
  * admin_add_reserved_name(), admin_remove_reserved_name(), admin_add_name_word() and
- * admin_remove_name_word(), each logged by the database.
+ * admin_remove_name_word(), each logged by the database; admin_names_like_staff() (S1-E18-62).
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
 
@@ -22,6 +22,15 @@ export interface ReservedName {
   matchRule: MatchRule;
   /** 'system' names came with the platform and stay; 'staff' names were added on this screen. */
   isSystem: boolean;
+}
+
+/** A name that a member already has and that holds a staff title (S1-E18-62). */
+export interface NameLikeStaff {
+  /** The account, for the link to its page. */
+  userId: string;
+  /** Which of the two names it is. */
+  kind: 'handle' | 'pen_name';
+  name: string;
 }
 
 /** One word on a username word list. */
@@ -53,6 +62,23 @@ export async function fetchReservedNames(client: AppSupabaseClient): Promise<Res
     name: row.name,
     matchRule: row.match_rule as MatchRule,
     isSystem: row.reason === 'system',
+  }));
+}
+
+/**
+ * Reads the names of members that hold a staff title, for staff to look at (S1-E18-62).
+ *
+ * @param client - the shared Supabase client
+ * @returns the names, alphabetically; names that staff approved aren't among them
+ * Errors: throws SettingsAdminError when the database can't be read.
+ */
+export async function fetchNamesLikeStaff(client: AppSupabaseClient): Promise<NameLikeStaff[]> {
+  const { data, error } = await client.rpc('admin_names_like_staff');
+  if (error !== null) throw settingsErrorFrom(error);
+  return data.map((row) => ({
+    userId: row.user_id,
+    kind: row.name_kind === 'pen_name' ? 'pen_name' : 'handle',
+    name: row.name,
   }));
 }
 
