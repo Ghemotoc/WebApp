@@ -4,7 +4,7 @@
  * question is a WindowPage.
  * Who calls it: CompareVersions, the steps of a new story (S1-E16-35) and the chapters of a
  * classic to download (S1-E16-32).
- * What it calls next: BottomBar for its buttons, and whatever the screen puts in it.
+ * What it calls next: FullWindow for the window itself, BottomBar for its buttons, and whatever the screen puts in it.
  *
  * It decides the size, the margins, the bar and where the buttons stand: the whole screen on a
  * phone, and a dialog of 480, as tall as its content, on a wider window.
@@ -15,11 +15,14 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -40,10 +43,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.navigation.LocalSideMenu
+import tech.ghemotoc.ui.platform.FullWindow
 import tech.ghemotoc.ui.platform.isApplePhone
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appLibrary__close
@@ -142,8 +144,14 @@ private fun WindowFrame(onSystemBack: () -> Unit, onClose: () -> Unit, isSheet: 
         Modifier.padding(start = LocalWindowsStart.current ?: LocalSideMenu.current.width).padding(GhemotocSpace.section).widthIn(max = GhemotocSize.widestForm)
     }
     // A tap beside a dialog and Back are one event here, so a window with steps only goes a step back.
-    Dialog(onSystemBack, DialogProperties(usePlatformDefaultWidth = false)) {
-        InWindow { Box(size.clip(shape).background(paper).imePadding()) { page() } }
+    FullWindow(onSystemBack) {
+        // Android's window reaches under the clock and the keyboard, so its content makes room for them: a
+        // page inside its paper, a dialog around it. Apple's window ends above them by itself. Read in here,
+        // because the page behind the window has other edges.
+        val room = if (isApplePhone) Modifier else Modifier.windowInsetsPadding(WindowInsets.safeDrawing)
+        val around = if (fillsScreen) Modifier else room
+        val inside = if (fillsScreen) room else Modifier
+        InWindow { Box(around.then(size).clip(shape).background(paper).then(inside).imePadding()) { page() } }
     }
 }
 
