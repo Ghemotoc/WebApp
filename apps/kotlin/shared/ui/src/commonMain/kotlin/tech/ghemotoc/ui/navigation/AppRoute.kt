@@ -81,11 +81,18 @@ sealed interface AppRoute {
      * One whole list of stories.
      *
      * @property kind which list; @property listKey the category, the tag or the writer, for those lists;
-     * @property language only this language, or null for the list's own rule.
+     * @property language only this language, or null for the list's own rule;
+     * @property mood only stories with this mood, or null for all.
      */
-    data class StoryList(val kind: StoryListKind, val listKey: String? = null, val language: String? = null) : AppRoute {
+    data class StoryList(
+        val kind: StoryListKind,
+        val listKey: String? = null,
+        val language: String? = null,
+        val mood: String? = null,
+    ) : AppRoute {
         override val key: String
-            get() = listOfNotNull(STORY_LIST, kind.key, language ?: NO_LANGUAGE, listKey?.let(::escaped)).joinToString("/")
+            get() = listOfNotNull(STORY_LIST, kind.key, language ?: NO_LANGUAGE, listKey?.let(::escaped), mood?.let(::escaped))
+                .joinToString("/")
     }
 
     /** Browse: picks, kinds of writing and trending stories. */
@@ -504,7 +511,7 @@ sealed interface AppRoute {
                 kind == THREAD && values.size == 2 -> thread(values[0], values[1])
                 kind == ATLAS && values.size in 2..3 -> atlasPage(values)
                 kind == STORY_WORLD && values.size == 2 -> StoryWorld(storySlug = values[0], itemId = values[1])
-                kind == STORY_LIST && values.size in 2..3 -> storyList(values)
+                kind == STORY_LIST && values.size in 2..4 -> storyList(values)
                 kind == NAMES_BY_LETTER && values.size == 3 -> NamesKind.named(values[0])?.let { NamesByLetter(it, values[1], values[2]) }
                 values.size == 2 -> writersPage(kind, values)
                 else -> null
@@ -577,7 +584,13 @@ sealed interface AppRoute {
         /** The list with its [values]: kind, language and, for some, a key. */
         private fun storyList(values: List<String>): AppRoute? {
             val kind = StoryListKind.fromKey(values[0]) ?: return null
-            return StoryList(kind, values.getOrNull(2)?.let(::unescaped), values[1].takeUnless { it == NO_LANGUAGE })
+            return StoryList(
+                kind,
+                values.getOrNull(2)?.let(::unescaped),
+                values[1].takeUnless { it == NO_LANGUAGE },
+                // A mood is only ever written after a key (S1-E16-107).
+                values.getOrNull(3)?.let(::unescaped),
+            )
         }
     }
 }

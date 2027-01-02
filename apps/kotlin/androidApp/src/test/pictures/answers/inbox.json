@@ -1455,5 +1455,10 @@
             "website_url": null,
             "initials_colour": "gold"
         }
-    ]
+    ],
+    "story_tag_ranks {\"story_slug\":\"sample-1\"}": [],
+    "story_rank_place {\"story_slug\":\"sample-1\"}": null,
+    "story_list_links {\"story_slug\":\"sample-1\"}": [],
+    "more_by_writer {\"story_slug\":\"sample-1\"}": {"stories": []},
+    "stories_like_this {\"story_slug\":\"sample-1\"}": {"stories": []}
 }

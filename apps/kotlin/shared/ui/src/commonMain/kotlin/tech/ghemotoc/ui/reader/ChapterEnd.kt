@@ -21,6 +21,7 @@ import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
+import tech.ghemotoc.ui.story.ThankWriter
 import tech.ghemotoc.ui.classes.ChapterPoints
 import tech.ghemotoc.ui.comments.CommentsChip
 import tech.ghemotoc.ui.components.ButtonGroup
@@ -58,6 +59,7 @@ internal fun ChapterEnd(content: ReaderContent.Chapter, actions: ReaderActions) 
             return@Column
         }
         WhatComesNext(chapter, content.nextBook, actions)
+        content.thanks?.let { ThankWriter(it.isSent, actions.thank) }
         val like = content.like
         ChipRow(from = Alignment.CenterHorizontally) {
             // Writers don't like their own chapters; the database refuses it too.

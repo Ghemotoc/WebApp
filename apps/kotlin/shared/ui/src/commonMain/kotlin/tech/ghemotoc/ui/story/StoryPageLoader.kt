@@ -37,6 +37,12 @@ sealed interface StoryNotice {
     /** This account can't like. */
     data object LikeNotAllowed : StoryNotice
 
+    /** The thank-you didn't go. */
+    data object ThanksNotSent : StoryNotice
+
+    /** This account can't thank yet. */
+    data object ThanksNotActive : StoryNotice
+
     /** The reader saved a downloaded classic (board B29j). */
     data class FileSaved(val fileName: String) : StoryNotice
 }
@@ -65,6 +71,8 @@ class StoryPageLoader(
     private val currentNotice = MutableStateFlow<StoryNotice?>(null)
     private val currentGateStep = MutableStateFlow(GateStep.Asking)
     private var isSaving = false
+    private var hasAskedAround = false
+    private val currentAround = MutableStateFlow(StoryAround())
 
     /** Reads the chapters of a classic for its file. */
     val downloads get() = repository.downloads
@@ -74,6 +82,28 @@ class StoryPageLoader(
 
     /** How far the reader's answer has got. */
     val gateStep: StateFlow<GateStep> = currentGateStep.asStateFlow()
+
+    /** Ranks, lists and suggestions; empty until [readAround] has answered. */
+    val around: StateFlow<StoryAround> = currentAround.asStateFlow()
+
+    /**
+     * Reads what stands around the story, once. The page calls it when the story is on screen, so
+     * the text never waits for it.
+     */
+    fun readAround() {
+        if (hasAskedAround) return
+        hasAskedAround = true
+        scope.launch { currentAround.value = repository.around(storySlug) }
+    }
+
+    /** Thanks the writer. */
+    fun thank() = save {
+        when (repository.thank(storySlug)) {
+            ThanksOutcome.SENT -> loader.change { it.copy(library = it.library?.copy(thanksSent = true)) }
+            ThanksOutcome.NOT_ACTIVE -> currentNotice.value = StoryNotice.ThanksNotActive
+            ThanksOutcome.FAILED -> currentNotice.value = StoryNotice.ThanksNotSent
+        }
+    }
 
     /** The reader saved a file of this story. */
     fun fileSaved(fileName: String) {
@@ -157,7 +187,12 @@ class StoryScreenViewModel(backend: GhemotocBackend, storySlug: String) : ViewMo
     val story = StoryPageLoader(
         scope = viewModelScope,
         signInState = backend.session.signInState,
-        repository = StoryPageRepository(backend.calls, VisitAnswers.current),
+        repository = StoryPageRepository(
+            backend.calls,
+            VisitAnswers.current,
+            genres = { (backend.genres.all() as? DataResult.Success)?.value.orEmpty() },
+            moods = { (backend.moods.all() as? DataResult.Success)?.value.orEmpty() },
+        ),
         storySlug = storySlug,
         onFollowed = backend.phoneNotifications::followed,
     )
