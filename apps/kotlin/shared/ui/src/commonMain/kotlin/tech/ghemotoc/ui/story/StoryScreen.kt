@@ -22,8 +22,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.core.database.LibraryShelf
 import tech.ghemotoc.core.api.StoryPageAnswer
+import tech.ghemotoc.core.database.LibraryShelf
 import tech.ghemotoc.ui.components.BandTopBar
 import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.LastRow
@@ -36,6 +36,7 @@ import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__story
 import tech.ghemotoc.ui.resources.atlas__series__reader__line
+import tech.ghemotoc.ui.resources.reading__storyPage__copiedWorkNote
 import tech.ghemotoc.ui.resources.reading__storyPage__notPublicYet
 import tech.ghemotoc.ui.resources.reading__unavailableHere__title
 import tech.ghemotoc.ui.state.LoadingPlaceholder
@@ -57,6 +58,8 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 fun StoryScreen(storySlug: String, modifier: Modifier = Modifier) {
     // Another language is the same page, so Back leaves the story and not only that language.
     var shownSlug by rememberSaveable(storySlug) { mutableStateOf(storySlug) }
+    // Once: after that the reader is where they chose to be.
+    var mayMove by rememberSaveable(storySlug) { mutableStateOf(true) }
     StoryFrame(
         shownSlug,
         modifier,
@@ -67,7 +70,11 @@ fun StoryScreen(storySlug: String, modifier: Modifier = Modifier) {
         },
         loading = { StorySkeleton() },
         page = { content, actions, around -> StoryPage(content, actions, around) },
-        onOpenEdition = { shownSlug = it },
+        onOpenEdition = {
+            mayMove = false
+            shownSlug = it
+        },
+        opensOwnLanguage = mayMove,
     )
 }
 
@@ -87,6 +94,7 @@ internal fun StoryPage(content: StoryPageContent, actions: StoryActions, around:
                 StoryButtons(content, actions, isBesideCover = true)
             }
         }
+        if (content.hasCopiedNote) item(key = "copied-work") { CopiedWorkNote() }
         if (!story.isPublic) item(key = "not-public") { NotPublicLine() }
         if (story.editions.size > 1) item(key = "languages") { StoryLanguages(story, actions.openEdition) }
         if (!isBeside) {
@@ -107,6 +115,14 @@ internal fun StoryPage(content: StoryPageContent, actions: StoryActions, around:
             item(key = "thanks") { PageSection(top = GhemotocSpace.section) { ThankWriter(library.thanksSent, actions.thank) } }
         }
         storyAround(around, { story.shownWriter }, actions.around)
+    }
+}
+
+/** Moderators found parts copied from a published work, and every reader may know it (S1-E10-08). */
+@Composable
+private fun CopiedWorkNote() {
+    PageSection {
+        ContentCard(color = GhemotocTokens.colors.warningBg) { WindowText(stringResource(Res.string.reading__storyPage__copiedWorkNote)) }
     }
 }
 

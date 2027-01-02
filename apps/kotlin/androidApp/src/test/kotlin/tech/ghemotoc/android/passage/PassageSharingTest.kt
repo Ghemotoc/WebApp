@@ -35,6 +35,16 @@ class PassageSharingTest {
     }
 
     @Test
+    fun `sharing the whole chapter is counted once, and a failure troubles nobody`() {
+        database.answers["record_chapter_share"] = "true"
+        sharing.chapterShared()
+        assertEquals(listOf("record_chapter_share"), database.asked)
+        assertEquals("""{"chapter_code":"abcd1234","story_slug":"salt"}""", database.sent["record_chapter_share"].toString())
+        database.problems["record_chapter_share"] = DataProblem.Offline
+        sharing.chapterShared()
+    }
+
+    @Test
     fun `the link goes to the paragraph and is counted once`() {
         database.answers["record_passage_share"] = "true"
         assertEquals("https://example.org/s/salt/abcd1234/p3", sharing.linkTo(3, "https://example.org"))

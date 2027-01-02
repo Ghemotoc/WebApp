@@ -1,8 +1,9 @@
 /*
- * Sharing a link to a passage (S1-E16-36; the website's S1-E4-11 and IDEAS-1d).
+ * Sharing a link to a passage (S1-E16-36; the website's S1-E4-11 and IDEAS-1d), and counting the share
+ * of a whole chapter (S1-E16-119; S1-E4-05).
  * Who calls it: ReaderViewModel keeps it; ReaderScreen asks once a member opens a chapter.
  * What it calls next: quote_card_state(), which knows the writer's switch and the rating, and
- * record_passage_share(), which counts the share and never who shared. PassageSharingTest covers it.
+ * record_passage_share() and record_chapter_share(), which count the share and never who shared. PassageSharingTest covers it.
  */
 package tech.ghemotoc.ui.passage
 
@@ -14,6 +15,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.nullable
 import tech.ghemotoc.core.database.QuoteCardStateRpc
+import tech.ghemotoc.core.database.RecordChapterShareRpc
 import tech.ghemotoc.core.database.RecordPassageShareRpc
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
@@ -24,7 +26,7 @@ import tech.ghemotoc.ui.comments.CommentedChapter
 @Serializable
 private data class PassageSharingAnswer(val allowed: Boolean = false)
 
-/** Passages of [chapter]. */
+/** Passages of [chapter], and the chapter itself. */
 class PassageSharing(private val scope: CoroutineScope, private val calls: DatabaseCalls, private val chapter: CommentedChapter) {
     private val currentIsAllowed = MutableStateFlow(false)
 
@@ -41,6 +43,19 @@ class PassageSharing(private val scope: CoroutineScope, private val calls: Datab
                 PassageSharingAnswer.serializer().nullable,
             )
             currentIsAllowed.value = (answer as? DataResult.Success)?.value?.allowed == true
+        }
+    }
+
+    /** The member opened the share menu for the whole chapter: one more in the writer's numbers. */
+    fun chapterShared() {
+        scope.launch {
+            // The writer's number isn't worth a message when it can't be saved.
+            calls.call(
+                RecordChapterShareRpc.NAME,
+                RecordChapterShareRpc.Args(chapter.chapterCode, chapter.storySlug),
+                RecordChapterShareRpc.Args.serializer(),
+                RecordChapterShareRpc.result,
+            )
         }
     }
 

@@ -17,6 +17,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import tech.ghemotoc.core.database.NoteActiveMinuteRpc
 import tech.ghemotoc.core.database.SaveReadingPositionRpc
+import tech.ghemotoc.core.database.StoryHasCopiedWorkNoteRpc
 import tech.ghemotoc.core.database.WebsiteContentRpc
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataProblem
@@ -51,6 +52,8 @@ class SampleDatabase(
         if (name == SaveReadingPositionRpc.NAME) return DataResult.Failure(DataProblem.Offline)
         // Sent from every screen, and nothing on screen shows the answer (S1-E16-95).
         if (name == NoteActiveMinuteRpc.NAME) return DataResult.Failure(DataProblem.Offline)
+        // Asked for every member's story; only the picture of the note itself has one (S1-E16-119).
+        if (name == StoryHasCopiedWorkNoteRpc.NAME && "$name $args" !in answers) return DataResult.Failure(DataProblem.Offline)
         // Asked on every page; only the pictures of the notice itself have one (S1-E16-101).
         if (isAboutNotices(name, args) && NOTICES !in answers) return DataResult.Failure(DataProblem.Offline)
         if (isAboutNotices(name, args)) return answer(NOTICES, result) { null }

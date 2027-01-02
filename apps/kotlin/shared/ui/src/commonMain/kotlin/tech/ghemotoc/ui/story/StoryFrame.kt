@@ -84,6 +84,7 @@ private enum class StoryOverlay { DETAILS, REPORT, BLOCK, DOWNLOAD }
  * @param loading the skeleton in the shape of the page.
  * @param page the page of a story that can be read here.
  * @param onOpenEdition shows the story in another language; only the story page offers it.
+ * @param opensOwnLanguage true to go to the language this reader should see, before anything is drawn.
  */
 @Composable
 internal fun StoryFrame(
@@ -93,10 +94,16 @@ internal fun StoryFrame(
     loading: @Composable () -> Unit,
     page: @Composable (StoryPageContent, StoryActions, StoryAround) -> Unit,
     onOpenEdition: (storySlug: String) -> Unit = {},
+    opensOwnLanguage: Boolean = false,
 ) {
     val backend = LocalGhemotocBackend.current
-    val story = viewModel(key = "story-$storySlug") { StoryScreenViewModel(backend, storySlug) }.story
-    val state by story.loader.state.collectAsStateWithLifecycle()
+    val appLanguage = interfaceLanguage()
+    val story = viewModel(key = "story-$storySlug") { StoryScreenViewModel(backend, storySlug, appLanguage) }.story
+    val loaded by story.loader.state.collectAsStateWithLifecycle()
+    // The skeleton stays until the right language is there, so no page shows for a moment and goes.
+    val otherEdition = (loaded as? ScreenState.Ready)?.value?.opensInstead?.takeIf { opensOwnLanguage }
+    LaunchedEffect(otherEdition) { if (otherEdition != null) onOpenEdition(otherEdition) }
+    val state = if (otherEdition == null) loaded else ScreenState.Loading
     val content = (state as? ScreenState.Ready)?.value
     val around by story.around.collectAsStateWithLifecycle()
     // Nothing about a story that still asks first, or that this country can't open.
@@ -141,7 +148,10 @@ private fun storyActions(
         continueChapter = { navigator.open(AppRoute.Chapter(storySlug, it, atPlace = true)) },
         openDetails = { onOverlay(StoryOverlay.DETAILS) },
         openContents = { navigator.open(AppRoute.StoryContents(storySlug)) },
-        openEdition = onOpenEdition,
+        openEdition = { editionSlug ->
+            story.languagePicked(editionSlug)
+            onOpenEdition(editionSlug)
+        },
         openWriter = { content?.let { navigator.open(AppRoute.Writer(it.story.writer.handle)) } },
         openSeries = { navigator.open(AppRoute.Series(it)) },
         pickShelf = story::pickShelf,

@@ -20,8 +20,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import tech.ghemotoc.ui.story.ThanksOutcome
 import tech.ghemotoc.core.api.ChapterAnswer
+import tech.ghemotoc.core.api.StoryEditionAnswer
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
@@ -36,6 +36,7 @@ import tech.ghemotoc.ui.story.GateQuestion
 import tech.ghemotoc.ui.story.GateStep
 import tech.ghemotoc.ui.story.HistoricalAcceptance
 import tech.ghemotoc.ui.story.StoryPageRepository
+import tech.ghemotoc.ui.story.ThanksOutcome
 import tech.ghemotoc.ui.story.VisitAnswers
 import tech.ghemotoc.ui.words.WordLookUp
 
@@ -241,6 +242,13 @@ class ReaderViewModel(backend: GhemotocBackend, address: ReaderAddress) : ViewMo
 
     /** Whether the chapter's passages may be shared, and the links to them. */
     val sharing = PassageSharing(viewModelScope, backend.calls, CommentedChapter(address.storySlug, address.chapterCode))
+
+    private val languages = backend.openingLanguages
+
+    /** The reader picked the language of [edition]: the story opens in it from now on (S1-E16-119). */
+    fun languagePicked(chapter: ChapterAnswer, edition: StoryEditionAnswer) {
+        viewModelScope.launch { languages.choose(chapter.editions, edition.languageCode) }
+    }
 
     private val wordMeanings = backend.wordMeanings
     private var lookUp: WordLookUp? = null

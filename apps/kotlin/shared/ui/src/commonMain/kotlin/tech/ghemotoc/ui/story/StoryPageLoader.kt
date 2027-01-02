@@ -96,6 +96,12 @@ class StoryPageLoader(
         scope.launch { currentAround.value = repository.around(storySlug) }
     }
 
+    /** The reader picked another language: the story opens in it from now on. */
+    fun languagePicked(editionSlug: String) {
+        val story = loader.page?.story ?: return
+        scope.launch { repository.chooseLanguage(story, editionSlug) }
+    }
+
     /** Thanks the writer. */
     fun thank() = save {
         when (repository.thank(storySlug)) {
@@ -182,7 +188,7 @@ class StoryPageLoader(
 }
 
 /** Keeps a story's page while the phone turns. */
-class StoryScreenViewModel(backend: GhemotocBackend, storySlug: String) : ViewModel() {
+class StoryScreenViewModel(backend: GhemotocBackend, storySlug: String, appLanguage: String) : ViewModel() {
     /** The page. */
     val story = StoryPageLoader(
         scope = viewModelScope,
@@ -192,6 +198,8 @@ class StoryScreenViewModel(backend: GhemotocBackend, storySlug: String) : ViewMo
             VisitAnswers.current,
             genres = { (backend.genres.all() as? DataResult.Success)?.value.orEmpty() },
             moods = { (backend.moods.all() as? DataResult.Success)?.value.orEmpty() },
+            languages = backend.openingLanguages,
+            appLanguage = appLanguage,
         ),
         storySlug = storySlug,
         onFollowed = backend.phoneNotifications::followed,

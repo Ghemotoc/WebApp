@@ -233,7 +233,14 @@ private fun OpenChapter(
         ReaderOverlay.TEXT.name ->
             TextSheet(look.settings, look.couldNotSave, textSheetActions(look, close))
         ReaderOverlay.LANGUAGES.name ->
-            ReadInSheet(chapter, onOpen = { edition -> edition.chapterCode?.let { onOpen(edition.slug, it) } }, close)
+            ReadInSheet(
+                chapter,
+                onOpen = { edition ->
+                    model.languagePicked(chapter, edition)
+                    edition.chapterCode?.let { onOpen(edition.slug, it) }
+                },
+                close,
+            )
         ReaderOverlay.REPORT.name ->
             ReportSheet(ReportedItem(ReportableType.CHAPTER, chapter.id, reportLabel(chapter)), close)
     }
@@ -296,7 +303,11 @@ private fun readerActions(
         openLanguages = { windows.show(ReaderOverlay.LANGUAGES) },
         openStory = { navigator.open(AppRoute.Story(slug)) },
         openBook = { book, code -> navigator.open(if (code == null) AppRoute.Story(book) else AppRoute.Chapter(book, code)) },
-        share = { share(address.onTheWebsite) },
+        share = {
+            share(address.onTheWebsite)
+            // As on the website, a visitor's share isn't counted.
+            if (content.isMember) model.sharing.chapterShared()
+        },
         // Without an account, the website's form takes the report (DSA art. 16: anyone can report).
         report = {
             if (content.isMember) windows.show(ReaderOverlay.REPORT) else browser.openUri("${GhemotocBrand.siteUrl}/report")

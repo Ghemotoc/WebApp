@@ -67,6 +67,8 @@ enum class GateQuestion {
  *   download the story.
  * @property series the series it is a book of, or null for none, and when it couldn't be read.
  * @property missing the parts of a classic the library doesn't have; none when they couldn't be read.
+ * @property hasCopiedNote moderators found parts copied from a published work, and say so to everyone.
+ * @property opensInstead the address of the language this reader should see, when it isn't this one.
  * @property gate what to ask before the page can be read, or null when it is open.
  */
 data class StoryPageContent(
@@ -79,6 +81,8 @@ data class StoryPageContent(
     val like: StoryLike? = null,
     val series: StorySeriesLine? = null,
     val missing: List<MissingPart> = emptyList(),
+    val hasCopiedNote: Boolean = false,
+    val opensInstead: String? = null,
 )
 
 /**

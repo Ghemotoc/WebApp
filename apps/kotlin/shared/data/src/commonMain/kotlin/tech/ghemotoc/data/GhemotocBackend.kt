@@ -109,6 +109,10 @@ class GhemotocBackend private constructor(services: BackendServices) {
         ReadingSettingsKeeper(ReadingSettingsRepository(calls, services.tables), services.device, session)
     }
 
+    /** The language each story opens in (S1-E16-119). */
+    val openingLanguages: OpeningLanguageRepository =
+        OpeningLanguageRepository(calls, services.tables, services.device, session)
+
     /** Reports. */
     val reports: ReportRepository = ReportRepository(calls)
 

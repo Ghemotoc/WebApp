@@ -23,16 +23,19 @@ import tech.ghemotoc.core.database.LibraryShelf
 import tech.ghemotoc.core.database.LikeStoryRpc
 import tech.ghemotoc.core.database.SetLibraryShelfRpc
 import tech.ghemotoc.core.database.StoryFollowStateRpc
+import tech.ghemotoc.core.database.StoryHasCopiedWorkNoteRpc
 import tech.ghemotoc.core.database.StoryLibraryStateRpc
 import tech.ghemotoc.core.database.StoryLikeStateRpc
 import tech.ghemotoc.core.database.StoryMissingPartsRpc
 import tech.ghemotoc.core.database.StorySeriesLineRpc
+import tech.ghemotoc.core.rules.AppLanguages
 import tech.ghemotoc.data.ClassicDownloadRepository
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
 import tech.ghemotoc.data.Genre
 import tech.ghemotoc.data.Mood
+import tech.ghemotoc.data.OpeningLanguageRepository
 import tech.ghemotoc.data.StoryRepository
 import tech.ghemotoc.data.call
 import tech.ghemotoc.data.map
@@ -50,6 +53,8 @@ class StoryPageRepository(
     private val visit: VisitAnswers,
     private val genres: suspend () -> List<Genre> = { emptyList() },
     private val moods: suspend () -> List<Mood> = { emptyList() },
+    private val languages: OpeningLanguageRepository? = null,
+    private val appLanguage: String = AppLanguages.DEFAULT,
 ) {
     private val stories = StoryRepository(calls)
 
@@ -73,10 +78,14 @@ class StoryPageRepository(
         val download = async { downloadFacts(story) }
         val series = async { series(story) }
         val missing = async { missingParts(story) }
+        val hasCopiedNote = async { hasCopiedNote(story) }
+        val opensInstead = async { opensInstead(story) }
         if (!isMember) {
             val visitors = contentFor(story, isMember, null, null)
                 .copy(download = download.await(), series = series.await(), missing = missing.await())
-            return@coroutineScope DataResult.Success(visitors)
+            return@coroutineScope DataResult.Success(
+                visitors.copy(hasCopiedNote = hasCopiedNote.await(), opensInstead = opensInstead.await()),
+            )
         }
 
         // Step 3: the member's own part, side by side.
@@ -89,10 +98,13 @@ class StoryPageRepository(
         val facts = download.await()
         val seriesLine = series.await()
         val missingParts = missing.await()
+        val isNoted = hasCopiedNote.await()
+        val otherEdition = opensInstead.await()
         if (libraryAnswer is DataResult.Failure) return@coroutineScope libraryAnswer
         followAnswer.map {
             contentFor(story, isMember, (libraryAnswer as DataResult.Success).value, it)
                 .copy(download = facts, like = likeAnswer, series = seriesLine, missing = missingParts)
+                .copy(hasCopiedNote = isNoted, opensInstead = otherEdition)
         }
     }
 
@@ -127,6 +139,29 @@ class StoryPageRepository(
             ListSerializer(MissingPart.serializer()),
         )
         return (answer as? DataResult.Success)?.value.orEmpty()
+    }
+
+    /**
+     * Whether moderators found parts copied from a published work (S1-E10-08). Without an answer there is
+     * no note, the safe side for the writer. A classic is a published work itself.
+     */
+    private suspend fun hasCopiedNote(story: StoryPageAnswer): Boolean {
+        if (story.isClassic) return false
+        val args = StoryHasCopiedWorkNoteRpc.Args(story.id)
+        val answer = calls.call(StoryHasCopiedWorkNoteRpc.NAME, args, StoryHasCopiedWorkNoteRpc.Args.serializer(), StoryHasCopiedWorkNoteRpc.result)
+        return (answer as? DataResult.Success)?.value == true
+    }
+
+    /** The language this reader should see instead, or null to stay. A writer opens each of their own on purpose. */
+    private suspend fun opensInstead(story: StoryPageAnswer): String? {
+        if (languages == null || story.isOwner) return null
+        return languages.editionFor(story.slug, story.editions, appLanguage)?.takeIf { it != story.slug }
+    }
+
+    /** Keeps the language the reader picked for [story]. */
+    suspend fun chooseLanguage(story: StoryPageAnswer, editionSlug: String) {
+        val language = story.editions.firstOrNull { it.slug == editionSlug }?.languageCode ?: return
+        languages?.choose(story.editions, language)
     }
 
     /** Puts the parts together, with the question in front of the work when there is one. */

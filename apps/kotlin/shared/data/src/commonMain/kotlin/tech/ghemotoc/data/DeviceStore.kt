@@ -1,7 +1,8 @@
 /*
  * Texts kept on this device (APPS-RS-1).
- * Who calls it: ReadingSettingsKeeper, for a visitor's reading settings, and KeptDrafts, for a
- * chapter's text until the account has it (S1-E16-13).
+ * Who calls it: ReadingSettingsKeeper, for a visitor's reading settings, KeptDrafts, for a
+ * chapter's text until the account has it (S1-E16-13), and OpeningLanguageRepository, for the
+ * language picked for a story (S1-E16-119).
  * What it calls next: multiplatform-settings, which writes to SharedPreferences on Android and
  * UserDefaults on iPhone (declared in the iPhone app's PrivacyInfo.xcprivacy).
  *
