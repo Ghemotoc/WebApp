@@ -12,6 +12,7 @@ import kotlinx.serialization.builtins.serializer
 import tech.ghemotoc.core.database.JoinSpaceRpc
 import tech.ghemotoc.core.database.LeaveSpaceRpc
 import tech.ghemotoc.core.database.SearchSpacesRpc
+import tech.ghemotoc.core.database.SpaceMemberListRpc
 import tech.ghemotoc.core.database.SpaceListRpc
 import tech.ghemotoc.core.database.SpaceModeratorsRpc
 import tech.ghemotoc.core.database.SpacePageRpc
@@ -72,6 +73,14 @@ class SpaceRepository(private val calls: DatabaseCalls) {
         SpaceModeratorsRpc.Args(slug),
         SpaceModeratorsRpc.Args.serializer(),
         ListSerializer(SpaceModeratorAnswer.serializer()),
+    )
+
+    /** Everyone in the space, for the owner and for moderators who look after its members. */
+    suspend fun members(slug: String): DataResult<List<SpaceMemberAnswer>> = calls.call(
+        SpaceMemberListRpc.NAME,
+        SpaceMemberListRpc.Args(slug),
+        SpaceMemberListRpc.Args.serializer(),
+        ListSerializer(SpaceMemberAnswer.serializer()),
     )
 
     /** Joins, or asks the owner where they decide. */

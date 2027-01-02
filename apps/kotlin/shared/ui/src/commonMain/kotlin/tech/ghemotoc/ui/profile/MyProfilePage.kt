@@ -2,7 +2,7 @@
  * The Profile tab for a member: who they are, and their published stories (APPS-ME-1; board X30).
  * Who calls it: ProfileRoot.
  * What it calls next: MyProfileRepository.page(), and the routes Edit profile, Certificates
- * and Story.
+ * and Story, and FollowersWindow.
  */
 package tech.ghemotoc.ui.profile
 
@@ -16,6 +16,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
@@ -39,12 +43,14 @@ import tech.ghemotoc.ui.library.LibraryPageLoader
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.SettingsPage
+import tech.ghemotoc.ui.people.FollowersWindow
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appProfile__followerCount
 import tech.ghemotoc.ui.resources.appProfile__stories
 import tech.ghemotoc.ui.resources.appProfile__storyCount
 import tech.ghemotoc.ui.resources.certificates__my__title
 import tech.ghemotoc.ui.resources.common__nav__editProfile
+import tech.ghemotoc.ui.resources.people__followers__title
 import tech.ghemotoc.ui.resources.people__profile__noStoriesMine
 import tech.ghemotoc.ui.resources.people__profile__noStoriesTitle
 import tech.ghemotoc.ui.resources.people__profile__storyMeta
@@ -68,6 +74,8 @@ class ProfileViewModel(backend: GhemotocBackend) : ViewModel() {
 @Composable
 internal fun MyProfilePage(page: MyProfile) {
     val navigator = LocalAppNavigator.current
+    var showsFollowers by rememberSaveable { mutableStateOf(false) }
+    if (showsFollowers) FollowersWindow(onClose = { showsFollowers = false })
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         WhoIAm(page)
         Spacer(Modifier.height(GhemotocSpace.large))
@@ -78,6 +86,7 @@ internal fun MyProfilePage(page: MyProfile) {
             )
         }
         Spacer(Modifier.height(GhemotocSpace.huge))
+        SettingRow(stringResource(Res.string.people__followers__title), { showsFollowers = true })
         LastRow { SettingRow(stringResource(Res.string.certificates__my__title), { navigator.open(AppRoute.Certificates) }) }
         Spacer(Modifier.height(GhemotocSpace.wide))
         SectionTitle(stringResource(Res.string.appProfile__stories))

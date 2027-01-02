@@ -4537,6 +4537,21 @@ object SpaceListRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function space_member_list(). */
+object SpaceMemberListRpc {
+    /** The name to call it by. */
+    const val NAME = "space_member_list"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("slug") val slug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function space_moderators(). */
 object SpaceModeratorsRpc {
     /** The name to call it by. */
