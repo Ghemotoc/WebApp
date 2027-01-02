@@ -57087,7 +57087,8 @@ CREATE OR REPLACE FUNCTION "public"."name_has_listed_word"("name" "text") RETURN
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  with forms as (select public.name_matching_words(name) as words)
+  -- "materialized" keeps Postgres from working the words out again for every row of the list.
+  with forms as materialized (select public.name_matching_words(name) as words)
   select exists (
     select 1
     from public.username_word_lists as listed, forms
