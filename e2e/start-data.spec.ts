@@ -26,6 +26,7 @@ const startPages = [
   '/forums',
   '/prompts/earlier',
   '/help',
+  '/guides/start/beating-writers-block',
 ];
 
 /**
@@ -96,7 +97,10 @@ for (const path of startPages) {
     await page.goto(path, { waitUntil: 'networkidle' });
     await expect(page.locator('h1').first()).toBeVisible();
     const firstScreenReads = reads.filter(
-      (read) => path !== '/discover' || !belowTheFirstScreen.test(read),
+      (read) =>
+        (path !== '/discover' || !belowTheFirstScreen.test(read)) &&
+        // The story a guide points to shows further down the page (S1-E5-46).
+        !(path.startsWith('/guides/') && read.startsWith('rpc/get_story_page')),
     );
     expect(firstScreenReads).toEqual([]);
     await context.close();
