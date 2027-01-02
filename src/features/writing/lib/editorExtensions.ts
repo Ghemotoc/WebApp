@@ -24,6 +24,8 @@ import { ChapterFootnoteNode } from './chapterFootnoteNode';
 import { ChapterPictureNode } from './chapterPictureNode';
 import { playNodes } from './playNodes';
 import { PlayMode } from './playMode';
+import { ScriptMode } from './scriptMode';
+import { ScriptLineNode } from './scriptNodes';
 import { PoemMode } from './poemMode';
 
 /** What the shortcut extension needs from the screen: a way to open the link dialog. */
@@ -92,5 +94,8 @@ export function chapterEditorExtensions(options: ChapterShortcutOptions) {
     // The play's blocks and play mode (LAYOUTS-2): idle until the chapter is a play.
     ...playNodes,
     PlayMode,
+    // The film script's lines and script mode (S1-E3-25): idle until the chapter is a script.
+    ScriptLineNode,
+    ScriptMode,
   ];
 }

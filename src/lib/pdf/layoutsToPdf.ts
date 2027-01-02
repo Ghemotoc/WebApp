@@ -17,6 +17,7 @@ import type { Content, ContentText } from 'pdfmake/interfaces';
 import type { Heading, RootContent } from 'mdast';
 
 import { playBlockOf, poemLinesOf, type PoemLine } from '@/lib/chapter-layout-blocks';
+import { scriptPiecesOf, type ScriptKind, type ScriptPiece } from '@/lib/chapter-script-blocks';
 import type { WordChapterLayout } from '@/lib/word/wordTypes';
 import type { CastMember } from '@/schemas/playCast';
 
@@ -136,6 +137,37 @@ function playBlockToPdf(node: RootContent, previous: RootContent | undefined): C
   return [{ text, margin: [PLAY_NAME_COLUMN, 0, 0, PLAY_GAP] }];
 }
 
+/** Script margins in points from the text's edges, as the Word file has them. */
+const SCRIPT_MARGINS: Record<ScriptKind, [number, number]> = {
+  scene: [0, 0],
+  action: [0, 0],
+  character: [158, 0],
+  bracket: [115, 137],
+  dialogue: [72, 108],
+  transition: [0, 0],
+};
+
+/** The space over each kind of line: none where a speech follows its speaker. */
+const SCRIPT_SPACE_BEFORE: Record<ScriptKind, number> = {
+  scene: 24,
+  action: 12,
+  character: 12,
+  bracket: 0,
+  dialogue: 0,
+  transition: 12,
+};
+
+/** One line of a script as its block; names, scenes and transitions print in capitals. */
+function scriptLineToPdf({ kind, content }: ScriptPiece): Content {
+  const isCapitals = kind === 'scene' || kind === 'character' || kind === 'transition';
+  const [left, right] = SCRIPT_MARGINS[kind];
+  return {
+    text: inlineToPdf(content, { ...plainStyle, allCaps: isCapitals }),
+    alignment: kind === 'transition' ? 'right' : 'left',
+    margin: [left, SCRIPT_SPACE_BEFORE[kind], right, 0],
+  };
+}
+
 /**
  * A top-level piece of a play or a poem in the PDF.
  *
@@ -151,6 +183,7 @@ export function layoutBlockToPdf(
 ): Content[] | null {
   if (layout.layout === 'poem') return poemBlockToPdf(node, layout.poemAlignment === 'centre');
   if (layout.layout === 'play') return playBlockToPdf(node, previous);
+  if (layout.layout === 'script') return scriptPiecesOf(node)?.map(scriptLineToPdf) ?? null;
   return null;
 }
 

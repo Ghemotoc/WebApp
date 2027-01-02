@@ -22,6 +22,7 @@
  * (in the right margin from 1024 px since Robert, 24 Nov 2026, at the top right corner below that).
  * Poems (MUST-2): with isPoem, lib/poemStanzas.ts draws stanzas and lines, styled by `.tmc-poem`;
  * with isCentredPoem too (LAYOUTS-4), every line is centred and indents are left out.
+ * Film scripts (S1-E3-25): with isScript, lib/filmScript.ts classes the lines (`.tmc-script`).
  * Plays (LAYOUTS-3, board B16): with isPlay, lib/playScript.ts gives each speech its name column
  * and each stage direction its italics, styled by `.tmc-play` (the same styles as the editor's).
  * First screenful (the reader speed check, 25 Nov 2026; S1-E4-01's "readable within 2 seconds"):
@@ -65,6 +66,7 @@ import { isAllowedLink } from '@/lib/safe-links';
 import { firstScreenful } from '../lib/firstScreenful';
 import { numberBlocks } from '../lib/numberBlocks';
 import { numberFootnotes } from '../lib/numberFootnotes';
+import { filmScript } from '../lib/filmScript';
 import { playScript } from '../lib/playScript';
 import { poemStanzas } from '../lib/poemStanzas';
 import { languageAttributes } from '@/lib/text-direction';
@@ -146,6 +148,8 @@ export interface ChapterTextProps {
    * direction in italics (lib/playScript.ts).
    */
   isPlay?: boolean;
+  /** True for a film script (S1-E3-25): lib/filmScript.ts classes the lines. */
+  isScript?: boolean;
   className?: string;
   /** Each picture's state and address, by ID, from get_chapter() or my_picture_states(). */
   pictures?: Record<string, PictureView>;
@@ -323,14 +327,15 @@ const chapterComponents: Components = {
   ),
 };
 
-/** How the text is laid out: a poem (left or centred, LAYOUTS-4), a play or neither (prose). */
-type TextLayout = 'poem' | 'centredPoem' | 'play' | 'prose';
+/** How the text is laid out: a poem (left or centred, LAYOUTS-4), a play, a script or prose. */
+type TextLayout = 'poem' | 'centredPoem' | 'play' | 'script' | 'prose';
 
 /** The class each layout adds to the text (the `.tmc-poem` and `.tmc-play` styles). */
 const layoutClassName: Record<TextLayout, string> = {
   poem: 'tmc-poem',
   centredPoem: 'tmc-poem tmc-poem--centre',
   play: 'tmc-play',
+  script: 'tmc-script',
   prose: '',
 };
 
@@ -358,6 +363,7 @@ function useChapterPlugins(
       numberFootnotes,
     ];
     if (layout === 'play') return [...numbered, playScript];
+    if (layout === 'script') return [...numbered, filmScript];
     if (layout === 'prose') return numbered;
     const stanzaLabel = (number: number) => t('poem.stanza', { number });
     const isCentred = layout === 'centredPoem';
@@ -373,7 +379,8 @@ function useChapterPlugins(
  * @returns the element names SafeMarkdown keeps
  */
 function chapterElements(layout: TextLayout): string[] {
-  return layout === 'prose'
+  // A script's lines are paragraphs, headings and quotes, as in prose.
+  return layout === 'prose' || layout === 'script'
     ? [...safeMarkdownElements.chapter, 'h1']
     : [...safeMarkdownElements.chapter, 'h1', 'span'];
 }
@@ -381,14 +388,18 @@ function chapterElements(layout: TextLayout): string[] {
 /**
  * The layout from the switches; a poem wins if both are ever set.
  *
- * @param isPoem - true for a poem
- * @param isPlay - true for a play
- * @param isCentred - true for a centred poem (LAYOUTS-4)
+ * @param switches - isPoem, isPlay, isScript (S1-E3-25) and isCentred, a centred poem (LAYOUTS-4)
  * @returns the layout
  */
-function textLayoutOf(isPoem: boolean, isPlay: boolean, isCentred: boolean): TextLayout {
-  if (isPoem) return isCentred ? 'centredPoem' : 'poem';
-  return isPlay ? 'play' : 'prose';
+function textLayoutOf(switches: {
+  isPoem: boolean;
+  isPlay: boolean;
+  isScript: boolean;
+  isCentred: boolean;
+}): TextLayout {
+  if (switches.isPoem) return switches.isCentred ? 'centredPoem' : 'poem';
+  if (switches.isScript) return 'script';
+  return switches.isPlay ? 'play' : 'prose';
 }
 
 /**
@@ -462,7 +473,9 @@ function useChapterMedia(props: ChapterTextProps): ChapterMedia {
  */
 export function ChapterText(props: ChapterTextProps) {
   const { markdown, language, isPoem = false, isPlay = false, className = '', spot = null } = props;
-  const layout = textLayoutOf(isPoem, isPlay, props.isCentredPoem === true);
+  const isScript = props.isScript === true;
+  const isCentred = props.isCentredPoem === true;
+  const layout = textLayoutOf({ isPoem, isPlay, isScript, isCentred });
   const media = useChapterMedia(props);
   // The first screenful first, when the caller asks for it; then the whole text.
   const { drawnMarkdown, isPartial } = useDrawnMarkdown(markdown, props.firstDrawBlocks);

@@ -299,11 +299,13 @@
     <string name="editor__layout__options__poem">Poema</string>
     <string name="editor__layout__options__recipe">Receta</string>
     <string name="editor__layout__options__how_to">Guía práctica</string>
+    <string name="editor__layout__options__script">Script</string>
     <string name="editor__layout__hints__prose">Prosa: párrafos, como en una historia.</string>
     <string name="editor__layout__hints__play">Obra de teatro: actos y escenas, nombres de personajes, parlamentos y acotaciones.</string>
     <string name="editor__layout__hints__poem">Poema: Enter para un verso nuevo, dos veces para una estrofa nueva. Los espacios al principio se conservan.</string>
     <string name="editor__layout__hints__recipe">Receta: porciones, tiempos, ingredientes y pasos, cada uno en su recuadro. Los lectores pueden ajustar las cantidades.</string>
     <string name="editor__layout__hints__how_to">Guía práctica: materiales, herramientas, notas de seguridad y pasos.</string>
+    <string name="editor__layout__hints__script">Script: scenes, action, character names, dialogue and transitions.</string>
     <string name="editor__layout__failed">No se pudo cambiar el formato. Inténtalo de nuevo.</string>
     <string name="editor__saveWord__saved">Guardado</string>
     <string name="editor__saveWord__saving">Guardando…</string>
@@ -733,6 +735,31 @@
     <!-- %1 = row -->
     <string name="editor__layoutPicture__removeRow">Quitar imagen: %1$s</string>
     <string name="editor__titleLabel_poem">Título del poema</string>
+    <string name="editor__script__blocks__action">Action</string>
+    <string name="editor__script__blocks__character">Character</string>
+    <string name="editor__script__blocks__dialogue">Dialogue</string>
+    <string name="editor__script__blocks__scene">Scene</string>
+    <string name="editor__script__blocks__transition">Transition</string>
+    <string name="editor__script__count">Script</string>
+    <string name="editor__script__tags__action">Action · Enter starts a new action</string>
+    <string name="editor__script__tags__bracket">How it is said · Enter goes to the dialogue</string>
+    <string name="editor__script__tags__character">Character · Enter goes to the dialogue</string>
+    <string name="editor__script__tags__dialogue">Dialogue · Enter starts the next character</string>
+    <string name="editor__script__tags__scene">Scene · Enter goes to the action</string>
+    <string name="editor__script__tags__transition">Transition · Enter starts a new scene</string>
+    <string name="editor__script__toolbarLabel">Formatting, script layout</string>
+    <!-- %1 = count -->
+    <plurals name="editor__script__lines">
+        <item quantity="many">%1$s lines</item>
+        <item quantity="one">%1$s line</item>
+        <item quantity="other">%1$s lines</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="editor__script__scenes">
+        <item quantity="many">%1$s scenes</item>
+        <item quantity="one">%1$s scene</item>
+        <item quantity="other">%1$s scenes</item>
+    </plurals>
     <!-- %1 = count -->
     <plurals name="editor__wordCount">
         <item quantity="one">%1$s palabra</item>

@@ -162,3 +162,20 @@ describe('a poem in the Word file', () => {
     expect(paragraphWith(xml, 'One')).toContain('two');
   });
 });
+
+describe('a film script in the Word file', () => {
+  const markdown = '### INT. Kitchen\n\n**Mara**\n\n> You came back.\n\n## CUT TO:';
+
+  it('is Courier 12 with script margins and capitals on names and scenes', async () => {
+    const xml = await documentXml([
+      chapter(1, markdown, { layout: 'script', poemAlignment: 'left' }),
+    ]);
+    const name = paragraphWith(xml, 'Mara');
+    expect(name).toContain('Courier New');
+    expect(name).toContain('<w:sz w:val="24"/>');
+    expect(name).toContain('<w:caps/>');
+    expect(name).toContain('w:left="3168"');
+    expect(paragraphWith(xml, 'You came back.')).toContain('w:left="1440"');
+    expect(paragraphWith(xml, 'CUT TO:')).toContain('<w:jc w:val="right"/>');
+  });
+});

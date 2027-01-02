@@ -446,5 +446,8 @@
     "hiddenCount_few": "{{count}} missing parts hidden.",
     "hiddenCount_other": "{{count}} missing parts hidden.",
     "navigationPlace": "{{number}} of {{count}} in the library"
+  },
+  "script": {
+    "layout": "a film script"
   }
 }

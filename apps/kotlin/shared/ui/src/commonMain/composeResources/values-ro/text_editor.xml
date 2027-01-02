@@ -305,11 +305,13 @@
     <string name="editor__layout__options__poem">Poezie</string>
     <string name="editor__layout__options__recipe">Rețetă</string>
     <string name="editor__layout__options__how_to">Ghid</string>
+    <string name="editor__layout__options__script">Scenariu</string>
     <string name="editor__layout__hints__prose">Proză: paragrafe, ca într-o poveste.</string>
     <string name="editor__layout__hints__play">Teatru: acte și scene, numele personajelor, replici și indicații de scenă.</string>
     <string name="editor__layout__hints__poem">Poezie: Enter pentru vers nou, de două ori pentru strofă nouă. Spațiile de la început rămân.</string>
     <string name="editor__layout__hints__recipe">Rețetă: porții, timpi, ingrediente și pași, fiecare în căsuța lui. Cititorii pot ajusta cantitățile.</string>
     <string name="editor__layout__hints__how_to">Ghid: materiale, unelte, note de siguranță și pași.</string>
+    <string name="editor__layout__hints__script">Scenariu: scene, acțiune, nume de personaje, replici și tranziții.</string>
     <string name="editor__layout__failed">Nu am putut schimba așezarea. Încearcă din nou.</string>
     <string name="editor__saveWord__saved">Salvat</string>
     <string name="editor__saveWord__saving">Se salvează…</string>
@@ -720,6 +722,31 @@
     <string name="editor__howTo__missing__materials">Cel puțin un material</string>
     <string name="editor__howTo__missing__steps">Cel puțin un pas</string>
     <string name="editor__howTo__missing__safety_notes">Notele de siguranță</string>
+    <string name="editor__script__toolbarLabel">Formatare, aspect de scenariu</string>
+    <string name="editor__script__blocks__scene">Scenă</string>
+    <string name="editor__script__blocks__action">Acțiune</string>
+    <string name="editor__script__blocks__character">Personaj</string>
+    <string name="editor__script__blocks__dialogue">Replică</string>
+    <string name="editor__script__blocks__transition">Tranziție</string>
+    <string name="editor__script__tags__scene">Scenă · Enter trece la acțiune</string>
+    <string name="editor__script__tags__action">Acțiune · Enter începe o acțiune nouă</string>
+    <string name="editor__script__tags__character">Personaj · Enter trece la replică</string>
+    <string name="editor__script__tags__bracket">Cum se spune · Enter trece la replică</string>
+    <string name="editor__script__tags__dialogue">Replică · Enter trece la următorul personaj</string>
+    <string name="editor__script__tags__transition">Tranziție · Enter începe o scenă nouă</string>
+    <string name="editor__script__count">Scenariu</string>
+    <!-- %1 = count -->
+    <plurals name="editor__script__scenes">
+        <item quantity="one">%1$s scenă</item>
+        <item quantity="few">%1$s scene</item>
+        <item quantity="other">%1$s de scene</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="editor__script__lines">
+        <item quantity="one">%1$s replică</item>
+        <item quantity="few">%1$s replici</item>
+        <item quantity="other">%1$s de replici</item>
+    </plurals>
     <!-- %1 = count -->
     <plurals name="editor__wordCount">
         <item quantity="one">%1$s cuvânt</item>

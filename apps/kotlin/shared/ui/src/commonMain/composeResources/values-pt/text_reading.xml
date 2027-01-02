@@ -605,4 +605,5 @@
         <item quantity="many">%1$s de partes que faltam estão ocultas.</item>
         <item quantity="other">%1$s partes que faltam estão ocultas.</item>
     </plurals>
+    <string name="reading__script__layout">a film script</string>
 </resources>

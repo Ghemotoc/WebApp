@@ -14,7 +14,7 @@ import { MAXIMUM_SIDE_BY_SIDE_LAYOUTS, type ChapterLayoutState } from '../hooks/
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 /** The written layouts in the board's order: Prose, Poem, Play. */
-const barLayoutOrder: ChapterLayout[] = ['prose', 'poem', 'play'];
+const barLayoutOrder: ChapterLayout[] = ['prose', 'poem', 'play', 'script'];
 
 /**
  * The bar's layouts: the board's three, then any other the chapter is offered (Recipe on

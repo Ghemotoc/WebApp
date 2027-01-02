@@ -3179,7 +3179,7 @@ CREATE TABLE IF NOT EXISTS "public"."chapters" (
     CONSTRAINT "chapters_draft_version_positive" CHECK (("draft_version" >= 1)),
     CONSTRAINT "chapters_kind_known" CHECK (("kind" = ANY ("public"."chapter_kinds"()))),
     CONSTRAINT "chapters_layout_fields_are_objects" CHECK (((("draft_layout_fields" IS NULL) OR ("jsonb_typeof"("draft_layout_fields") = 'object'::"text")) AND (("published_layout_fields" IS NULL) OR ("jsonb_typeof"("published_layout_fields") = 'object'::"text")))),
-    CONSTRAINT "chapters_layout_known" CHECK (("layout" = ANY (ARRAY['prose'::"text", 'play'::"text", 'poem'::"text", 'recipe'::"text", 'how_to'::"text"]))),
+    CONSTRAINT "chapters_layout_known" CHECK (("layout" = ANY (ARRAY['prose'::"text", 'play'::"text", 'script'::"text", 'poem'::"text", 'recipe'::"text", 'how_to'::"text"]))),
     CONSTRAINT "chapters_poem_alignment_known" CHECK (("poem_alignment" = ANY (ARRAY['left'::"text", 'centre'::"text"]))),
     CONSTRAINT "chapters_position_positive" CHECK (("position" >= 1)),
     CONSTRAINT "chapters_published_has_copy" CHECK ((("status" <> 'published'::"public"."chapter_status") OR ("published_body" IS NOT NULL))),
@@ -25599,19 +25599,34 @@ CREATE OR REPLACE FUNCTION "public"."chapters_start_layout"() RETURNS "trigger"
     AS $$
 declare
   form text;
+  is_screenplay boolean;
 begin
   -- Step 1: a chapter made as a poem (MUST-2's column) or with a layout given keeps it.
   if new.is_poem then
     new.layout := 'poem';
   elsif new.layout = 'prose' then
-    -- Step 2: otherwise the story's form decides (the fixed keys of S1-E3-01 and FORMS-1).
-    select categories.slug into form
+    -- Step 2: otherwise the story decides: its form (S1-E3-01, FORMS-1) and its genres.
+    select categories.slug, 'screenplays' = any (stories.genre_slugs)
+    into form, is_screenplay
     from public.stories
     join public.categories on categories.id = stories.category_id
     where stories.id = new.story_id;
-    new.layout := case form when 'poetry' then 'poem' when 'plays' then 'play' else 'prose' end;
+    -- Step 3: a story that already writes plays goes on writing plays, whatever its genre.
+    if is_screenplay and exists (
+      select 1 from public.chapters
+      where chapters.story_id = new.story_id and chapters.layout = 'play'
+        and chapters.deleted_at is null
+    ) then
+      is_screenplay := false;
+    end if;
+    new.layout := case
+      when form = 'poetry' then 'poem'
+      when is_screenplay then 'script'
+      when form = 'plays' then 'play'
+      else 'prose'
+    end;
   end if;
-  -- Step 3: the old column follows.
+  -- Step 4: the old column follows.
   new.is_poem := new.layout = 'poem';
   return new;
 end;
@@ -25621,7 +25636,7 @@ $$;
 ALTER FUNCTION "public"."chapters_start_layout"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."chapters_start_layout"() IS 'Trigger: a new chapter''s layout comes from the story''s form, Poetry a poem and Plays a play (LAYOUTS-1).';
+COMMENT ON FUNCTION "public"."chapters_start_layout"() IS 'Trigger: a new chapter''s layout comes from the story: Poetry a poem, the Screenplays genre a script, Plays a play (LAYOUTS-1, S1-E3-25).';
 
 
 
@@ -75301,11 +75316,11 @@ declare
   caller_id uuid := (select auth.uid());
   chapter public.chapters;
 begin
-  -- Step 1: a signed-in writer, and one of the five layouts.
+  -- Step 1: a signed-in writer, and one of the six layouts.
   if caller_id is null then
     raise exception 'Sign in to change a chapter.' using errcode = 'insufficient_privilege';
   end if;
-  if chapter_layout is null or chapter_layout not in ('prose', 'play', 'poem', 'recipe', 'how_to') then
+  if chapter_layout is null or chapter_layout not in ('prose', 'play', 'script', 'poem', 'recipe', 'how_to') then
     return 'unknown_layout';
   end if;
   -- Step 2: only their own live chapter.
@@ -75330,7 +75345,7 @@ $$;
 ALTER FUNCTION "public"."set_chapter_layout"("chapter_code" "text", "chapter_layout" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."set_chapter_layout"("chapter_code" "text", "chapter_layout" "text") IS 'Changes the caller''s own chapter''s layout: prose, play or poem; recipe or how_to on Non-fiction stories while recipe_templates is on (LAYOUTS-1, COOK-1).';
+COMMENT ON FUNCTION "public"."set_chapter_layout"("chapter_code" "text", "chapter_layout" "text") IS 'Changes the caller''s own chapter''s layout: prose, play, script or poem; recipe or how_to on Non-fiction stories while recipe_templates is on (LAYOUTS-1, COOK-1, S1-E3-25).';
 
 
 

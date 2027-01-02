@@ -124,6 +124,7 @@ export function SharedChapterReading(props: SharedChapterReadingProps) {
                 isCentredPoem={copy.isCentredPoem}
                 hasLineNumbers={copy.hasLineNumbers}
                 isPlay={copy.layout === 'play'}
+                isScript={copy.layout === 'script'}
                 className="tmc-chapter-text--reader"
               />
             </div>

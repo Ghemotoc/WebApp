@@ -17,6 +17,8 @@
  *   page where they fit, with a blank line's gap after the stanza;
  * - a centred poem centres every line and leaves the indents out (board D15);
  * - a poem title (heading 3) is a Heading 3, centred in a centred poem.
+ * A film script (S1-E3-25) is Courier 12 with script margins: names, scenes and transitions in
+ * capitals, dialogue and "how it is said" indented, transitions at the right.
  * The words keep their bold, italic, links and footnotes through inlineToWord().
  * Who calls it: chapterTextToWord() and storyToWord(). What it calls: chapter-layout-blocks.ts
  * (which reads the pieces from the Markdown), inlineToWord() and the docx library.
@@ -25,6 +27,7 @@ import { AlignmentType, HeadingLevel, Paragraph, Tab, TabStopType, TextRun } fro
 import type { Heading, RootContent } from 'mdast';
 
 import { playBlockOf, poemLinesOf, type PoemLine } from '@/lib/chapter-layout-blocks';
+import { scriptPiecesOf, type ScriptKind, type ScriptPiece } from '@/lib/chapter-script-blocks';
 import type { CastMember } from '@/schemas/playCast';
 
 import { inlineToWord, plainStyle, textRun } from './inlineToWord';
@@ -154,6 +157,42 @@ function playBlockToWord(node: RootContent, previous: RootContent | undefined): 
   return [new Paragraph({ indent: { left: PLAY_NAME_COLUMN }, spacing, children: words })];
 }
 
+/** A script's Courier 12 (half-points). */
+const SCRIPT_FONT = { font: 'Courier New', size: 24 };
+
+/** Script margins in twentieths of a point from the text's edges (a screenplay's usual places). */
+const SCRIPT_INDENTS: Record<ScriptKind, { left: number; right: number }> = {
+  scene: { left: 0, right: 0 },
+  action: { left: 0, right: 0 },
+  character: { left: 3168, right: 0 },
+  bracket: { left: 2304, right: 2736 },
+  dialogue: { left: 1440, right: 2160 },
+  transition: { left: 0, right: 0 },
+};
+
+/** The space over each kind of line: none where a speech follows its speaker. */
+const SCRIPT_SPACE_BEFORE: Record<ScriptKind, number> = {
+  scene: 480,
+  action: 240,
+  character: 240,
+  bracket: 0,
+  dialogue: 0,
+  transition: 240,
+};
+
+/** One line of a script as its paragraph; names, scenes and transitions print in capitals. */
+function scriptLineParagraph({ kind, content }: ScriptPiece): Paragraph {
+  const isCapitals = kind === 'scene' || kind === 'character' || kind === 'transition';
+  const runs = inlineToWord(content, { ...plainStyle, ...SCRIPT_FONT, allCaps: isCapitals });
+  return new Paragraph({
+    indent: SCRIPT_INDENTS[kind],
+    alignment: kind === 'transition' ? AlignmentType.RIGHT : undefined,
+    spacing: { before: SCRIPT_SPACE_BEFORE[kind], after: 0 },
+    keepNext: kind === 'character' || kind === 'bracket' || kind === 'scene',
+    children: runs,
+  });
+}
+
 /**
  * A top-level piece of a play or a poem in Word.
  *
@@ -169,6 +208,7 @@ export function layoutBlockToWord(
 ): Paragraph[] | null {
   if (layout.layout === 'poem') return poemBlockToWord(node, layout.poemAlignment === 'centre');
   if (layout.layout === 'play') return playBlockToWord(node, previous);
+  if (layout.layout === 'script') return scriptPiecesOf(node)?.map(scriptLineParagraph) ?? null;
   return null;
 }
 

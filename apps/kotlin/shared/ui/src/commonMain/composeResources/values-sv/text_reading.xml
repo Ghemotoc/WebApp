@@ -573,4 +573,5 @@
         <item quantity="few">%1$s delar som saknas är dolda.</item>
         <item quantity="other">%1$s delar som saknas är dolda.</item>
     </plurals>
+    <string name="reading__script__layout">a film script</string>
 </resources>

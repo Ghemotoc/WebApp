@@ -8,7 +8,8 @@
  * on phones the toolbar's pressed button says the same.
  * The words are also said once to screen readers each time the block's kind changes (a polite
  * live region), since the pill itself is only drawn.
- * Who uses it: EditorPaper. What it calls: the editor's view to place it.
+ * A film script uses the same tag (S1-E3-25), with its own words.
+ * Who uses it: EditorPaper (which picks the words). What it calls: the editor's view to place it.
  */
 import type { Editor } from '@tiptap/react';
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
@@ -16,12 +17,14 @@ import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import type { PlayCaret } from '../hooks/usePlayCaret';
 import { useIsWideEditor } from '../hooks/useIsWideEditor';
 import { PLAY_SPEECH_NODE } from '../lib/playNodes';
-import { useEditorTranslation } from '../registerEditorTranslations';
 
 /** What the tag needs. */
 export interface PlayBlockTagProps {
   editor: Editor;
-  caret: PlayCaret;
+  /** Where the caret's block starts, and its kind (null hides the tag). */
+  caret: Pick<PlayCaret, 'blockPosition'> & { kind: string | null };
+  /** The tag's words, or '' to show none. */
+  words: string;
   /** The paper's text area, which the tag is placed in. */
   containerRef: RefObject<HTMLDivElement | null>;
 }
@@ -43,13 +46,10 @@ function blockElement(editor: Editor, blockPosition: number): HTMLElement | null
  *
  * @returns the pill beside the block, or only the live region when there is no block
  */
-export function PlayBlockTag({ editor, caret, containerRef }: PlayBlockTagProps) {
-  const { t } = useEditorTranslation();
+export function PlayBlockTag({ editor, caret, words, containerRef }: PlayBlockTagProps) {
   const isWide = useIsWideEditor();
   const tagRef = useRef<HTMLSpanElement>(null);
   const [top, setTop] = useState<number | null>(null);
-  const words = caret.kind === null ? '' : t(`play.tags.${caret.kind}`);
-
   useLayoutEffect(() => {
     // Step 1: the block's top, in the text area's coordinates.
     const element = caret.blockPosition < 0 ? null : blockElement(editor, caret.blockPosition);

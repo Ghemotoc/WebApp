@@ -1,4 +1,28 @@
 {
   "_about": "Texts that are in English only for now (S1-E19-04). One \"file:key\" per line, for example \"writing:adult.note\"; a plural lists each English form. Other languages show the English words until the translation arrives; then take the line off. Emails and texts about law, age, parents, ratings, reports, safety and choices about data are refused here: they go out in every language together (scripts/texts-in-every-language.ts).",
-  "keys": ["writing:adultInApps.line"]
+  "keys": [
+    "editor:layout.hints.script",
+    "editor:layout.options.script",
+    "editor:script.blocks.action",
+    "editor:script.blocks.character",
+    "editor:script.blocks.dialogue",
+    "editor:script.blocks.scene",
+    "editor:script.blocks.transition",
+    "editor:script.count",
+    "editor:script.lines_few",
+    "editor:script.lines_one",
+    "editor:script.lines_other",
+    "editor:script.scenes_few",
+    "editor:script.scenes_one",
+    "editor:script.scenes_other",
+    "editor:script.tags.action",
+    "editor:script.tags.bracket",
+    "editor:script.tags.character",
+    "editor:script.tags.dialogue",
+    "editor:script.tags.scene",
+    "editor:script.tags.transition",
+    "editor:script.toolbarLabel",
+    "reading:script.layout",
+    "writing:adultInApps.line"
+  ]
 }

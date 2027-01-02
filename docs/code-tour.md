@@ -3055,6 +3055,13 @@ The liquid glass Library board draws "Your lists": lists of stories a reader mak
 - What a play or poem is stored as (shared with the classics loader): the chapter's Markdown subset, one block per paragraph. Play: `## Act`, `### Scene`, a speech `**NAME:** words` (inline directions in italics), a stage direction a whole italic paragraph. Poem: one paragraph a stanza, lines joined by hard breaks, an indent 4 non-breaking spaces a step (up to 4), a poem's title `### Title`. The play editor and reader came in LAYOUTS-2 and 3, the poem's in LAYOUTS-4.
 - Tests: `supabase/tests/database/423-chapter-layouts.test.sql`, `e2e/chapter-layouts.spec.ts`, `e2e/poem-mode.spec.ts`, `e2e/poem-layout.spec.ts`.
 
+## Film scripts (S1-E3-25)
+
+- What it adds: the layout `script`, with six kinds of line (scene, action, character, how it is said, dialogue, transition). A new chapter of a story in the Screenplays genre starts in it (trigger `chapters_start_layout`); a story that already writes plays stays a play.
+- How it is stored: ordinary Markdown (`src/lib/chapter-script-blocks.ts` says how each kind is written), so switching layouts keeps every word. Names and scenes show in capitals; the text keeps them as typed.
+- Where it lives: `src/features/writing/lib/scriptNodes.ts` (the editor block), `lib/scriptDocument.ts` (Markdown ↔ lines), `lib/scriptMode.ts` (Enter, Tab, typing and paste), `hooks/useScriptCaret.ts`, `src/features/reading/lib/filmScript.ts` (the reader's page), the `.tmc-script` styles in `src/styles/index.css`, and `src/lib/word` and `src/lib/pdf` (the Word file is Courier 12 with script margins). The apps show the words as plain text and send editing to the website.
+- Tests: `supabase/tests/database/775-film-script-layout.test.sql`, `scriptDocument.test.ts`, `filmScript.test.ts` and the Word and PDF layout tests.
+
 ## Recipe and how-to chapters (COOK-1; plan "Cookbooks and how-to guides", boards K01 to K08)
 
 - What it adds: two more chapter layouts, `recipe` and `how_to`, for Non-fiction stories only and only while the `recipe_templates` flag is on (`set_chapter_layout()` answers `not_allowed` otherwise). The words of the chapter stay in `draft_body` and `published_body` like any chapter; the structured parts (servings, times, ingredients with amounts, steps with timers, tips, allergens and diet (vegetarian, vegan, gluten free) for a recipe; difficulty, times, what it makes, materials, tools, safety notes (required once the writer ticks sharp or power tools, heat or chemicals) and steps with a check for a how-to) live in `chapters.draft_layout_fields` and `chapters.published_layout_fields` (JSON objects).

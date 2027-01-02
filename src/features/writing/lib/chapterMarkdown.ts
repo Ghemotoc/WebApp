@@ -31,6 +31,7 @@ import { isAllowedLink } from '@/lib/safe-links';
 
 import { repairOldMarks, writeStyledWords, type StyledWords } from './chapterMarks';
 import { playBlockToParagraph } from './playDocument';
+import { scriptLineToBlock } from './scriptDocument';
 
 /** A mark on a run of text: bold, italic or a link. */
 export interface EditorMark {
@@ -363,13 +364,15 @@ function blockToMarkdown(node: EditorNode): string | null {
 
 /**
  * A picture or a card back to Markdown (S1-E3-09, S1-E3-10), or a play's speech or direction,
- * which is stored as a paragraph (LAYOUTS-2, playDocument.ts).
+ * which is stored as a paragraph (LAYOUTS-2, playDocument.ts), or a script's line (S1-E3-25).
  *
  * @returns the Markdown, or null for any other node
  */
 function mediaToMarkdown(node: EditorNode): string | null {
   if (node.type === 'chapterPicture') return pictureToMarkdown(node);
   if (node.type === 'chapterEmbed') return embedToMarkdown(node);
+  // A script's line is a heading, a quote or a paragraph (S1-E3-25, scriptDocument.ts).
+  if (node.type === 'scriptLine') return blockToMarkdown(scriptLineToBlock(node));
   if (node.type === 'playSpeech' || node.type === 'playDirection') {
     return inlineToMarkdown(playBlockToParagraph(node).content);
   }

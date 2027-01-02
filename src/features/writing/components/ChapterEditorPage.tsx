@@ -68,6 +68,7 @@ import { usePlayCast } from '../hooks/usePlayCast';
 import { usePoemAlignment } from '../hooks/usePoemAlignment';
 import { usePoemSettings } from '../hooks/usePoemSettings';
 import { usePlayCaret } from '../hooks/usePlayCaret';
+import { useScriptCaret } from '../hooks/useScriptCaret';
 import { useRememberedCaret } from '../hooks/useRememberedCaret';
 import { useShareFirst } from '../hooks/useShareFirst';
 import { useFieldLayouts } from '../hooks/useFieldLayouts';
@@ -179,13 +180,14 @@ function usePoemBox(chapter: MyChapter) {
 
 /**
  * The helpers around the chapter text: the remembered caret (design books item 17), the
- * footnotes (BOOKS-D05b, board D13), a play's cast and caret (LAYOUTS-2, board D14) and a poem's
+ * footnotes (BOOKS-D05b, board D13), a play's cast and caret (LAYOUTS-2, board D14), a script's
+ * caret (S1-E3-25) and a poem's
  * "This poem" box (board D15).
  *
  * @param chapter - the chapter being edited
  * @param editor - the TipTap editor (null until it starts)
  * @param layout - the chapter's Layout, so the play caret runs only in a play
- * @returns footnotes, playCast, playCaret and poemBox
+ * @returns footnotes, playCast, playCaret, scriptCaret and poemBox
  */
 function useTextHelpers(
   chapter: MyChapter,
@@ -198,9 +200,10 @@ function useTextHelpers(
   // The Characters panel and the suggested names.
   const playCast = usePlayCast(chapter.story.slug, editor);
   const playCaret = usePlayCaret(editor, layout === 'play');
+  const scriptCaret = useScriptCaret(editor, layout === 'script');
   // Alignment, line numbers for readers and own rating.
   const poemBox = usePoemBox(chapter);
-  return { footnotes, playCast, playCaret, ...poemBox };
+  return { footnotes, playCast, playCaret, scriptCaret, ...poemBox };
 }
 
 /**
@@ -517,6 +520,8 @@ function PaperToolbar(props: {
       onOpenHistory={props.onOpenHistory}
       isPlay={loaded.layout.layout === 'play'}
       playKind={loaded.playCaret.kind}
+      isScript={loaded.layout.layout === 'script'}
+      scriptKind={loaded.scriptCaret.kind}
       timerButton={<TimerButton focusText={() => focusTextOf(loaded)} />}
       poemAlignment={loaded.layout.layout === 'poem' ? loaded.poemAlignment : null}
       nameBar={
@@ -538,6 +543,11 @@ function BoxesToolbar(props: { onOpenHistory: () => void; focusText: () => void 
       <TimerButton isAlone focusText={props.focusText} />
     </div>
   );
+}
+
+/** The carets of a play and of a script, for the paper's tags and counts. */
+function caretsOf({ playCaret, scriptCaret }: ReturnType<typeof useLoadedEditor>) {
+  return { playCaret, scriptCaret };
 }
 
 /** The middle column: what needs the writer, the paper with its bar, and the lines under it. */
@@ -592,7 +602,7 @@ function PaperColumn(props: {
         timerRow={<TimerRow focusText={focusText} />}
         hasChoices={!isWide}
         footnotes={loaded.footnotes}
-        playCaret={loaded.playCaret}
+        {...caretsOf(loaded)}
         language={props.language}
       />
       {/* Words against the chapter's target and the long-chapter warning (S1-E17-23, S1-E17-26). */}
@@ -700,6 +710,7 @@ function EditorSheets(props: {
         isCentredPoem={loaded.poemAlignment.alignment === 'centre'}
         hasLineNumbers={loaded.poemSettings.showLineNumbers}
         isPlay={loaded.layout.layout === 'play'}
+        isScript={loaded.layout.layout === 'script'}
         language={props.language}
         onClose={() => panels.setPreviewOpen(false)}
       />

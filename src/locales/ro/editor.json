@@ -329,14 +329,16 @@
       "play": "Teatru",
       "poem": "Poezie",
       "recipe": "Rețetă",
-      "how_to": "Ghid"
+      "how_to": "Ghid",
+      "script": "Scenariu"
     },
     "hints": {
       "prose": "Proză: paragrafe, ca într-o poveste.",
       "play": "Teatru: acte și scene, numele personajelor, replici și indicații de scenă.",
       "poem": "Poezie: Enter pentru vers nou, de două ori pentru strofă nouă. Spațiile de la început rămân.",
       "recipe": "Rețetă: porții, timpi, ingrediente și pași, fiecare în căsuța lui. Cititorii pot ajusta cantitățile.",
-      "how_to": "Ghid: materiale, unelte, note de siguranță și pași."
+      "how_to": "Ghid: materiale, unelte, note de siguranță și pași.",
+      "script": "Scenariu: scene, acțiune, nume de personaje, replici și tranziții."
     },
     "failed": "Nu am putut schimba așezarea. Încearcă din nou."
   },
@@ -757,5 +759,30 @@
       "steps": "Cel puțin un pas",
       "safety_notes": "Notele de siguranță"
     }
+  },
+  "script": {
+    "toolbarLabel": "Formatare, aspect de scenariu",
+    "blocks": {
+      "scene": "Scenă",
+      "action": "Acțiune",
+      "character": "Personaj",
+      "dialogue": "Replică",
+      "transition": "Tranziție"
+    },
+    "tags": {
+      "scene": "Scenă · Enter trece la acțiune",
+      "action": "Acțiune · Enter începe o acțiune nouă",
+      "character": "Personaj · Enter trece la replică",
+      "bracket": "Cum se spune · Enter trece la replică",
+      "dialogue": "Replică · Enter trece la următorul personaj",
+      "transition": "Tranziție · Enter începe o scenă nouă"
+    },
+    "count": "Scenariu",
+    "scenes_one": "{{count}} scenă",
+    "scenes_few": "{{count}} scene",
+    "scenes_other": "{{count}} de scene",
+    "lines_one": "{{count}} replică",
+    "lines_few": "{{count}} replici",
+    "lines_other": "{{count}} de replici"
   }
 }

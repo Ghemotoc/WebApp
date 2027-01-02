@@ -2777,6 +2777,106 @@ html:has(.tmc-chapter-bar) {
   }
 }
 
+/* The film script layout (S1-E3-25): six kinds of line, indents as parts of the text's width and
+   turned round for right-to-left text (logical properties). The words keep the case the writer
+   typed; the capitals come from here. The reader keeps the reader's own font, size and spacing
+   (inherit); the editor sets the 20/32 story type. */
+.tmc-chapter-text.tmc-script .tmc-script-line {
+  margin-block: 0;
+  padding-inline: 0;
+}
+.tmc-chapter-text--editor.tmc-script .ProseMirror > * + *,
+.tmc-chapter-text--reader.tmc-script > * + * {
+  margin-top: 16px;
+}
+.tmc-chapter-text--editor.tmc-script .ProseMirror {
+  font-size: 20px;
+  line-height: 32px;
+}
+.tmc-script .tmc-script-scene,
+.tmc-script .tmc-script-character,
+.tmc-script .tmc-script-transition {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: start;
+  color: var(--color-ink-heading);
+}
+.tmc-script .tmc-script-transition {
+  font-size: 13px;
+  text-align: end;
+}
+.tmc-chapter-text.tmc-script .tmc-script-character {
+  padding-inline-start: 33%;
+}
+.tmc-chapter-text.tmc-script .tmc-script-dialogue {
+  padding-inline: 17% 22%;
+}
+.tmc-chapter-text.tmc-script .tmc-script-bracket {
+  padding-inline: 25%;
+  font-size: 0.9em;
+  color: var(--meta);
+}
+/* A speech is a quote in the text: no quote look, and the lines of one speech sit together. */
+.tmc-chapter-text.tmc-script blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-style: normal;
+  color: inherit;
+}
+/* 32 over a scene and 12 under it; the speech follows its speaker with no gap. */
+.tmc-chapter-text--reader.tmc-script > * + .tmc-script-scene,
+.tmc-chapter-text--editor.tmc-script .ProseMirror > * + .tmc-script-scene {
+  margin-top: 32px;
+}
+.tmc-chapter-text--reader.tmc-script > .tmc-script-scene + *,
+.tmc-chapter-text--editor.tmc-script .ProseMirror > .tmc-script-scene + * {
+  margin-top: 12px;
+}
+.tmc-chapter-text--reader.tmc-script > .tmc-script-character + .tmc-script-speech,
+.tmc-chapter-text--reader.tmc-script > .tmc-script-speech + .tmc-script-speech,
+.tmc-chapter-text--editor.tmc-script .ProseMirror > .tmc-script-character + .tmc-script-bracket,
+.tmc-chapter-text--editor.tmc-script .ProseMirror > .tmc-script-character + .tmc-script-dialogue,
+.tmc-chapter-text--editor.tmc-script .ProseMirror > .tmc-script-bracket + .tmc-script-dialogue,
+.tmc-chapter-text--editor.tmc-script .ProseMirror > .tmc-script-dialogue + .tmc-script-bracket {
+  margin-top: 0;
+}
+@media (min-width: 1024px) {
+  .tmc-script .tmc-script-current::before {
+    content: '';
+    float: inline-end;
+    width: var(--play-tag-width, 0);
+    height: 1lh;
+  }
+}
+/* Phones: fixed indents of 32, 64 and 96 px, and the smaller type. */
+@media (max-width: 599px) {
+  .tmc-chapter-text--editor.tmc-script .ProseMirror {
+    font-size: 17px;
+    line-height: 27px;
+  }
+  .tmc-script .tmc-script-scene,
+  .tmc-script .tmc-script-character,
+  .tmc-script .tmc-script-transition {
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .tmc-chapter-text.tmc-script .tmc-script-dialogue {
+    padding-inline: 32px 0;
+  }
+  .tmc-chapter-text.tmc-script .tmc-script-bracket {
+    padding-inline: 64px 0;
+    font-size: 16px;
+  }
+  .tmc-chapter-text.tmc-script .tmc-script-character {
+    padding-inline-start: 96px;
+  }
+}
+
 /* A play in the reader (LAYOUTS-3; board B16-ReaderPlay, the kit's .play, NEWLOOK-5b): the
    editor's names column and directions (lib/playScript.ts gives the reader's text the same
    classes), with the lines at the reader's own text size and spacing (Aa) instead of the editor's

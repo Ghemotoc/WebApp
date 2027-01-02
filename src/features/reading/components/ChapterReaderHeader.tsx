@@ -83,6 +83,8 @@ function placeLineText(chapter: ReaderChapter, t: TFunction<'reading'>, unit: Ch
   const place = chapterPlaceText(t, chapter, unit);
   if (isStoryEnd(chapter)) return `${place} · ${t('reader.theLastChapter', unitContext(unit))}`;
   if (chapter.layout === 'play') return `${place} · ${t('play.layout')}`;
+  // S1-E3-25: a film script says so the same way.
+  if (chapter.layout === 'script') return `${place} · ${t('script.layout')}`;
   // In a Poetry story the place already says "Poem 3", so " · a poem" would say it twice.
   if (chapter.layout === 'poem' && unit !== 'poem') return `${place} · ${t('poem.layout')}`;
   return place;

@@ -68,11 +68,16 @@ export interface MyChapter {
  * chapters_layout_known). Recipe and How-to are offered only in Non-fiction stories while the
  * recipe_templates flag is on (offeredLayouts()).
  */
-export const chapterLayouts = ['prose', 'play', 'poem', 'recipe', 'how_to'] as const;
+export const chapterLayouts = ['prose', 'play', 'script', 'poem', 'recipe', 'how_to'] as const;
 export type ChapterLayout = (typeof chapterLayouts)[number];
 
 /** The layouts every story offers (LAYOUTS-1). */
-export const writtenLayouts = ['prose', 'play', 'poem'] as const satisfies readonly ChapterLayout[];
+export const writtenLayouts = [
+  'prose',
+  'play',
+  'script',
+  'poem',
+] as const satisfies readonly ChapterLayout[];
 
 /** The category slug of Non-fiction, the one category whose stories may hold recipes (COOK-1). */
 export const NONFICTION_CATEGORY_SLUG = 'nonfiction_essays';

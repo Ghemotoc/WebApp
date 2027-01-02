@@ -446,5 +446,8 @@
     "hiddenCount_few": "{{count}} părți lipsă ascunse.",
     "hiddenCount_other": "{{count}} de părți lipsă ascunse.",
     "navigationPlace": "{{number}} din {{count}} în bibliotecă"
+  },
+  "script": {
+    "layout": "un scenariu de film"
   }
 }

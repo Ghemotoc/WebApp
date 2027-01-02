@@ -329,14 +329,16 @@
       "play": "Play",
       "poem": "Poem",
       "recipe": "Recipe",
-      "how_to": "How-to"
+      "how_to": "How-to",
+      "script": "Script"
     },
     "hints": {
       "prose": "Prose: paragraphs, as in a story.",
       "play": "Play: acts and scenes, character names, lines and stage directions.",
       "poem": "Poem: Enter for a new line, twice for a new stanza. Leading spaces stay as written.",
       "recipe": "Recipe: serves, times, ingredients and steps, each in its own box. Readers can scale the amounts.",
-      "how_to": "How-to: materials, tools, safety notes and steps."
+      "how_to": "How-to: materials, tools, safety notes and steps.",
+      "script": "Script: scenes, action, character names, dialogue and transitions."
     },
     "failed": "Couldn’t change the layout. Try again."
   },
@@ -757,5 +759,30 @@
       "steps": "At least one step",
       "safety_notes": "Safety notes"
     }
+  },
+  "script": {
+    "toolbarLabel": "Formatting, script layout",
+    "blocks": {
+      "scene": "Scene",
+      "action": "Action",
+      "character": "Character",
+      "dialogue": "Dialogue",
+      "transition": "Transition"
+    },
+    "tags": {
+      "scene": "Scene · Enter goes to the action",
+      "action": "Action · Enter starts a new action",
+      "character": "Character · Enter goes to the dialogue",
+      "bracket": "How it is said · Enter goes to the dialogue",
+      "dialogue": "Dialogue · Enter starts the next character",
+      "transition": "Transition · Enter starts a new scene"
+    },
+    "count": "Script",
+    "scenes_one": "{{count}} scene",
+    "scenes_few": "{{count}} scenes",
+    "scenes_other": "{{count}} scenes",
+    "lines_one": "{{count}} line",
+    "lines_few": "{{count}} lines",
+    "lines_other": "{{count}} lines"
   }
 }
