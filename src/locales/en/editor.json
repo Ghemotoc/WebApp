@@ -329,14 +329,16 @@
       "play": "Play",
       "poem": "Poem",
       "recipe": "Recipe",
-      "how_to": "How-to"
+      "how_to": "How-to",
+      "script": "Script"
     },
     "hints": {
       "prose": "Prose: paragraphs, as in a story.",
       "play": "Play: acts and scenes, character names, lines and stage directions.",
       "poem": "Poem: Enter for a new line, twice for a new stanza. Leading spaces stay as written.",
       "recipe": "Recipe: serves, times, ingredients and steps, each in its own box. Readers can scale the amounts.",
-      "how_to": "How-to: materials, tools, safety notes and steps."
+      "how_to": "How-to: materials, tools, safety notes and steps.",
+      "script": "Script: scenes, action, character names, dialogue and transitions."
     },
     "failed": "Couldn’t change the layout. Try again."
   },
@@ -393,18 +395,24 @@
       "act": "Act or scene",
       "name": "Character",
       "line": "Line",
-      "direction": "Direction"
+      "direction": "Direction",
+      "sound": "Sound",
+      "music": "Music"
     },
     "blocksShort": {
       "act": "Scene",
       "name": "Name",
       "line": "Line",
-      "direction": "Direction"
+      "direction": "Direction",
+      "sound": "Sound",
+      "music": "Music"
     },
     "tags": {
       "name": "Character · Enter goes to the line",
       "line": "Line · Enter starts the next name",
       "direction": "Direction · Enter starts the next name",
+      "sound": "Sound · Enter starts the next name",
+      "music": "Music · Enter starts the next name",
       "act": "Act · Enter starts the next name",
       "scene": "Scene · Enter starts the next name",
       "text": "Text · Tab makes it a line"
@@ -446,6 +454,8 @@
         "tab": "change the block type",
         "bracket": "at the start: a stage direction",
         "name": "typed or pasted, becomes a line",
+        "sound": "typed or pasted, becomes a sound",
+        "music": "typed or pasted, becomes music",
         "escape": "then Tab: leave the text"
       },
       "keyNames": {
@@ -453,6 +463,8 @@
         "tab": "Tab",
         "bracket": "(",
         "name": "NAME:",
+        "sound": "SOUND:",
+        "music": "MUSIC:",
         "escape": "Esc"
       }
     },
@@ -468,6 +480,11 @@
   },
   "poem": {
     "toolbarLabel": "Formatting, poem layout",
+    "parts": {
+      "verse": "Verse",
+      "chorus": "Chorus",
+      "bridge": "Bridge"
+    },
     "panelTitle": "This poem",
     "alignment": "Alignment",
     "alignments": {
@@ -497,6 +514,7 @@
       "enterTwice": "new stanza",
       "tab": "indent the line, up to 4 steps",
       "shiftEnter": "never needed: every Enter is a line",
+      "part": "typed or pasted, names the part",
       "escape": "then Tab: leave the text"
     },
     "keyNames": {
@@ -504,6 +522,7 @@
       "enterTwice": "Enter twice",
       "tab": "Tab",
       "shiftEnter": "Shift+Enter",
+      "part": "[Chorus]",
       "escape": "Esc"
     }
   },
@@ -757,5 +776,30 @@
       "steps": "At least one step",
       "safety_notes": "Safety notes"
     }
+  },
+  "script": {
+    "toolbarLabel": "Formatting, script layout",
+    "blocks": {
+      "scene": "Scene",
+      "action": "Action",
+      "character": "Character",
+      "dialogue": "Dialogue",
+      "transition": "Transition"
+    },
+    "tags": {
+      "scene": "Scene · Enter goes to the action",
+      "action": "Action · Enter starts a new action",
+      "character": "Character · Enter goes to the dialogue",
+      "bracket": "How it is said · Enter goes to the dialogue",
+      "dialogue": "Dialogue · Enter starts the next character",
+      "transition": "Transition · Enter starts a new scene"
+    },
+    "count": "Script",
+    "scenes_one": "{{count}} scene",
+    "scenes_few": "{{count}} scenes",
+    "scenes_other": "{{count}} scenes",
+    "lines_one": "{{count}} line",
+    "lines_few": "{{count}} lines",
+    "lines_other": "{{count}} lines"
   }
 }

@@ -35,14 +35,15 @@ function newestDefinition(functionName: string): string {
   const files = readdirSync(migrationsFolder)
     .filter((name) => name.endsWith('.sql'))
     .sort();
-  // Compare in lower case: some migrations write "CREATE OR REPLACE FUNCTION" in capitals, and
-  // missing those once made the test read an old list and skip newer tables (INACTIVE-1).
-  const defining = files.filter((name) =>
-    readFileSync(join(migrationsFolder, name), 'utf8').toLowerCase().includes(marker),
-  );
+  // Compare in lower case and without the quotes around names: some migrations write "CREATE OR
+  // REPLACE FUNCTION" in capitals or "public"."name", and missing those once made the test read an
+  // old list and skip newer tables (INACTIVE-1, S1-E16-42a).
+  const textOf = (name: string) =>
+    readFileSync(join(migrationsFolder, name), 'utf8').replaceAll('"', '');
+  const defining = files.filter((name) => textOf(name).toLowerCase().includes(marker));
   const newest = defining.at(-1);
   if (newest === undefined) throw new Error(`No migration defines ${functionName}()`);
-  const text = readFileSync(join(migrationsFolder, newest), 'utf8');
+  const text = textOf(newest);
   return text.slice(text.toLowerCase().indexOf(marker));
 }
 

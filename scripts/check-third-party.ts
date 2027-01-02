@@ -82,6 +82,9 @@ const reviewedHosts: Record<string, string> = {
   // to the licence under the credit; none is ever loaded by the app.
   'www.figma.com': 'the Micah art’s source in each avatar’s SVG metadata; never loaded',
   'dribbble.com': 'the Micah designer’s page in the art’s metadata; never loaded',
+  // The word card in the reader names its dictionary, because the license asks for it (S1-E4-18a).
+  // Our own server answers with the meaning; the link opens only when a reader chooses it.
+  'en-word.net': 'the source link of Open English WordNet (CC BY 4.0); never loaded',
   'creativecommons.org': 'the CC BY 4.0 licence: SVG metadata and the credit’s link; never loaded',
   // Story Atlas (S1-E17): the writer's Markdown help shows a sample link; never loaded.
   'example.com': 'the sample link in the Atlas text help; never loaded',

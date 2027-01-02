@@ -6,7 +6,7 @@
  * "Alignment" over the small Left | Centre track (Centre puts every line in the middle and ignores
  * indents); the count line "11 lines · 3 stanzas · 84 words" sits at the paper's foot from 1024
  * px (here only in the sheet below that); then, over a hairline, the keys:
- * Enter, Enter twice, Tab, Shift+Enter (and Esc, then Tab, which leaves the text: WCAG 2.1.2).
+ * Enter, Enter twice, Tab, Shift+Enter, "[Chorus]", which names a song's stanza (S1-E3-27), (and Esc, then Tab, which leaves the text: WCAG 2.1.2).
  * Since NEWLOOK-7b's database part the box also holds the board's "Line numbers" switch ("Readers
  * see them only when this is on"; the editor always shows them) and "Rating": "Same as the book ·
  * Everyone" or a higher rating, never a lower one, with the note under it (usePoemSettings).
@@ -30,7 +30,7 @@ import { poemCounts } from '../lib/poemCommands';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 /** The keys box, in the board's order (with Esc added for leaving the text). */
-const KEY_ROWS = ['enter', 'enterTwice', 'tab', 'shiftEnter', 'escape'] as const;
+const KEY_ROWS = ['enter', 'enterTwice', 'tab', 'shiftEnter', 'part', 'escape'] as const;
 
 /** What the panel needs. */
 export interface PoemPanelProps {

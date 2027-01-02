@@ -79,6 +79,8 @@ const memberPages = [
   '/write',
   '/write/new',
   '/plan/new-character?name=Ylva',
+  // Says that there is nothing to pick while its switch is off; e2e/guess-game-members.spec.ts measures it on.
+  `/write/s/${longStorySlug}/settings/guess-the-title`,
   '/settings',
 ];
 

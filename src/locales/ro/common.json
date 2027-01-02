@@ -323,6 +323,8 @@
     },
     "landing": {
       "passageLabel": "Dintr-un clasic",
+      "passageFromMember": "Din povestea unui membru",
+      "passageReported": "acest paragraf",
       "readFromHere": "Citește de aici",
       "readFromHereLabel": "Citește de aici: {{title}}",
       "anotherPassage": "Alt pasaj",

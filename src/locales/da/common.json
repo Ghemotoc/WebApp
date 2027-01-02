@@ -307,6 +307,7 @@
     },
     "landing": {
       "passageLabel": "Fra en klassiker",
+      "passageReported": "dette afsnit",
       "readFromHere": "Læs videre herfra",
       "readFromHereLabel": "Læs videre herfra: {{title}}",
       "anotherPassage": "Nyt uddrag",

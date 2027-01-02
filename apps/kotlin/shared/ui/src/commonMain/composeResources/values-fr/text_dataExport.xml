@@ -263,6 +263,7 @@
     <string name="dataExport__guide__tables__forum_thread_follows">Les discussions du forum que tu suis.</string>
     <string name="dataExport__guide__tables__forum_thread_reads">Jusqu’où chaque discussion du forum a été lue.</string>
     <string name="dataExport__guide__tables__forum_threads">Les discussions du forum que tu as lancées.</string>
+    <string name="dataExport__guide__tables__guess_game_picks">Les paragraphes montrés dans Devine le titre, et le jour de l’accord.</string>
     <string name="dataExport__guide__tables__held_about_you">Les sanctions, ce que la modération a masqué ou retiré, les changements faits par l’équipe à des histoires avec leurs raisons, les restrictions, les notes sur des œuvres copiées, les demandes de données, l’adresse d’inscription rendue illisible et les rôles dans l’équipe. Les noms de l’équipe et les notes internes n’y sont pas.</string>
     <string name="dataExport__guide__tables__historical_document_acceptances">Le texte sur un document historique que tu as accepté avant de le lire : la version et la date.</string>
     <string name="dataExport__guide__tables__home_comment_picks">Les commentaires que l’équipe a demandé à montrer sur la page d’accueil, et la réponse.</string>
@@ -280,6 +281,7 @@
     <string name="dataExport__guide__tables__notification_email_settings">Les notifications que tu reçois par e-mail.</string>
     <string name="dataExport__guide__tables__notifications">Les notifications.</string>
     <string name="dataExport__guide__tables__parental_consents">Ce qu’un parent ou responsable légal a accepté, et quand.</string>
+    <string name="dataExport__guide__tables__phone_addresses">Les téléphones qui reçoivent des notifications, et la dernière ouverture de l’appli sur chacun.</string>
     <string name="dataExport__guide__tables__picture_checks">Les vérifications des images que tu as envoyées.</string>
     <string name="dataExport__guide__tables__quote_cards">Les cartes de citation que tu as créées.</string>
     <string name="dataExport__guide__tables__reading_goals">L’objectif de lecture : le nombre d’histoires par mois et leur forme.</string>

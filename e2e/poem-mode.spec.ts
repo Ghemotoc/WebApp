@@ -73,12 +73,12 @@ test.describe('poem mode (MUST-2)', () => {
     browser,
   }) => {
     const page = await openAsPersona(browser, 'adult_writer', `/write/s/${slug}/c/${code}`);
-    // The Layout choice at the top of the paper, a radio group (LAYOUTS-1, board D15).
-    const layout = page.getByRole('group', { name: 'Layout' });
-    await expect(layout.getByRole('radio', { name: 'Prose' })).toBeChecked();
-    // The segment's radio lies over its words, so the click goes to the radio.
-    await layout.getByRole('radio', { name: 'Poem' }).click();
-    await expect(layout.getByRole('radio', { name: 'Poem' })).toBeChecked();
+    // On a small laptop (1280 px) the four layouts are a drop-down, because their names don't fit
+    // side by side (S1-E3-25). The track at 1440 px has its test in chapter-layouts.spec.ts.
+    const layout = page.getByRole('combobox', { name: 'Layout' });
+    await expect(layout).toHaveValue('prose');
+    await layout.selectOption('poem');
+    await expect(layout).toHaveValue('poem');
     await expect
       .poll(() =>
         runSql(`select layout || '/' || is_poem from public.chapters where code = '${code}'`),

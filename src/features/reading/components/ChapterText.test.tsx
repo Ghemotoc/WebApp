@@ -225,6 +225,51 @@ describe('ChapterText', () => {
   });
 });
 
+describe('song lyrics and audio drama (S1-E3-27, S1-E3-26)', () => {
+  it('a song shows each part’s name without brackets, and the name names the stanza', () => {
+    const { container } = render(
+      <ChapterText
+        language="en"
+        isPoem
+        hasLineNumbers
+        markdown={
+          '**\\[Verse 1\\]**\\\nOne,\\\ntwo,\\\nthree,\\\nfour,\\\nfive.\n\n**\\[Chorus\\]**\\\nAgain.\n\nNo name.'
+        }
+      />,
+    );
+    const names = [...container.querySelectorAll('.tmc-song-part')].map((name) => name.textContent);
+    expect(names).toEqual(['Verse 1', 'Chorus']);
+    expect(screen.getByRole('group', { name: 'Chorus' })).toHaveTextContent('Again.');
+    // The name is no line of the poem, so the fifth line is still "five."
+    expect(container.querySelectorAll('.tmc-poem-line')).toHaveLength(7);
+    expect(container.querySelector('[data-line-number]')).toHaveTextContent('five.');
+  });
+
+  it('a bold line without brackets stays a line of the poem', () => {
+    const { container } = render(
+      <ChapterText language="en" isPoem markdown={'**Chorus**\\\nAgain.'} />,
+    );
+    expect(container.querySelector('.tmc-song-part')).toBeNull();
+    expect(container.querySelectorAll('.tmc-poem-line')).toHaveLength(2);
+  });
+
+  it('an audio drama puts each sound in a box, with its word before what is heard', () => {
+    const { container } = render(
+      <ChapterText
+        language="en"
+        isPlay
+        markdown={'**\\[Sound\\]** Wind.\n\n**INES:** Hm.\n\n**\\[Music\\]** One *low* note.'}
+      />,
+    );
+    const lines = [...container.querySelectorAll<HTMLElement>('p.tmc-play-sound')];
+    expect(lines.map((line) => line.dataset.playSound)).toEqual(['sound', 'music']);
+    // A screen reader says "Sound: Wind."
+    expect(lines[0]?.querySelector('.tmc-play-sound-word')?.textContent).toBe('Sound:');
+    expect(lines[1]?.querySelector('.tmc-play-sound-text')?.textContent).toBe('One low note.');
+    expect(container.querySelectorAll('.tmc-play-say')).toHaveLength(1);
+  });
+});
+
 describe('ChapterText footnotes (BOOKS-D05b, board B15)', () => {
   const markdown =
     'Liftul e vopsit[Se vopsește în fiecare primăvară.](footnote:) din nou.\n\nȘi scara[A doua notă.](footnote:).';

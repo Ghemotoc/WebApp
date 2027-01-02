@@ -300,6 +300,8 @@
     <!-- %1 = story, %2 = position -->
     <string name="common__website__homeComment__place">%1$s · Capitolul %2$s</string>
     <string name="common__website__landing__passageLabel">Dintr-un clasic</string>
+    <string name="common__website__landing__passageFromMember">Din povestea unui membru</string>
+    <string name="common__website__landing__passageReported">acest paragraf</string>
     <string name="common__website__landing__readFromHere">Citește de aici</string>
     <!-- %1 = title -->
     <string name="common__website__landing__readFromHereLabel">Citește de aici: %1$s</string>

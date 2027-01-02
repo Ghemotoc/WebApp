@@ -24,6 +24,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { authorPagePath } from '@/features/authors/lib/authorAddress';
+import { hasSongPart, hasSoundLine } from '@/lib/chapter-bracket-names';
 import { unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 import { languageNameIn } from '@/lib/language-names';
 import { formatLocalShortDate } from '@/lib/local-time';
@@ -71,6 +72,32 @@ function afterTheWriter(chapter: ReaderChapter, language: string, t: TFunction<'
 }
 
 /**
+ * What kind of text the chapter is, for the place line. A song and an audio drama are a poem and a
+ * play with something more in the text (S1-E3-27, S1-E3-26), so the text itself says it.
+ *
+ * @param chapter - the open chapter
+ * @param t - the reading translations
+ * @param unit - "poem" in a Poetry story
+ * @returns "a play", "a poem", "song lyrics" and so on, or null for prose
+ */
+function layoutWords(chapter: ReaderChapter, t: TFunction<'reading'>, unit: ChapterUnit) {
+  const text = chapter.body ?? '';
+  switch (chapter.layout) {
+    case 'play':
+      return hasSoundLine(text) ? t('play.audioDrama') : t('play.layout');
+    case 'script':
+      // S1-E3-25: a film script says so the same way.
+      return t('script.layout');
+    case 'poem':
+      if (hasSongPart(text)) return t('poem.songLyrics');
+      // In a Poetry story the place already says "Poem 3", so " · a poem" would say it twice.
+      return unit === 'poem' ? null : t('poem.layout');
+    default:
+      return null;
+  }
+}
+
+/**
  * The place line: the chapter's place, then " · the last chapter" (B06), " · a play" (B16) or
  * " · a poem" (B17).
  *
@@ -82,10 +109,8 @@ function afterTheWriter(chapter: ReaderChapter, language: string, t: TFunction<'
 function placeLineText(chapter: ReaderChapter, t: TFunction<'reading'>, unit: ChapterUnit) {
   const place = chapterPlaceText(t, chapter, unit);
   if (isStoryEnd(chapter)) return `${place} · ${t('reader.theLastChapter', unitContext(unit))}`;
-  if (chapter.layout === 'play') return `${place} · ${t('play.layout')}`;
-  // In a Poetry story the place already says "Poem 3", so " · a poem" would say it twice.
-  if (chapter.layout === 'poem' && unit !== 'poem') return `${place} · ${t('poem.layout')}`;
-  return place;
+  const words = layoutWords(chapter, t, unit);
+  return words === null ? place : `${place} · ${words}`;
 }
 
 /**

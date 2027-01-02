@@ -88,6 +88,8 @@ describe('saved-search names', () => {
     ['love_poetry', 'Love poetry', 'poetry', 'Love poetry'],
     ['personal_essays', 'Personal essays', 'nonfiction', 'Personal essays'],
     ['screenplays', 'Screenplays', 'drama', 'Screenplays'],
+    ['audio_drama', 'Audio drama', 'drama', 'Audio drama'],
+    ['song_lyrics', 'Song lyrics', 'poetry', 'Song lyrics'],
     ['romance', 'Romance', 'fiction', 'Romance stories and novels'],
   ] as const)('says the kind of writing once for %s', (genreSlug, genreName, form, name) => {
     const labels = { categoryName: null, genreSlug, genreName, moodName: null, form };

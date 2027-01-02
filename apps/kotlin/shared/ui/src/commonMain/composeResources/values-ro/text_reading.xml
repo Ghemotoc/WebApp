@@ -454,10 +454,12 @@
     <!-- %1 = number -->
     <string name="reading__poem__stanza">Strofa %1$s</string>
     <string name="reading__poem__layout">o poezie</string>
+    <string name="reading__poem__songLyrics">song lyrics</string>
     <string name="reading__play__characters">Personaje</string>
     <string name="reading__play__charactersButton">Personaje</string>
     <string name="reading__play__close">Închide personajele</string>
     <string name="reading__play__layout">o piesă de teatru</string>
+    <string name="reading__play__audioDrama">an audio drama</string>
     <!-- %1 = language, %2 = name -->
     <string name="reading__editions__translatedFromBy">Tradus din %1$s de %2$s</string>
     <string name="reading__unavailableHere__title">Cartea nu e disponibilă în această țară</string>
@@ -573,4 +575,5 @@
         <item quantity="few">%1$s părți lipsă ascunse.</item>
         <item quantity="other">%1$s de părți lipsă ascunse.</item>
     </plurals>
+    <string name="reading__script__layout">un scenariu de film</string>
 </resources>

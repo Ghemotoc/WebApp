@@ -12,6 +12,9 @@
  *   a paragraph makes it a speech, and in a name it goes to the line; pasted "NAME: words" lines,
  *   lines in brackets and "Act" or "Scene" lines become speeches, directions and headings.
  * - Up and Down move through the names suggested under the name being typed; Escape closes them.
+ * In an audio drama (S1-E3-26, board D35) Tab also passes Sound and Music, "SOUND:", "SFX:" and
+ * "MUSIC:" typed or pasted become those lines, Enter in one starts the next name, and Enter or
+ * Backspace in an empty one turns it into a name.
  * It also marks the block with the caret (`tmc-play-current`, so the tag in the margin has room)
  * and shows "Name" in an empty name.
  * It does nothing while storage.isPlay is false, so prose and poems are unchanged.
@@ -23,14 +26,18 @@ import { Fragment, Slice, type Node as ProseMirrorNode } from '@tiptap/pm/model'
 import { Plugin, PluginKey, type EditorState } from '@tiptap/pm/state';
 import { Decoration, DecorationSet } from '@tiptap/pm/view';
 
+import { layoutWordsFor } from '@/lib/layout-words';
+
 import type { EditorNode } from './chapterMarkdown';
 import {
   currentPlayBlock,
+  isSoundPlay,
   nextKindForTab,
   putNameInSpeech,
   setPlayBlockKind,
   speechName,
   startNextSpeech,
+  turnIntoSound,
   turnIntoSpeech,
   type CurrentPlayBlock,
 } from './playCommands';
@@ -41,6 +48,7 @@ import {
   type NameSuggestion,
 } from './playDocument';
 import { PLAY_NAME_NODE, PLAY_SPEECH_NODE } from './playNodes';
+import { isSoundKind, typedSoundKind, type SoundSettings } from './playSounds';
 
 /** What the extension remembers while a chapter is open. */
 export interface PlayModeStorage {
@@ -56,6 +64,8 @@ export interface PlayModeStorage {
   tabLeaves: boolean;
   /** The words shown in an empty name ("Name"), in the page's language. */
   namePlaceholder: string;
+  /** Whether the story is an audio drama, and its words for sound and music (S1-E3-26). */
+  sound: SoundSettings;
   /** Adds a typed name to the cast ("Add “M…” to the cast"); usePlayCast sets it. */
   addToCast: (name: string) => void;
 }
@@ -89,7 +99,7 @@ export function visibleSuggestions(editor: Editor): VisibleSuggestions {
   if (block?.kind !== 'name') return { items: [], activeIndex: 0, blockPosition: -1 };
   const typed = speechName(block.node);
   if (storage.dismissedFor === typed) return { items: [], activeIndex: 0, blockPosition: -1 };
-  const items = playNameSuggestions(typed, storage.castNames);
+  const items = playNameSuggestions(typed, storage.castNames, storage.sound.isAudioDrama);
   const picked = storage.activeSuggestion.forName === typed ? storage.activeSuggestion.index : 0;
   return {
     items,
@@ -140,6 +150,8 @@ function isAtEnd(state: EditorState): boolean {
 /** Enter in a name: the suggested name first, then on to the line (or a direction when empty). */
 function enterInName(editor: Editor, block: CurrentPlayBlock): boolean {
   if (isEmptySpeech(block.node)) return setPlayBlockKind(editor, 'direction');
+  const soundKind = typedSoundKind(speechName(block.node), editor.storage.playMode.sound);
+  if (soundKind !== null) return turnIntoSound(editor, block, soundKind);
   const { items, activeIndex } = visibleSuggestions(editor);
   const suggestion = items[activeIndex];
   if (suggestion !== undefined) return pickSuggestion(editor, suggestion);
@@ -161,13 +173,21 @@ function handleEnter(editor: Editor): boolean {
       // A speech typed nowhere yet turns into a direction; otherwise the next speech starts.
       if (isEmptySpeech(block.node)) return setPlayBlockKind(editor, 'direction');
       return startNextSpeech(editor, block);
-    case 'direction':
-      if (block.node.content.size === 0) return setPlayBlockKind(editor, 'name');
-      return isAtEnd(editor.state) && startNextSpeech(editor, block);
+    case 'text':
+      return false;
     default:
-      // At the end of an act or a scene heading the next speech starts; a paragraph is as usual.
-      return block.kind !== 'text' && isAtEnd(editor.state) && startNextSpeech(editor, block);
+      return enterInOtherBlock(editor, block);
   }
+}
+
+/**
+ * Enter in a direction, a sound, music or a heading: at the end the next speech starts, and an
+ * empty one becomes that speech itself. An empty heading stays one.
+ */
+function enterInOtherBlock(editor: Editor, block: CurrentPlayBlock): boolean {
+  const canBecomeSpeech = block.kind === 'direction' || isSoundKind(block.kind);
+  if (canBecomeSpeech && block.node.content.size === 0) return setPlayBlockKind(editor, 'name');
+  return isAtEnd(editor.state) && startNextSpeech(editor, block);
 }
 
 /** Tab and Shift+Tab: the next or previous block type, unless Escape asked to leave the text. */
@@ -179,7 +199,7 @@ function handleTab(editor: Editor, step: 1 | -1): boolean {
   }
   const block = currentPlayBlock(editor.state);
   if (block === null) return false;
-  return setPlayBlockKind(editor, nextKindForTab(block.kind, step));
+  return setPlayBlockKind(editor, nextKindForTab(block.kind, step, isSoundPlay(editor)));
 }
 
 /** Backspace at the start of a line goes to the end of its name, and empties an empty speech. */
@@ -188,6 +208,8 @@ function handleBackspace(editor: Editor): boolean {
   const { $from, empty } = editor.state.selection;
   if (block === null || !empty || $from.parentOffset !== 0) return false;
   if (block.kind === 'line') return setPlayBlockKind(editor, 'name');
+  const isSound = block.kind === 'sound' || block.kind === 'music';
+  if (isSound && block.node.content.size === 0) return setPlayBlockKind(editor, 'name');
   if (block.kind !== 'name') return false;
   // An empty speech becomes an empty paragraph, which the next Backspace joins as usual; a
   // speech with words stays whole (half a speech can't be joined into the block above).
@@ -226,21 +248,31 @@ function handleTextInput(editor: Editor, text: string): boolean {
   const block = currentPlayBlock(editor.state);
   if (block?.kind === 'name') return typedInName(editor, block, text);
   if (block?.kind !== 'text' || text !== ':' || !isAtEnd(editor.state)) return false;
-  // "MARA" then ":" at the start of a plain paragraph: the paragraph becomes Mara's speech.
+  return typedAfterText(editor, block);
+}
+
+/** ":" after "MARA" in a plain paragraph: the paragraph becomes Mara's speech, or a sound. */
+function typedAfterText(editor: Editor, block: CurrentPlayBlock): boolean {
   const typed = block.node.textContent;
   const hasOnlyText = block.node.content.content.every((child) => child.isText);
   if (!hasOnlyText || typed.includes(':') || !looksLikeCharacterName(typed)) return false;
+  const soundKind = typedSoundKind(typed, editor.storage.playMode.sound);
+  if (soundKind !== null) return turnIntoSound(editor, block, soundKind);
   return turnIntoSpeech(editor, block, typed.trim());
 }
 
-/** In a name: "(" first makes a direction, and ":" goes on to the line. */
+/** In a name: "(" first makes a direction, and ":" goes on to the line (or makes a sound). */
 function typedInName(editor: Editor, block: CurrentPlayBlock, text: string): boolean {
   if (text === '(' && isEmptySpeech(block.node)) {
     setPlayBlockKind(editor, 'direction');
     editor.commands.insertContent('(');
     return true;
   }
-  return text === ':' && setPlayBlockKind(editor, 'line');
+  if (text !== ':') return false;
+  const soundKind = typedSoundKind(speechName(block.node), editor.storage.playMode.sound);
+  return soundKind === null
+    ? setPlayBlockKind(editor, 'line')
+    : turnIntoSound(editor, block, soundKind);
 }
 
 /**
@@ -249,12 +281,12 @@ function typedInName(editor: Editor, block: CurrentPlayBlock, text: string): boo
  *
  * @returns the slice to insert; unchanged when nothing in it turned into a play block
  */
-function playPaste(slice: Slice, state: EditorState): Slice {
+function playPaste(slice: Slice, state: EditorState, sound: SoundSettings): Slice {
   const nodes: ProseMirrorNode[] = [];
   let hasChanged = false;
   slice.content.forEach((node) => {
     const json = node.toJSON() as EditorNode;
-    const converted = pastedParagraphToPlay(json);
+    const converted = pastedParagraphToPlay(json, sound);
     if (converted !== json) hasChanged = true;
     nodes.push(converted === json ? node : state.schema.nodeFromJSON(converted));
   });
@@ -310,6 +342,7 @@ export const PlayMode = Extension.create<Record<string, never>, PlayModeStorage>
       dismissedFor: null,
       tabLeaves: false,
       namePlaceholder: '',
+      sound: { isAudioDrama: false, words: layoutWordsFor('en') },
       addToCast: () => undefined,
     };
   },
@@ -340,7 +373,8 @@ export const PlayMode = Extension.create<Record<string, never>, PlayModeStorage>
             storage.tabLeaves = false;
             return storage.isPlay && handleTextInput(editor, text);
           },
-          transformPasted: (slice, view) => (storage.isPlay ? playPaste(slice, view.state) : slice),
+          transformPasted: (slice, view) =>
+            storage.isPlay ? playPaste(slice, view.state, storage.sound) : slice,
           decorations: (state) => playDecorations(state, storage),
         },
       }),

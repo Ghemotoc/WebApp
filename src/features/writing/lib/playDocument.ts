@@ -14,12 +14,22 @@
  *   (chapterMarkdown.ts calls it), and when the writer switches a play to prose or a poem.
  * - pastedParagraphToPlay(): pasted text in a play turns "NAME: words" lines into speeches, lines
  *   in brackets into directions, and "Act" and "Scene" lines into headings.
+ * - an audio drama's Sound and Music lines (S1-E3-26) go the same way, through playSounds.ts.
  * - countPlayBlocks() and playNameSuggestions(): the footer's counts and the names suggested
  *   under a speech.
  * Who calls it: chapterMarkdown.ts, useChapterEditor, playMode.ts and the play components.
  * Tests: playDocument.test.ts.
  */
+import { soundKindOf } from '@/lib/layout-words';
+
 import type { EditorMark, EditorNode } from './chapterMarkdown';
+import {
+  soundContent,
+  soundNode,
+  storedSound,
+  typedSoundKind,
+  type SoundSettings,
+} from './playSounds';
 
 /** The longest name a speech or the cast takes (the same limit as set_story_cast()). */
 export const MAXIMUM_CHARACTER_NAME_LENGTH = 40;
@@ -161,7 +171,7 @@ function storedDirection(paragraph: EditorNode): EditorNode | null {
 export function toPlayDocument(document: EditorNode): EditorNode {
   const content = (document.content ?? []).map((node) => {
     if (node.type !== 'paragraph') return node;
-    return storedSpeech(node) ?? storedDirection(node) ?? node;
+    return storedSound(node) ?? storedSpeech(node) ?? storedDirection(node) ?? node;
   });
   return { ...document, content };
 }
@@ -170,7 +180,7 @@ export function toPlayDocument(document: EditorNode): EditorNode {
 
 /**
  * One play block as the paragraph Markdown stores: a speech is its name in bold with a colon,
- * then its line; a direction is its words in italics. Any other node is given back as it is.
+ * then its line; a direction is its words in italics; a sound has its word in brackets. Any other node is given back as it is.
  *
  * @param node - a block of the editor's document
  * @returns a paragraph for a play block, or the node itself
@@ -179,6 +189,7 @@ export function playBlockToParagraph(node: EditorNode): EditorNode {
   if (node.type === 'playDirection') {
     return paragraphOf((node.content ?? []).map((child) => withMark(child, { type: 'italic' })));
   }
+  if (node.type === 'playSound') return paragraphOf(soundContent(node));
   if (node.type !== 'playSpeech') return node;
   return paragraphOf(speechContent(node));
 }
@@ -248,14 +259,43 @@ function pastedHeading(content: EditorNode[], trimmed: string): EditorNode | nul
   return null;
 }
 
+/** "SOUND: words" pasted into an audio drama as a line of sound, or null for a character's line. */
+function pastedSound(
+  name: string,
+  line: EditorNode[],
+  sound: SoundSettings | null,
+): EditorNode | null {
+  const kind = sound === null ? null : typedSoundKind(name, sound);
+  return sound === null || kind === null ? null : soundNode(kind, sound.words[kind], line);
+}
+
+/** "NAME: words" as a speech, or as a line of sound; null when no name comes before a colon. */
+function pastedSpeech(
+  content: EditorNode[],
+  text: string,
+  sound: SoundSettings | null,
+): EditorNode | null {
+  const match = /^\s*([^:\n]+?)\s*:\s*/.exec(text);
+  const name = (match?.[1] ?? '').trim();
+  if (match === null || !looksLikeCharacterName(name)) return null;
+  const line = dropLeadingCharacters(content, match[0].length);
+  return pastedSound(name, line, sound) ?? speechNode(name, line);
+}
+
 /**
  * One pasted paragraph in a play: an "Act …" or "Scene …" line becomes a heading, "NAME: words" a
  * speech, a line wholly in brackets or italics a direction, and anything else stays a paragraph.
  *
+ * In an audio drama "SOUND: words" becomes a line of sound instead.
+ *
  * @param paragraph - a paragraph as ProseMirror parsed the paste
+ * @param sound - the story's genre and its words for sound and music; nothing outside the editor
  * @returns the block to insert instead
  */
-export function pastedParagraphToPlay(paragraph: EditorNode): EditorNode {
+export function pastedParagraphToPlay(
+  paragraph: EditorNode,
+  sound: SoundSettings | null = null,
+): EditorNode {
   if (paragraph.type !== 'paragraph') return paragraph;
   const content = paragraph.content ?? [];
   const text = inlineText(content);
@@ -264,12 +304,8 @@ export function pastedParagraphToPlay(paragraph: EditorNode): EditorNode {
   const heading = pastedHeading(content, trimmed);
   if (heading !== null) return heading;
   // Step 2: a speech: the name, its colon, then the line (a bold name is as good as a plain one).
-  const speechMatch = /^\s*([^:\n]+?)\s*:\s*/.exec(text);
-  if (speechMatch !== null && looksLikeCharacterName(speechMatch[1] ?? '')) {
-    const name = (speechMatch[1] ?? '').trim();
-    const line = dropLeadingCharacters(content, speechMatch[0].length);
-    return speechNode(name, line);
-  }
+  const speech = pastedSpeech(content, text, sound);
+  if (speech !== null) return speech;
   // Step 3: a direction: the whole line in round or square brackets, or all in italics.
   if (/^[([].*[)\]]$/s.test(trimmed)) return directionNode(trimLeadingSpaces(content));
   return storedDirection(paragraph) ?? paragraph;
@@ -316,9 +352,14 @@ const MAXIMUM_SUGGESTIONS = 6;
  *
  * @param typed - the name typed so far
  * @param castNames - the story's cast, in the writer's order
+ * @param isAudioDrama - true when "Sound" and "Music" are kinds of line, so never a new character
  * @returns the choices; none while nothing is typed
  */
-export function playNameSuggestions(typed: string, castNames: string[]): NameSuggestion[] {
+export function playNameSuggestions(
+  typed: string,
+  castNames: string[],
+  isAudioDrama = false,
+): NameSuggestion[] {
   const wanted = typed.trim().toLowerCase();
   if (wanted === '') return [];
   // Step 1: the names that start with it, then the ones with a later word that does.
@@ -336,7 +377,8 @@ export function playNameSuggestions(typed: string, castNames: string[]): NameSug
     .map((name) => ({ kind: 'cast', name }));
   // Step 2: the offer to add a new name, while the cast doesn't have it.
   const isInCast = castNames.some((name) => name.toLowerCase() === wanted);
-  if (!isInCast && typed.trim().length <= MAXIMUM_CHARACTER_NAME_LENGTH) {
+  const isSoundWord = isAudioDrama && soundKindOf(typed) !== null;
+  if (!isInCast && !isSoundWord && typed.trim().length <= MAXIMUM_CHARACTER_NAME_LENGTH) {
     suggestions.push({ kind: 'add', name: typed.trim() });
   }
   return suggestions;

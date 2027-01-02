@@ -160,6 +160,8 @@ describe('tidyGenreTypeWords (SEO-PASS-1)', () => {
     expect(tidyGenreTypeWords('a sonnets poem and a plays play')).toBe('a sonnet and a play');
     expect(tidyGenreTypeWords('a fairy tales story')).toBe('a fairy tale');
     expect(tidyGenreTypeWords('a screenplays play')).toBe('a screenplay');
+    expect(tidyGenreTypeWords('an audio drama play')).toBe('an audio drama');
+    expect(tidyGenreTypeWords('a song lyrics poem')).toBe('a song lyric');
     expect(tidyGenreTypeWords('o poezie lirică')).toBe('o poezie lirică');
   });
 });

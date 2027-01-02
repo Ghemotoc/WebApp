@@ -12,6 +12,8 @@
  * The selection is cut to the chapter text and belongs to the stanza it starts in (board B14, 7;
  * lib/textParts.ts). Pressing Comment opens that stanza's panel at the words (openPanel) and
  * clears the selection. Nothing shows while the writer has comments off or paused.
+ * One word in an English story shows its meaning in a card with the same buttons (S1-E4-18a;
+ * WordMeaningCard), also while comments are off or paused.
  * The button is placed in the DOM right after the stanza the selection ends in (its
  * data-selection-slot), so with caret browsing it is the next Tab stop after the words (board B14).
  * Who uses it: CommentSelectionWatcher, which fetches this file on the first selection. What it
@@ -28,7 +30,10 @@ import { cn } from '@/lib/utils';
 import { setSelectionBarSlot } from '@/lib/selectionBarSlot';
 
 import { ParagraphCommentsContext } from '../lib/paragraphCommentsContext';
+import { dictionaryWordOf } from '../lib/dictionaryWord';
 import { chosenWordsOf, longestChosenWords, type ChosenWords } from '../lib/textParts';
+
+import { WordMeaningCard, type WordBox } from './WordMeaningCard';
 
 /** How long the pill waits after the mouse lets go (board B12: 150 ms). */
 const PILL_DELAY_MS = 150;
@@ -42,6 +47,24 @@ interface Chosen {
   /** The pill's top-left corner in the window. */
   top: number;
   left: number;
+  /** The one word the dictionary can be asked about, with its box, or null (S1-E4-18a). */
+  meaningOf: { word: string; box: WordBox } | null;
+}
+
+/**
+ * The word to show the meaning of: one word, in a story whose language has a dictionary.
+ *
+ * @param selection - the page's selection, not empty
+ * @param text - the chosen words
+ * @returns the word and where it is, or null
+ */
+function meaningOf(selection: Selection, text: string): Chosen['meaningOf'] {
+  const node = selection.anchorNode;
+  const element = node instanceof Element ? node : (node?.parentElement ?? null);
+  const word = dictionaryWordOf(text, element?.closest('[lang]')?.getAttribute('lang') ?? null);
+  const box = selection.getRangeAt(0).getClientRects()[0];
+  if (word === null || box === undefined) return null;
+  return { word, box: { top: box.top, bottom: box.bottom, left: box.left } };
 }
 
 /**
@@ -58,7 +81,7 @@ function readSelection(): Chosen | null {
   if (anchor?.closest('[data-paragraph-thread]') != null) return null;
   const words = chosenWordsOf(selection, root);
   if (words === null) return null;
-  return { words, ...pillPlace(selection) };
+  return { words, ...pillPlace(selection), meaningOf: meaningOf(selection, words.quote.text) };
 }
 
 /**
@@ -221,16 +244,100 @@ function FloatingBar(props: {
   );
 }
 
+/** One name for a choice of words, to remember whose card was closed. */
+function choiceOf(chosen: Chosen): string {
+  return `${String(chosen.words.quote.startBlock)} ${chosen.words.quote.text}`;
+}
+
+/** One word with a dictionary shows its card, until the reader closes it for that choice. */
+function showsCardFor(chosen: Chosen, closedFor: string | null): boolean {
+  return chosen.meaningOf !== null && closedFor !== choiceOf(chosen);
+}
+
+/**
+ * Whether comments are on and not paused for this story.
+ *
+ * @param counts - the story's comment settings
+ * @returns true when "Add a note" may show
+ */
+function mayCommentNow(counts: {
+  commentsEnabled: boolean;
+  commentsPausedUntil: Parameters<typeof runningPauseEnd>[0];
+}): boolean {
+  return counts.commentsEnabled && runningPauseEnd(counts.commentsPausedUntil, new Date()) === null;
+}
+
+/**
+ * The bar at the foot on a touch screen: the chosen words and "Add a note".
+ *
+ * @param props.words - the chosen words
+ * @param props.onComment - opens the panel at the words
+ * @returns the bar, on the body so the foot of the window is its place whatever holds the text
+ */
+function TouchBar({ words, onComment }: { words: ChosenWords; onComment: () => void }) {
+  const { t } = useTranslation('reading');
+  return createPortal(
+    <div className="tmc-select-bar" role="region" aria-label={t('reader.partComments.barLabel')}>
+      <span dir="auto" className="tmc-select-bar__words">
+        “{quoteForReading(words.quote.text)}”
+      </span>
+      <CommentButton words={words} className="tmc-select-bar__button" onComment={onComment} />
+    </div>,
+    document.body,
+  );
+}
+
+/**
+ * The card for one word (board B30): the meaning over today's buttons, which QuoteShareBar fills
+ * through the same slot as in the floating bar.
+ *
+ * @param props.chosen - the chosen word and its place
+ * @param props.isTouch - true on a phone or tablet, where the card sits at the foot
+ * @param props.onComment - opens the panel at the word, or null while comments are off or paused
+ * @param props.onClose - closes the card
+ * @returns the card, on the body on a touch screen and after the stanza otherwise
+ */
+function WordCardInPlace(props: {
+  chosen: Chosen;
+  isTouch: boolean;
+  onComment: (() => void) | null;
+  onClose: () => void;
+}) {
+  const { words, meaningOf: found } = props.chosen;
+  if (found === null) return null;
+  const slot =
+    document.querySelector(`[data-selection-slot="${String(words.quote.endBlock)}"]`) ??
+    document.body;
+  return createPortal(
+    <WordMeaningCard
+      word={found.word}
+      at={props.isTouch ? null : found.box}
+      onClose={props.onClose}
+    >
+      {props.onComment !== null && (
+        <CommentButton
+          words={words}
+          className="tmc-select-pill__button"
+          onComment={props.onComment}
+        />
+      )}
+      <span ref={setSelectionBarSlot} className="contents" />
+    </WordMeaningCard>,
+    props.isTouch ? document.body : slot,
+  );
+}
+
 /**
  * Renders the floating bar or the touch bar while words in the chapter text are selected.
  *
  * @returns the button in its place, or nothing
  */
 export function SelectionComment() {
-  const { t } = useTranslation('reading');
   const comments = useContext(ParagraphCommentsContext);
   const chosen = useChosenWords();
   const isTouch = chosen !== null && isTouchScreen();
+  // The choice whose card was closed: the plain bar shows for it instead.
+  const [closedFor, setClosedFor] = useState<string | null>(null);
   // The share bar moves up while the comment bar sits at the foot (src/styles/index.css).
   useEffect(() => {
     if (!isTouch) return undefined;
@@ -239,30 +346,28 @@ export function SelectionComment() {
       delete document.documentElement.dataset.commentBar;
     };
   }, [isTouch]);
-  if (comments === null || chosen === null || !comments.counts.commentsEnabled) return null;
-  if (runningPauseEnd(comments.counts.commentsPausedUntil, new Date()) !== null) return null;
+  if (comments === null || chosen === null) return null;
+  const mayComment = mayCommentNow(comments.counts);
+  const showsCard = showsCardFor(chosen, closedFor);
+  // With comments off or paused there is no bar, but a word's meaning still shows.
+  if (!mayComment && !showsCard) return null;
   const { quote } = chosen.words;
   /** Opens the stanza's panel at the words and lets the selection go. */
   function onComment() {
     comments?.openPanel(quote.startBlock, quote);
     window.getSelection()?.removeAllRanges();
   }
-  if (isTouch) {
-    // On the body, so the foot of the window is the bar's place whatever holds the text.
-    return createPortal(
-      <div className="tmc-select-bar" role="region" aria-label={t('reader.partComments.barLabel')}>
-        <span dir="auto" className="tmc-select-bar__words">
-          “{quoteForReading(quote.text)}”
-        </span>
-        <CommentButton
-          words={chosen.words}
-          className="tmc-select-bar__button"
-          onComment={onComment}
-        />
-      </div>,
-      document.body,
+  if (showsCard) {
+    return (
+      <WordCardInPlace
+        chosen={chosen}
+        isTouch={isTouch}
+        onComment={mayComment ? onComment : null}
+        onClose={() => setClosedFor(choiceOf(chosen))}
+      />
     );
   }
+  if (isTouch) return <TouchBar words={chosen.words} onComment={onComment} />;
   // After the stanza the selection ends in, so it is the next Tab stop after the words.
   const slot =
     document.querySelector(`[data-selection-slot="${String(quote.endBlock)}"]`) ?? document.body;
