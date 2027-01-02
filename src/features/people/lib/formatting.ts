@@ -5,6 +5,7 @@
  *
  * Who calls it: ProfileBand, ProfileAvatar and ProfileStats.
  */
+import { firstLetterOf } from '@/lib/first-letter';
 import { dateLocaleFor } from '@/lib/romania-time';
 
 /**
@@ -49,6 +50,6 @@ export function initialsOf(name: string): string {
     .trim()
     .split(/\s+/)
     .filter((word) => word !== '');
-  const letters = words.slice(0, 2).map((word) => Array.from(word)[0] ?? '');
+  const letters = words.slice(0, 2).map(firstLetterOf);
   return letters.join('').toLocaleUpperCase();
 }

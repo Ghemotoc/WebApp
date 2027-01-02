@@ -2030,6 +2030,8 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('account_deletions', 'kept', 0, 'the record that the account was deleted, with no personal data in it'),
     ('account_last_used', 'delete', 1, null),
     ('age_check_attempts', 'delete', 1, null),
+    ('phone_addresses', 'delete', 1, null),
+    ('push_outbox', 'delete', 1, null),
     ('age_check_sessions', 'delete', 1, null),
     ('age_proof_files', 'delete', 1, 'the files themselves leave Storage through the sweep (storage_files_to_sweep())'),
     ('age_proof_guardian_links', 'delete', 1, null),
@@ -2228,6 +2230,23 @@ ALTER FUNCTION "public"."account_last_used_on"("target_user_id" "uuid") OWNER TO
 
 
 COMMENT ON FUNCTION "public"."account_last_used_on"("target_user_id" "uuid") IS 'Internal: the last day an account was made, logged in to, open in the app or kept from closing (INACTIVE-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."account_may_get_phone_notifications"("target_user_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.account_state(target_user_id) not in (
+    'deleted', 'email_unconfirmed', 'banned', 'suspended', 'staff_account', 'waitlisted',
+    'age_check_failed', 'age_check_pending', 'minor_not_admitted', 'awaiting_parental_consent');
+$$;
+
+
+ALTER FUNCTION "public"."account_may_get_phone_notifications"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."account_may_get_phone_notifications"("target_user_id" "uuid") IS 'Internal: false for an account that can''t use the site as a member, so it gets nothing on a phone (S1-E16-42a).';
 
 
 
@@ -17449,6 +17468,29 @@ COMMENT ON FUNCTION "public"."admin_waiting_decision_email_count"() IS 'Staff: h
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_waiting_link_pictures"() RETURNS integer
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: the database decides who may know the number, never the page (architecture 1.8.1).
+  if not public.staff_may('safeguarding', 'view') then
+    raise exception 'Only safeguarding staff can see this.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the worker tries every two minutes, so a file that waits for 30 needs a person.
+  return (select count(*)::integer from public.link_card_files_to_delete
+          where link_card_files_to_delete.created_at < now() - interval '30 minutes');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_waiting_link_pictures"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_waiting_link_pictures"() IS 'Safeguarding staff: how many link picture files have waited for more than 30 minutes to be deleted (S1-E10-45).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_waitlist"("wanted_interest" "text" DEFAULT NULL::"text", "wanted_country" "text" DEFAULT NULL::"text", "page_size" integer DEFAULT 50, "page_offset" integer DEFAULT 0) RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -22867,6 +22909,16 @@ declare
   meaning_ids uuid[];
   first_languages text[] := case when coalesce(btrim(languages_first), '') <> ''
     then string_to_array(replace(languages_first, ' ', ''), ',') end;
+  -- S1-E5-59: a word can fit thousands of stories ("ma", "the"). Only this many, the most popular,
+  -- are scored by relevance; reading every title and word list is what ran past the time limit.
+  scored_limit constant integer := 500;
+  -- S1-E5-59: stories whose title is exactly the search. They are always scored and come first.
+  -- Found through the index stories_folded_title. A title hidden by moderators doesn't count, so
+  -- the order never gives it away.
+  exact_title_ids uuid[] := case when list_kind = 'search' then array(
+    select stories.id from public.stories
+    where stories.deleted_at is null and stories.title_hidden_at is null
+      and public.search_fold(stories.title) = public.search_fold(list_key)) end;
 begin
   -- Step 1: check what was asked for.
   if list_kind is null or not public.is_story_list_kind(list_kind) then
@@ -22968,19 +23020,45 @@ begin
            or public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
                                                  highest_rating, left_out_labels))
   ),
-  -- Step 2a: a search's word score, read from the kept search row instead of building it again
-  -- for every story, and (SEARCH-2d) whether the words matched at all.
-  scored as (
+  -- Step 2a (S1-E5-59): a search by relevance numbers its matches by the popularity kept in
+  -- story_scores, the reader's languages first. No title or word list is read for this.
+  ranked as (
     select listed.*,
-      case when ordering = 'relevance' then
-        (case when public.search_fold(listed.title) like search_pattern then 2 else 0 end)
+      case when ordering = 'relevance' then row_number() over (order by
+        case when first_languages is not null then listed.language_code = any(first_languages) end desc,
+        -- Almost every classic still has popularity 0, so the title decides first: the search as
+        -- whole words in the title, then inside it. The kept search text starts with the title
+        -- without accents, so nothing is folded here.
+        case when ' ' || left(words.search_text, char_length(listed.title) + 3) || ' '
+                  like '% ' || btrim(search_pattern, '%') || ' %' then 2
+             when left(words.search_text, char_length(listed.title) + 3) like search_pattern then 1
+             else 0 end desc,
+        coalesce(popularity.score, 0) desc, listed.slug) end as popular_place
+    from listed
+    left join public.story_search_documents as words
+      on ordering = 'relevance' and words.story_id = listed.id
+    left join public.story_scores as popularity
+      on ordering = 'relevance' and popularity.story_id = listed.id
+  ),
+  -- Step 2a: a search's word score, read from the kept search row instead of building it again
+  -- for every story, and (SEARCH-2d) whether the words matched at all. Only the first 500 by
+  -- title and popularity, the exact titles and the stories found by meaning get one (S1-E5-59); the others
+  -- follow them in the same order.
+  scored as (
+    select ranked.*,
+      case when wanted.is_scored then
+        (case when public.search_fold(ranked.title) like search_pattern then 2 else 0 end)
         + ts_rank(coalesce(documents.document, ''::tsvector), search_terms) end as word_score,
-      case when ordering = 'relevance' and meaning_ids is not null then
+      case when wanted.is_scored and meaning_ids is not null then
         documents.document @@ search_terms or documents.search_text like search_pattern
         end as is_word_match
-    from listed
+    from ranked
+    cross join lateral (select ordering = 'relevance'
+      and (ranked.popular_place <= scored_limit or ranked.id = any (exact_title_ids)
+           or ranked.id = any (meaning_ids)
+           or ranked.edition_of_story_id = any (meaning_ids)) is true as is_scored) as wanted
     left join public.story_search_documents as documents
-      on ordering = 'relevance' and documents.story_id = listed.id
+      on wanted.is_scored and documents.story_id = ranked.id
   ),
   -- Step 2b (SEARCH-2d): each word match's place among the word matches, best first.
   placed as (
@@ -22995,11 +23073,13 @@ begin
         -- CLASSICS-ORDER (Robert, 27 Nov 2026, 20:33 UTC): stories in the reader's languages
         -- first, then every other language, each part in the list's own order.
         case when first_languages is not null then listed.language_code = any(first_languages) end desc,
+        -- S1-E5-59: a story whose title is exactly the search comes first.
+        case when ordering = 'relevance' then listed.id = any (exact_title_ids) end desc,
         -- Relevance, as story_search_rank(): 2 for the term inside the title, plus the word rank
         -- (word_score, worked out in "scored"). SEARCH-2d: with stories found by meaning, the two
         -- orders are fused by Reciprocal Rank Fusion: 1 / (60 + place among the word matches)
         -- plus 1 / (60 + place among the meaning matches), 60 being the usual constant.
-        case when ordering = 'relevance' and meaning_ids is null then listed.word_score end desc,
+        case when ordering = 'relevance' and meaning_ids is null then listed.word_score end desc nulls last,
         case when ordering = 'relevance' and meaning_ids is not null then
           coalesce(1.0 / (60 + listed.word_place), 0)
           + coalesce(1.0 / (60 + coalesce(array_position(meaning_ids, listed.id),
@@ -29181,16 +29261,25 @@ CREATE OR REPLACE FUNCTION "public"."classic_cover_colour"("story_id" "uuid") RE
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select (array['ink', 'violet', 'raspberry', 'coral', 'orange', 'yellow', 'green', 'turquoise',
+  -- The first eight characters of the ID's hash pick from the twelve, as before, so classics that
+  -- were not blue keep their color. Where that pick is blue (the tenth), the next eight characters
+  -- pick again from the other eleven.
+  select case
+    when ('x' || lpad(substr(md5(story_id::text), 1, 8), 16, '0'))::bit(64)::bigint % 12 <> 9
+    then (array['ink', 'violet', 'raspberry', 'coral', 'orange', 'yellow', 'green', 'turquoise',
                 'sky', 'blue', 'lilac', 'pink'])[
-    1 + (('x' || lpad(substr(md5(story_id::text), 1, 8), 16, '0'))::bit(64)::bigint % 12)::int];
+      1 + (('x' || lpad(substr(md5(story_id::text), 1, 8), 16, '0'))::bit(64)::bigint % 12)::int]
+    else (array['ink', 'violet', 'raspberry', 'coral', 'orange', 'yellow', 'green', 'turquoise',
+                'sky', 'lilac', 'pink'])[
+      1 + (('x' || lpad(substr(md5(story_id::text), 9, 8), 16, '0'))::bit(64)::bigint % 11)::int]
+  end;
 $$;
 
 
 ALTER FUNCTION "public"."classic_cover_colour"("story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."classic_cover_colour"("story_id" "uuid") IS 'The solid colour a classic cover takes, one of the twelve new-look colours picked from the story ID so it never changes (NEWLOOK-1b, 4 Dec 2026).';
+COMMENT ON FUNCTION "public"."classic_cover_colour"("story_id" "uuid") IS 'The solid color a classic cover takes, picked from the story ID so it never changes: one of the cover colors, never the strong blue (NEWLOOK-1b, 4 Dec 2026; S1-E20-06).';
 
 
 
@@ -34842,6 +34931,8 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     AS $$
   values
     ('account_deletions', true, null),
+    ('phone_addresses', true, null),
+    ('push_outbox', false, 'a notification waiting to be sent, deleted once it left; the notification itself is in the copy'),
     ('account_last_used', true, null),
     ('age_check_attempts', true, null),
     ('age_check_sessions', false, 'a short-lived link to a Yoti session, deleted once the result is stored; the result is in the account part'),
@@ -36313,6 +36404,33 @@ ALTER FUNCTION "public"."delete_my_team_message"("target_notification_id" "uuid"
 
 
 COMMENT ON FUNCTION "public"."delete_my_team_message"("target_notification_id" "uuid") IS 'The signed-in person deletes a message from the team, words and notification. Nothing happens for somebody else''s (S1-E10-41).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."delete_phone_address"("phone_address" "text" DEFAULT NULL::"text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  member uuid := (select auth.uid());
+  sign_in uuid := nullif((select auth.jwt()) ->> 'session_id', '')::uuid;
+begin
+  if member is null then
+    raise exception 'Not allowed.' using errcode = 'insufficient_privilege';
+  end if;
+  delete from public.phone_addresses
+  where phone_addresses.user_id = member
+    and (phone_addresses.address = phone_address
+      or (phone_address is null and phone_addresses.session_id = sign_in));
+  return found;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."delete_phone_address"("phone_address" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."delete_phone_address"("phone_address" "text") IS 'The app forgets a phone: notifications switched off, or signing out (S1-E16-42a).';
 
 
 
@@ -40326,6 +40444,46 @@ ALTER FUNCTION "public"."forget_old_activity"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."forget_old_activity"() IS 'Clears last active times more than a day old (S1-E13-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."forget_phones_of_banned_member"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if new.kind = 'ban' then
+    delete from public.phone_addresses where phone_addresses.user_id = new.user_id;
+    delete from public.push_outbox where push_outbox.user_id = new.user_id;
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."forget_phones_of_banned_member"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."forget_phones_of_banned_member"() IS 'Internal: a ban deletes the member''s phone addresses (S1-E16-42a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."forget_phones_of_closed_account"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  delete from public.phone_addresses where phone_addresses.user_id = new.id;
+  delete from public.push_outbox where push_outbox.user_id = new.id;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."forget_phones_of_closed_account"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."forget_phones_of_closed_account"() IS 'Internal: a deleted account keeps no phone address (S1-E16-42a).';
 
 
 
@@ -59891,6 +60049,136 @@ COMMENT ON FUNCTION "public"."person_time_zone"("person_id" "uuid") IS 'Internal
 
 
 
+CREATE OR REPLACE FUNCTION "public"."phone_message_expires_at"("target_user_id" "uuid") RETURNS timestamp with time zone
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(
+    (select min(half_hour) - interval '30 minutes'
+     from generate_series(now() + interval '30 minutes', now() + interval '4 hours', interval '30 minutes') as half_hour
+     where public.instant_email_send_time(target_user_id, half_hour) > half_hour),
+    now() + interval '4 hours');
+$$;
+
+
+ALTER FUNCTION "public"."phone_message_expires_at"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."phone_message_expires_at"("target_user_id" "uuid") IS 'Internal: the latest moment a phone notification may still be delivered to this member (S1-E16-42a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."phone_message_for"("target_user_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  sendable uuid[] := '{}';
+  first_notification public.notifications;
+  waiting record;
+  next_time timestamptz;
+  phones jsonb;
+  writer text;
+begin
+  -- Step 1: a closed or limited account, or a phone that is signed out, gets nothing.
+  delete from public.phone_addresses as phone
+  where phone.user_id = target_user_id
+    and not exists (select 1 from auth.sessions where sessions.id = phone.session_id);
+  select jsonb_agg(jsonb_build_object('id', phone.id, 'address', phone.address, 'platform', phone.platform))
+    into phones from public.phone_addresses as phone
+  where phone.user_id = target_user_id and phone.last_opened_at > now() - interval '90 days';
+  if phones is null or not public.account_may_get_phone_notifications(target_user_id) then
+    delete from public.push_outbox where push_outbox.user_id = target_user_id;
+    return null;
+  end if;
+  -- Step 2: under 18 or unknown age, not at night, even when the sender runs late.
+  next_time := public.instant_email_send_time(target_user_id, now());
+  if next_time > now() then
+    update public.push_outbox set send_after = next_time
+    where push_outbox.user_id = target_user_id and push_outbox.send_after <= now();
+    return null;
+  end if;
+  -- Step 3: check every waiting row as the recipient sees it now.
+  perform public.email_worker_act_as(target_user_id);
+  for waiting in
+    select outbox.id as outbox_id, notice as notification
+    from public.push_outbox as outbox
+    join public.notifications as notice on notice.id = outbox.notification_id
+    where outbox.user_id = target_user_id and outbox.send_after <= now()
+      and (outbox.claimed_at is null or outbox.claimed_at < now() - interval '15 minutes')
+    order by notice.created_at
+    for update of outbox skip locked
+  loop
+    if public.phone_notification_may_send(waiting.notification) then
+      sendable := sendable || waiting.outbox_id;
+      first_notification := case when first_notification.id is null
+                                 then waiting.notification else first_notification end;
+    else
+      delete from public.push_outbox where push_outbox.id = waiting.outbox_id;
+    end if;
+  end loop;
+  if first_notification.id is null then
+    return null;
+  end if;
+  -- Step 4: claim them. Several become one message with no name (Nora: one in the morning).
+  update public.push_outbox set claimed_at = now(), attempts = push_outbox.attempts + 1
+  where push_outbox.id = any (sendable);
+  select coalesce(nullif(btrim(profiles.pen_name), ''), profiles.handle) into writer
+  from public.stories join public.profiles on profiles.id = stories.user_id
+  where stories.id = first_notification.story_id;
+  return jsonb_build_object(
+    'outbox_ids', to_jsonb(sendable),
+    'language', (select coalesce(profiles.locale, 'ro') from public.profiles where profiles.id = target_user_id),
+    'kind', case when cardinality(sendable) > 1 then 'several' else first_notification.kind::text end,
+    'notification_id', first_notification.id,
+    'writer_name', case when cardinality(sendable) > 1 then null else writer end,
+    'expires_at', public.phone_message_expires_at(target_user_id),
+    'phones', phones);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."phone_message_for"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."phone_message_for"("target_user_id" "uuid") IS 'Internal: one recipient''s due notifications as one message, after the checks of the moment (S1-E16-42a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."phone_notification_may_send"("target" "public"."notifications") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: still unread, and not older than two days (a later one is no news).
+  if target.read_at is not null or target.created_at < now() - interval '2 days' then
+    return false;
+  end if;
+  -- Step 2: never anything for an Adult story or chapter, to anybody (Vera, Terms 1.4).
+  if exists (select 1 from public.stories
+             where stories.id = target.story_id and stories.rating = '18_plus')
+     or exists (select 1 from public.chapters
+             where chapters.id = target.chapter_id and chapters.own_rating = '18_plus') then
+    return false;
+  end if;
+  -- Step 3: still follows (writer, story or series), and in the class when it is class-only.
+  if not exists (select 1 from public.new_chapter_audience(target.story_id) as followers(id)
+                 where followers.id = target.user_id) then
+    return false;
+  end if;
+  -- Step 4: everything the Notifications page checks: blocks, age, country, state of the chapter.
+  return public.notification_is_shown(target);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."phone_notification_may_send"("target" "public"."notifications") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."phone_notification_may_send"("target" "public"."notifications") IS 'Internal: the checks made just before a phone notification goes out (S1-E16-42a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."pick_character_names"("wanted_kind" "text", "wanted_slug" "text", "wanted_letter" "text", "with_meaning" boolean, "how_many" integer) RETURNS SETOF bigint
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -63641,6 +63929,30 @@ COMMENT ON FUNCTION "public"."purge_old_writing_days"() IS 'Job: deletes writing
 
 
 
+CREATE OR REPLACE FUNCTION "public"."purge_phone_notifications"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  removed integer;
+begin
+  delete from public.phone_addresses as phone
+  where phone.last_opened_at < now() - interval '90 days'
+     or not exists (select 1 from auth.sessions where sessions.id = phone.session_id);
+  get diagnostics removed = row_count;
+  delete from public.push_outbox where push_outbox.created_at < now() - interval '2 days';
+  return removed;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_phone_notifications"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_phone_notifications"() IS 'pg_cron deletes phone addresses unopened for 90 days or signed out, and stale waiting rows (S1-E16-42a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."purge_public_form_sends"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -63829,6 +64141,91 @@ COMMENT ON FUNCTION "public"."purge_unfinished_social_sign_ups"() IS 'Internal: 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."push_worker_claim"("worker_key" "text", "batch_size" integer DEFAULT 50) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  saved_claims text := current_setting('request.jwt.claims', true);
+  recipient uuid;
+  message jsonb;
+  claimed jsonb := '[]'::jsonb;
+begin
+  -- Step 1: only our sender may ask.
+  if not public.email_worker_key_matches(worker_key) then
+    raise exception 'Not allowed.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: switched off: nothing goes out, and what waited is dropped.
+  if not public.is_feature_enabled('phone_notifications') then
+    delete from public.push_outbox;
+    return claimed;
+  end if;
+  -- Step 3: one message for each recipient with something due, oldest first.
+  for recipient in
+    select push_outbox.user_id from public.push_outbox
+    where push_outbox.send_after <= now() and push_outbox.attempts < 3
+      and (push_outbox.claimed_at is null or push_outbox.claimed_at < now() - interval '15 minutes')
+    group by push_outbox.user_id
+    order by min(push_outbox.send_after)
+    limit least(greatest(coalesce(batch_size, 50), 1), 100)
+  loop
+    message := public.phone_message_for(recipient);
+    if message is not null then
+      claimed := claimed || message;
+    end if;
+  end loop;
+  perform public.email_worker_act_as(null, saved_claims);
+  return claimed;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."push_worker_claim"("worker_key" "text", "batch_size" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."push_worker_claim"("worker_key" "text", "batch_size" integer) IS 'The sender''s list of due phone notifications, checked at this moment; needs the worker key (S1-E16-42a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."push_worker_finish"("worker_key" "text", "sent_ids" "uuid"[], "failed_ids" "uuid"[], "dead_address_ids" "uuid"[]) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  sent integer;
+  failed integer;
+begin
+  if not public.email_worker_key_matches(worker_key) then
+    raise exception 'Not allowed.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 1: an address that no longer works is forgotten after this one try.
+  delete from public.phone_addresses where phone_addresses.id = any (coalesce(dead_address_ids, '{}'));
+  -- Step 2: sent rows go at once; failed ones after the third try or when no phone is left.
+  delete from public.push_outbox where push_outbox.id = any (coalesce(sent_ids, '{}'));
+  get diagnostics sent = row_count;
+  delete from public.push_outbox
+  where push_outbox.id = any (coalesce(failed_ids, '{}'))
+    and (push_outbox.attempts >= 3 or not exists (
+      select 1 from public.phone_addresses where phone_addresses.user_id = push_outbox.user_id));
+  get diagnostics failed = row_count;
+  -- Step 3: the day's totals (Bucharest day), with no names.
+  insert into public.push_daily_counts (day, sent_count, failed_count)
+  values ((now() at time zone 'Europe/Bucharest')::date, sent, failed)
+  on conflict (day) do update set
+    sent_count = push_daily_counts.sent_count + excluded.sent_count,
+    failed_count = push_daily_counts.failed_count + excluded.failed_count,
+    updated_at = now();
+end;
+$$;
+
+
+ALTER FUNCTION "public"."push_worker_finish"("worker_key" "text", "sent_ids" "uuid"[], "failed_ids" "uuid"[], "dead_address_ids" "uuid"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."push_worker_finish"("worker_key" "text", "sent_ids" "uuid"[], "failed_ids" "uuid"[], "dead_address_ids" "uuid"[]) IS 'The sender reports sent, failed and dead phone addresses; only totals are kept (S1-E16-42a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."queue_appeal_outcome"("appeal" "public"."appeals") RETURNS "void"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -63963,6 +64360,29 @@ ALTER FUNCTION "public"."queue_message_email"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."queue_message_email"() IS 'Internal trigger: queues one email per chat for a new private message (IDEAS-2 idea 6).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."queue_phone_notification"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if public.is_feature_enabled('phone_notifications')
+     and exists (select 1 from public.phone_addresses where phone_addresses.user_id = new.user_id) then
+    insert into public.push_outbox (user_id, notification_id, send_after)
+    values (new.user_id, new.id, public.instant_email_send_time(new.user_id, now()))
+    on conflict (notification_id) do nothing;
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."queue_phone_notification"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."queue_phone_notification"() IS 'Internal: queues a phone notification for a new chapter or a finished story (S1-E16-42a).';
 
 
 
@@ -71334,6 +71754,39 @@ COMMENT ON FUNCTION "public"."run_notification_jobs"() IS 'Turns waiting chapter
 
 
 
+CREATE OR REPLACE FUNCTION "public"."run_push_worker"() RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  worker_url text;
+  worker_key text;
+begin
+  select decrypted_secret into worker_url from vault.decrypted_secrets where name = 'push_worker_url';
+  select decrypted_secret into worker_key from vault.decrypted_secrets where name = 'email_worker_key';
+  if coalesce(worker_url, '') = '' or coalesce(worker_key, '') = ''
+     or not public.is_feature_enabled('phone_notifications')
+     or not exists (select 1 from public.push_outbox where push_outbox.send_after <= now()) then
+    return false;
+  end if;
+  perform net.http_post(
+    url := worker_url,
+    headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
+    body := '{}'::jsonb,
+    -- A run of many phones takes long; a cut-off run would send the same message again.
+    timeout_milliseconds := 50000);
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."run_push_worker"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."run_push_worker"() IS 'pg_cron wakes the phone notification sender when something is due (S1-E16-42a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."run_retention_jobs"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -71605,7 +72058,8 @@ begin
   if shown_country is not null and shown_country <> 'ZZ' and not is_covered then
     perform public.note_safety_contact_gap(shown_country);
   end if;
-  -- Step 3: the country's contacts, or the directories (Q9c).
+  -- Step 3: the country's contacts, or the directories (Q9c). A youth crisis line with the number of the
+  -- children's helpline is left out, because the same number already stands above it (S1-E10-46).
   return query
     select case when is_covered then shown_country end,
       contacts.kind, contacts.label, contacts.phone_number, contacts.link,
@@ -71613,6 +72067,11 @@ begin
     from public.safety_contacts as contacts
     where contacts.country_code = case when is_covered then shown_country else 'ZZ' end
       and contacts.kind = any (shown_kinds)
+      and not (contacts.kind = 'crisis_youth' and exists (
+        select 1 from public.safety_contacts as helplines
+        where helplines.country_code = contacts.country_code and helplines.kind = 'child_helpline'
+          and regexp_replace(helplines.phone_number, '[^0-9+]', '', 'g')
+            = regexp_replace(contacts.phone_number, '[^0-9+]', '', 'g')))
     order by array_position(shown_kinds, contacts.kind), contacts.position;
 end;
 $_$;
@@ -71621,7 +72080,7 @@ $_$;
 ALTER FUNCTION "public"."safety_contacts_for"("wanted_country" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."safety_contacts_for"("wanted_country" "text") IS 'The safety contacts of a country (or of the caller''s account), or the international directories (APPS-3d; S1-E10-13a).';
+COMMENT ON FUNCTION "public"."safety_contacts_for"("wanted_country" "text") IS 'The safety contacts of a country (or of the caller''s account), each helpline once, or the international directories. Anyone may use it, signed out too, because nobody in danger should have to log in (APPS-3d; S1-E10-13a; S1-E10-46).';
 
 
 
@@ -72254,6 +72713,53 @@ ALTER FUNCTION "public"."save_one_name"("wanted_language" "text", "kind" "text",
 
 
 COMMENT ON FUNCTION "public"."save_one_name"("wanted_language" "text", "kind" "text", "key" "text", "new_name" "text") IS 'Internal: stores one name of a genre, mood or tag in a language, or says why not (S1-E18-16).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."save_phone_address"("phone_address" "text", "phone_platform" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  member uuid := (select auth.uid());
+  sign_in uuid := nullif((select auth.jwt()) ->> 'session_id', '')::uuid;
+begin
+  -- Step 1: a signed-in member on a signed-in phone.
+  if member is null or sign_in is null then
+    raise exception 'Not allowed.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: switched off, or an account that gets nothing: store nothing (Vera).
+  if not public.is_feature_enabled('phone_notifications')
+     or not public.account_may_get_phone_notifications(member) then
+    return false;
+  end if;
+  -- Step 3: one address belongs to one member. Someone else signed in on this phone before.
+  delete from public.phone_addresses
+  where phone_addresses.address = phone_address and phone_addresses.user_id <> member;
+  -- Step 4: a new address for the same sign-in replaces the old one.
+  delete from public.phone_addresses
+  where phone_addresses.user_id = member and phone_addresses.session_id = sign_in
+    and phone_addresses.address <> phone_address;
+  -- Step 5: save it, or note that the app was opened again.
+  insert into public.phone_addresses (user_id, address, platform, session_id)
+  values (member, phone_address, phone_platform, sign_in)
+  on conflict (address) do update set
+    platform = excluded.platform, session_id = excluded.session_id,
+    last_opened_at = now(), updated_at = now();
+  -- Step 6: nobody needs more than ten phones.
+  delete from public.phone_addresses
+  where phone_addresses.id in (
+    select kept.id from public.phone_addresses as kept where kept.user_id = member
+    order by kept.last_opened_at desc offset 10);
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_phone_address"("phone_address" "text", "phone_platform" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."save_phone_address"("phone_address" "text", "phone_platform" "text") IS 'The app saves the phone that asked for notifications; stores nothing while phone_notifications is off (S1-E16-42a).';
 
 
 
@@ -94809,6 +95315,36 @@ COMMENT ON TABLE "public"."paragraph_shares" IS 'kind: platform. How many times 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."phone_addresses" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "address" "text" NOT NULL,
+    "platform" "text" NOT NULL,
+    "session_id" "uuid" NOT NULL,
+    "last_opened_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "phone_addresses_address_length" CHECK ((("char_length"("address") >= 16) AND ("char_length"("address") <= 4096))),
+    CONSTRAINT "phone_addresses_platform_known" CHECK (("platform" = ANY (ARRAY['ios'::"text", 'android'::"text"])))
+);
+
+
+ALTER TABLE "public"."phone_addresses" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."phone_addresses" IS 'kind: user_action
+A phone that asked for notifications: its address from Apple or Google, iPhone or Android, and two dates (S1-E16-42a). Only the sender reads it.';
+
+
+
+COMMENT ON COLUMN "public"."phone_addresses"."session_id" IS 'The number of the sign-in on that phone; without a live sign-in nothing is sent.';
+
+
+
+COMMENT ON COLUMN "public"."phone_addresses"."last_opened_at" IS 'When the app was last opened there; after 90 days the row is deleted.';
+
+
+
 CREATE SEQUENCE IF NOT EXISTS "public"."picture_case_reference_seq"
     START WITH 1
     INCREMENT BY 1
@@ -94920,6 +95456,44 @@ ALTER TABLE "public"."public_form_sends" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."public_form_sends" IS 'kind: platform
 One row per message that counted towards the public forms'' limit: the form, the time and two keyed hashes, never an address or an IP address; removed within two days (S1-E10-19).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."push_daily_counts" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "day" "date" NOT NULL,
+    "sent_count" integer DEFAULT 0 NOT NULL,
+    "failed_count" integer DEFAULT 0 NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."push_daily_counts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."push_daily_counts" IS 'kind: platform
+How many phone notifications were sent and failed each day, with no names (S1-E16-42a).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."push_outbox" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "notification_id" "uuid" NOT NULL,
+    "send_after" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "claimed_at" timestamp with time zone,
+    "attempts" integer DEFAULT 0 NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."push_outbox" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."push_outbox" IS 'kind: user_action
+Phone notifications still to be sent, deleted once sent, so no list of who got what is kept (S1-E16-42a).';
 
 
 
@@ -97946,6 +98520,16 @@ ALTER TABLE ONLY "public"."parental_consents"
 
 
 
+ALTER TABLE ONLY "public"."phone_addresses"
+    ADD CONSTRAINT "phone_addresses_address_once" UNIQUE ("address");
+
+
+
+ALTER TABLE ONLY "public"."phone_addresses"
+    ADD CONSTRAINT "phone_addresses_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."picture_checks"
     ADD CONSTRAINT "picture_checks_one_row_per_file" UNIQUE ("bucket", "path");
 
@@ -97993,6 +98577,26 @@ ALTER TABLE ONLY "public"."public_notices"
 
 ALTER TABLE ONLY "public"."public_notices"
     ADD CONSTRAINT "public_notices_reference_key" UNIQUE ("reference");
+
+
+
+ALTER TABLE ONLY "public"."push_daily_counts"
+    ADD CONSTRAINT "push_daily_counts_day_once" UNIQUE ("day");
+
+
+
+ALTER TABLE ONLY "public"."push_daily_counts"
+    ADD CONSTRAINT "push_daily_counts_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."push_outbox"
+    ADD CONSTRAINT "push_outbox_notification_once" UNIQUE ("notification_id");
+
+
+
+ALTER TABLE ONLY "public"."push_outbox"
+    ADD CONSTRAINT "push_outbox_pkey" PRIMARY KEY ("id");
 
 
 
@@ -99785,6 +100389,10 @@ CREATE INDEX "parental_consents_user_id" ON "public"."parental_consents" USING "
 
 
 
+CREATE INDEX "phone_addresses_user_id_fk_idx" ON "public"."phone_addresses" USING "btree" ("user_id");
+
+
+
 CREATE INDEX "picture_checks_bucket_path_index" ON "public"."picture_checks" USING "btree" ("bucket", "path");
 
 
@@ -99866,6 +100474,14 @@ CREATE INDEX "public_notices_support_ticket_id_fk_idx" ON "public"."public_notic
 
 
 CREATE INDEX "public_notices_unmatched_idx" ON "public"."public_notices" USING "btree" ("received_at") WHERE (("case_id" IS NULL) AND ("closed_at" IS NULL));
+
+
+
+CREATE INDEX "push_outbox_due" ON "public"."push_outbox" USING "btree" ("send_after") WHERE ("claimed_at" IS NULL);
+
+
+
+CREATE INDEX "push_outbox_user_id_fk_idx" ON "public"."push_outbox" USING "btree" ("user_id");
 
 
 
@@ -101089,6 +101705,14 @@ CREATE OR REPLACE TRIGGER "follows_users_set_updated_at" BEFORE UPDATE ON "publi
 
 
 
+CREATE OR REPLACE TRIGGER "forget_phones_on_account_close" AFTER UPDATE OF "deleted_at" ON "public"."profiles" FOR EACH ROW WHEN ((("old"."deleted_at" IS NULL) AND ("new"."deleted_at" IS NOT NULL))) EXECUTE FUNCTION "public"."forget_phones_of_closed_account"();
+
+
+
+CREATE OR REPLACE TRIGGER "forget_phones_on_ban" AFTER INSERT ON "public"."sanctions" FOR EACH ROW EXECUTE FUNCTION "public"."forget_phones_of_banned_member"();
+
+
+
 CREATE OR REPLACE TRIGGER "forum_names_set_updated_at" BEFORE UPDATE ON "public"."forum_names" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -101518,6 +102142,10 @@ CREATE OR REPLACE TRIGGER "public_notices_keep_text" AFTER UPDATE OF "case_id" O
 
 
 CREATE OR REPLACE TRIGGER "public_notices_set_updated_at" BEFORE UPDATE ON "public"."public_notices" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "queue_phone_notification" AFTER INSERT ON "public"."notifications" FOR EACH ROW WHEN (("new"."kind" = ANY (ARRAY['new_chapter'::"public"."notification_kind", 'story_completed'::"public"."notification_kind"]))) EXECUTE FUNCTION "public"."queue_phone_notification"();
 
 
 
@@ -103758,6 +104386,11 @@ ALTER TABLE ONLY "public"."parental_consents"
 
 
 
+ALTER TABLE ONLY "public"."phone_addresses"
+    ADD CONSTRAINT "phone_addresses_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."picture_checks"
     ADD CONSTRAINT "picture_checks_case_id_fkey" FOREIGN KEY ("case_id") REFERENCES "public"."cases"("id");
 
@@ -103835,6 +104468,16 @@ ALTER TABLE ONLY "public"."public_notices"
 
 ALTER TABLE ONLY "public"."public_notices"
     ADD CONSTRAINT "public_notices_support_ticket_id_fkey" FOREIGN KEY ("support_ticket_id") REFERENCES "public"."support_tickets"("id") ON DELETE SET NULL;
+
+
+
+ALTER TABLE ONLY "public"."push_outbox"
+    ADD CONSTRAINT "push_outbox_notification_id_fkey" FOREIGN KEY ("notification_id") REFERENCES "public"."notifications"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."push_outbox"
+    ADD CONSTRAINT "push_outbox_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -106461,6 +107104,13 @@ CREATE POLICY "parental_consents_select_own" ON "public"."parental_consents" FOR
 
 
 
+ALTER TABLE "public"."phone_addresses" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "phone_addresses_server_only" ON "public"."phone_addresses" TO "service_role" USING (true) WITH CHECK (true);
+
+
+
 ALTER TABLE "public"."picture_checks" ENABLE ROW LEVEL SECURITY;
 
 
@@ -106554,6 +107204,20 @@ ALTER TABLE "public"."public_notices" ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "public_notices_select_moderation" ON "public"."public_notices" FOR SELECT TO "authenticated" USING ("public"."may_see_case"(COALESCE(( SELECT "cases"."is_safeguarding"
    FROM "public"."cases"
   WHERE ("cases"."id" = "public_notices"."case_id")), ("reason" = ANY (ARRAY['child_sexual_content'::"public"."report_reason", 'threat_to_minor'::"public"."report_reason"])))));
+
+
+
+ALTER TABLE "public"."push_daily_counts" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "push_daily_counts_server_only" ON "public"."push_daily_counts" TO "service_role" USING (true) WITH CHECK (true);
+
+
+
+ALTER TABLE "public"."push_outbox" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "push_outbox_server_only" ON "public"."push_outbox" TO "service_role" USING (true) WITH CHECK (true);
 
 
 
@@ -107765,6 +108429,10 @@ REVOKE ALL ON FUNCTION "public"."account_is_new"("target_user_id" "uuid") FROM P
 
 
 REVOKE ALL ON FUNCTION "public"."account_last_used_on"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."account_may_get_phone_notifications"("target_user_id" "uuid") FROM PUBLIC;
 
 
 
@@ -109654,6 +110322,11 @@ GRANT ALL ON FUNCTION "public"."admin_user_lookup"("search_text" "text") TO "aut
 
 REVOKE ALL ON FUNCTION "public"."admin_waiting_decision_email_count"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_waiting_decision_email_count"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_waiting_link_pictures"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_waiting_link_pictures"() TO "authenticated";
 
 
 
@@ -112305,6 +112978,11 @@ GRANT ALL ON FUNCTION "public"."delete_my_team_message"("target_notification_id"
 
 
 
+REVOKE ALL ON FUNCTION "public"."delete_phone_address"("phone_address" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."delete_phone_address"("phone_address" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."delete_plan_act"("story_slug" "text", "act_id" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."delete_plan_act"("story_slug" "text", "act_id" "text") TO "authenticated";
 
@@ -112874,6 +113552,14 @@ REVOKE ALL ON FUNCTION "public"."forget_class_points_of_member"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."forget_old_activity"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."forget_phones_of_banned_member"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."forget_phones_of_closed_account"() FROM PUBLIC;
 
 
 
@@ -115669,6 +116355,18 @@ REVOKE ALL ON FUNCTION "public"."person_time_zone"("person_id" "uuid") FROM PUBL
 
 
 
+REVOKE ALL ON FUNCTION "public"."phone_message_expires_at"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."phone_message_for"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."phone_notification_may_send"("target" "public"."notifications") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."pick_character_names"("wanted_kind" "text", "wanted_slug" "text", "wanted_letter" "text", "with_meaning" boolean, "how_many" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."pick_character_names"("wanted_kind" "text", "wanted_slug" "text", "wanted_letter" "text", "with_meaning" boolean, "how_many" integer) TO "anon";
 GRANT ALL ON FUNCTION "public"."pick_character_names"("wanted_kind" "text", "wanted_slug" "text", "wanted_letter" "text", "with_meaning" boolean, "how_many" integer) TO "authenticated";
@@ -116205,6 +116903,10 @@ REVOKE ALL ON FUNCTION "public"."purge_old_writing_days"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."purge_phone_notifications"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."purge_public_form_sends"() FROM PUBLIC;
 
 
@@ -116233,6 +116935,16 @@ REVOKE ALL ON FUNCTION "public"."purge_unfinished_social_sign_ups"() FROM PUBLIC
 
 
 
+REVOKE ALL ON FUNCTION "public"."push_worker_claim"("worker_key" "text", "batch_size" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."push_worker_claim"("worker_key" "text", "batch_size" integer) TO "anon";
+
+
+
+REVOKE ALL ON FUNCTION "public"."push_worker_finish"("worker_key" "text", "sent_ids" "uuid"[], "failed_ids" "uuid"[], "dead_address_ids" "uuid"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."push_worker_finish"("worker_key" "text", "sent_ids" "uuid"[], "failed_ids" "uuid"[], "dead_address_ids" "uuid"[]) TO "anon";
+
+
+
 REVOKE ALL ON FUNCTION "public"."queue_appeal_outcome"("appeal" "public"."appeals") FROM PUBLIC;
 
 
@@ -116250,6 +116962,10 @@ REVOKE ALL ON FUNCTION "public"."queue_instant_email"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."queue_message_email"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."queue_phone_notification"() FROM PUBLIC;
 
 
 
@@ -117174,6 +117890,10 @@ REVOKE ALL ON FUNCTION "public"."run_notification_jobs"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."run_push_worker"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."run_retention_jobs"() FROM PUBLIC;
 
 
@@ -117338,6 +118058,11 @@ GRANT ALL ON FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") TO
 
 
 REVOKE ALL ON FUNCTION "public"."save_one_name"("wanted_language" "text", "kind" "text", "key" "text", "new_name" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."save_phone_address"("phone_address" "text", "phone_platform" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_phone_address"("phone_address" "text", "phone_platform" "text") TO "authenticated";
 
 
 
@@ -120661,6 +121386,10 @@ GRANT SELECT ON TABLE "public"."paragraph_shares" TO "authenticated";
 
 
 
+GRANT ALL ON TABLE "public"."phone_addresses" TO "service_role";
+
+
+
 GRANT UPDATE ON SEQUENCE "public"."picture_case_reference_seq" TO "service_role";
 
 
@@ -120684,6 +121413,14 @@ GRANT SELECT ON TABLE "public"."prompt_picks" TO "authenticated";
 
 
 GRANT SELECT,REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."public_form_sends" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."push_daily_counts" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."push_outbox" TO "service_role";
 
 
 

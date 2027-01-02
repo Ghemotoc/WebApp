@@ -4,8 +4,9 @@
  * "Finish chapter 14" as the page's one raspberry button and "Story page" beside it).
  *
  * It shows the story the member read last, the first one the Library lists. When a chapter came
- * out after the member's place was saved, the small line above the title says so in words
- * ("New chapter from inkwolf"), never with a dot; otherwise it says "Continue reading". The main
+ * out after the member's place was saved, the facts line under the title starts with it in words
+ * ("New chapter from inkwolf"), never with a dot; otherwise it starts with "Continue reading". No
+ * small label stands above the title (S1-E20-11, board R9-Home). The main
  * button follows the reader (the reading thread, feature 1 of the handover): "Finish chapter 14"
  * part-way through a chapter, "Start chapter 15" once it is read and another follows, else
  * "Continue chapter 14". With nothing in progress the block isn't drawn.
@@ -56,7 +57,7 @@ function mainButtonWords(item: ContinueReadingItem, t: Translate): string {
 }
 
 /**
- * The writer and the chapter under the title, "of N" only once a last chapter is marked (CALM-6).
+ * The writer and the chapter, "of N" only once a last chapter is marked (CALM-6).
  *
  * @param item - the story and the reader's place
  * @param t - the hub namespace's translate function
@@ -72,6 +73,35 @@ function placeLine(item: ContinueReadingItem, t: Translate): string {
       named: 'hub.continue.placeNamed',
     },
     { writer: item.story.writer.displayName },
+  );
+}
+
+/**
+ * The facts line under the title: "New chapter from inkwolf · Ch 14 of 22" when a chapter came
+ * out, else "Continue reading · inkwolf · chapter 14 of 22". The first part is in bold and takes
+ * the place of the small label that stood above the title (S1-E20-11).
+ *
+ * @param props.item - the story and the reader's place
+ * @param props.hasNewChapter - whether a chapter came out since the place was saved
+ * @returns the line
+ */
+function FactsLine({ item, hasNewChapter }: { item: ContinueReadingItem; hasNewChapter: boolean }) {
+  const { t } = useHubTranslation();
+  // The bold first words already name the writer of a new chapter, so the place is the short one.
+  const first = hasNewChapter
+    ? t('hub.home.newChapter.eyebrowNew', { writer: item.story.writer.displayName })
+    : t('hub.continue.heading');
+  const place = hasNewChapter
+    ? chapterOfPhrase(t, item.place.kindPlace, {
+        numberedOf: 'hub.home.sideContinue.place',
+        numbered: 'hub.home.sideContinue.placeNumberOnly',
+        named: 'hub.home.sideContinue.placeNamed',
+      })
+    : placeLine(item, t);
+  return (
+    <p className="m-0 wrap-anywhere text-on-card">
+      <b className="font-semibold">{first}</b> · {place}
+    </p>
   );
 }
 
@@ -113,7 +143,6 @@ export function HomeNewChapter() {
   const item = overview?.continueReading[0] ?? null;
   if (item === null) return null;
   const hasNewChapter = overview?.places[item.story.slug]?.hasNewChapter === true;
-  const line = placeLine(item, t);
   const progress = t('hub.home.newChapter.progress', { percent: Math.round(item.place.percent) });
   return (
     <section
@@ -122,15 +151,10 @@ export function HomeNewChapter() {
     >
       <BlockCover item={item} />
       <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <p className="eyebrow-type m-0 text-on-card">
-          {hasNewChapter
-            ? t('hub.home.newChapter.eyebrowNew', { writer: item.story.writer.displayName })
-            : t('hub.continue.heading')}
-        </p>
         <h2 id="home-new-chapter" className="m-0 type-title break-words text-on-card">
           {item.story.title}
         </h2>
-        <p className="m-0 text-on-card">{line}</p>
+        <FactsLine item={item} hasNewChapter={hasNewChapter} />
         {/* Step 2: the thread line for the place, with its words beside it (board A01). */}
         <div className="flex max-w-[420px] flex-col gap-2 pt-2 pb-2">
           <Meter label={item.story.title} value={item.place.percent} valueText={progress} />

@@ -9,11 +9,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.Dp
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** A value with more letters than this would leave no room for the name beside it. */
 internal const val LONGEST_VALUE = 24
+
+/**
+ * A tile in front of a row's words, such as a forum's icon.
+ *
+ * @property lineStart where the line under the row starts, so that it begins under the words.
+ */
+internal class LeadingTile(val lineStart: Dp, val content: @Composable () -> Unit)
 
 /**
  * The row; all of it is one button.
@@ -25,6 +34,8 @@ internal const val LONGEST_VALUE = 24
  * @param icon decoration in front of [name], or null for none.
  * @param hasArrow false for a row that does something here instead of opening a page.
  * @param color of the icon and the name; the warning color for a deletion.
+ * @param tile a picture tile in front of the name, such as a forum's icon; the line under the row
+ *   then starts under the words.
  */
 @Composable
 internal fun SettingRow(
@@ -36,6 +47,7 @@ internal fun SettingRow(
     icon: ImageVector? = null,
     hasArrow: Boolean = true,
     color: Color = GhemotocTokens.colors.heading,
+    tile: LeadingTile? = null,
 ) {
     val hasRoomForArrow = !hasLargeText()
     val isLong = value != null && value.length > LONGEST_VALUE
@@ -46,7 +58,11 @@ internal fun SettingRow(
         onOpen = onOpen,
         modifier = modifier,
         end = value?.takeUnless { isLong }?.let { RowEnd(it) },
-        before = { if (icon != null) AppIcon(icon, spokenName = null, tint = color) },
+        before = {
+            if (icon != null) AppIcon(icon, spokenName = null, tint = color)
+            tile?.content?.invoke()
+        },
+        lineStart = tile?.lineStart ?: GhemotocSpace.none,
         after = { if (hasArrow && onOpen != null && hasRoomForArrow) ForwardArrow() },
     )
 }

@@ -14,7 +14,7 @@
  * every width reads in the same order. From 1200 px the buttons stand in a third column of 380 px,
  * the same as the side column under them.
  * Who shows it: StoryPage. What it calls: Breadcrumb, StoryCoverArt, StoryFactsLine,
- * StoryHeroActions, StoryLanguageNote.
+ * StoryHeroActions, AlsoInLine.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -32,11 +32,12 @@ import { languageAttributes } from '@/lib/text-direction';
 
 import type { StoryPageData } from '../api/storyPage';
 
+import { AlsoInLine } from './AlsoInLine';
 import { AnthemLine } from './AnthemLine';
 import { ReadInSwitch } from './ReadInSwitch';
 import { StoryFactsLine } from './StoryFactsLine';
 import { StoryHeroActions } from './StoryHeroActions';
-import { StoryLanguageNote, TranslationCredit } from './StoryLanguageNote';
+import { TranslationCredit } from './TranslationCredit';
 
 /**
  * The path above the title: Read, the category, the story.
@@ -90,7 +91,10 @@ function WriterLine({ story }: { story: StoryPageData }) {
   const { t } = useTranslation('reading');
   const { writer } = story;
   if (writer.classicAuthor !== null) {
-    const translator = writer.classicAuthor.translatorName;
+    // "Translated from Romanian by Ana Vlad" (TranslationCredit) says it where the story has it.
+    const isSaidBelow =
+      story.edition?.isOriginal === false && story.edition.translatorName !== null;
+    const translator = isSaidBelow ? null : writer.classicAuthor.translatorName;
     return (
       <p className="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <ClassicAuthorName name={writer.displayName} pageSlug={writer.classicAuthor.pageSlug} />
@@ -187,14 +191,14 @@ export function StoryHero({ story }: { story: StoryPageData }) {
           <div className="min-w-0 min-[768px]:max-w-[380px] min-[1200px]:col-start-3 min-[1200px]:row-span-2 min-[1200px]:row-start-1">
             <StoryHeroActions story={story} />
           </div>
-          {/* The whole blurb, then which language is shown and why (TRANSLATE-1b). */}
+          {/* The whole blurb, then the other languages as links (TRANSLATE-1b). */}
           <div className="flex min-w-0 flex-col gap-3 empty:hidden min-[768px]:col-start-2">
             {story.blurb !== '' && (
               <p {...languageAttributes(story.languageCode)} className="m-0 type-lead text-ink">
                 {story.blurb}
               </p>
             )}
-            <StoryLanguageNote story={story} />
+            <AlsoInLine editions={story.editions} />
           </div>
         </div>
       </PageContainer>

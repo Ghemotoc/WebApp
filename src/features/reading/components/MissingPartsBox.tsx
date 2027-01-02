@@ -34,7 +34,7 @@ export function MissingPartsBox({ story }: { story: StoryPageData }) {
   return (
     <section
       aria-labelledby="why-missing-heading"
-      className="flex flex-col gap-3 rounded-card bg-surface p-6"
+      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
     >
       <h2 id="why-missing-heading" className="m-0 type-subheading text-ink-heading">
         {t('missingParts.whyHeading')}

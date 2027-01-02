@@ -277,5 +277,10 @@
     "orderRemoved": "Vi har fjernet innholdet som er nevnt i pålegget om fjerning. Det er ikke lenger tilgjengelig noe sted i tjenesten vår.",
     "orderActed": "Vi har handlet på bakgrunn av pålegget om fjerning.",
     "orderNoAction": "Vi har ikke fjernet innholdet som er nevnt i pålegget om fjerning. Vi skriver separat og begrunner det."
+  },
+  "phoneNotifications": {
+    "newChapter": "{{name}} har publisert et nytt kapittel.",
+    "storyCompleted": "{{name}} har skrevet ferdig en fortelling.",
+    "several": "Det er nye kapitler å lese."
   }
 }

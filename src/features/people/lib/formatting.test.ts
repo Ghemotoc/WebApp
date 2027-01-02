@@ -44,4 +44,10 @@ describe('initialsOf', () => {
   it('takes one letter of a single word, keeping Romanian letters', () => {
     expect(initialsOf('ștefan')).toBe('Ș');
   });
+
+  it('keeps a letter whole in Hindi, Bengali and Thai', () => {
+    expect(initialsOf('क्षमा शर्मा')).toBe('क्षश');
+    expect(initialsOf('হিমেল')).toBe('হি');
+    expect(initialsOf('แก้ว')).toBe('แก้');
+  });
 });

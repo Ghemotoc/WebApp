@@ -1006,6 +1006,21 @@ object DeleteMyTeamMessageRpc {
     val result: KSerializer<Unit> = Unit.serializer()
 }
 
+/** The database function delete_phone_address(). */
+object DeletePhoneAddressRpc {
+    /** The name to call it by. */
+    const val NAME = "delete_phone_address"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("phone_address") val phoneAddress: String? = null,
+    )
+
+    /** Reads what it returns: Boolean. */
+    val result: KSerializer<Boolean> = Boolean.serializer()
+}
+
 /** The database function delete_reading_list(). */
 object DeleteReadingListRpc {
     /** The name to call it by. */
@@ -3312,6 +3327,22 @@ object SaveMyTimeZoneRpc {
     @Serializable
     data class Args(
         @SerialName("device_time_zone") val deviceTimeZone: String,
+    )
+
+    /** Reads what it returns: Boolean. */
+    val result: KSerializer<Boolean> = Boolean.serializer()
+}
+
+/** The database function save_phone_address(). */
+object SavePhoneAddressRpc {
+    /** The name to call it by. */
+    const val NAME = "save_phone_address"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("phone_address") val phoneAddress: String,
+        @SerialName("phone_platform") val phonePlatform: String,
     )
 
     /** Reads what it returns: Boolean. */

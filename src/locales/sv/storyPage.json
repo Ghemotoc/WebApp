@@ -20,5 +20,13 @@
       "bible": "Se världen",
       "timeline": "Öppna tidslinjen"
     }
+  },
+  "source": "Källa",
+  "license": "Licens",
+  "translationLicense": "Översättningens licens",
+  "authorPage": "Visa författarsidan",
+  "editions": {
+    "heading": "Utgåvor",
+    "readingNow": "Den du läser nu"
   }
 }

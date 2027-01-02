@@ -9,6 +9,7 @@
  * Who shows it: CompetitionCertificatesForm. What it calls: MetaLine.
  */
 import { MetaLine } from '@/components/ui/MetaLine';
+import { firstLetterOf } from '@/lib/first-letter';
 
 import type { CertificateResult } from '../api/certificates';
 import type { ConfirmedEntrant } from '../lib/competitionCertificates';
@@ -76,7 +77,7 @@ export function CertificateEntryRows({ entrants }: { entrants: CompetitionCertif
             aria-hidden="true"
             className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-tint type-meta font-semibold text-ink-heading"
           >
-            {row.name.slice(0, 1).toUpperCase()}
+            {firstLetterOf(row.name).toUpperCase()}
           </span>
           <div className="flex min-w-0 flex-1 flex-col">
             <span className="type-label break-words text-ink-heading">{row.name}</span>

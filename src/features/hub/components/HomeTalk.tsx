@@ -1,23 +1,22 @@
 /**
  * HomeTalk: "Talk this week" in Home's side column (NEWLOOK-3, board A01 of the website new look:
- * a bordered card, "Together" at the top right, then four threads as a list, each its title in
+ * a Box (S1-E20-11), "Together" at the top right, then four threads as a list, each its title in
  * bold and "Writing help · 48 replies" under it, with a line between rows). It replaces the full-width
  * "Talk about stories" band of CALM-7c (HubTalk).
  *
  * The threads with posts new to the member, as Together's "New for you" lists them, at most four;
  * each opens the thread at the first new post. With nothing new it says so in one line.
  * Who shows it: MemberHomePage. What it calls: useNewForYou → forum_new_for_you() and
- * postAddress.
+ * postAddress, and BoxCard.
  */
 import { Link } from 'react-router';
 
+import { BoxCard } from '@/components/ui/BoxCard';
 import { Notice } from '@/components/ui/Notice';
 import { useNewForYou } from '@/features/forums/hooks/useForumReads';
 import { postAddress } from '@/features/forums/lib/forumAddresses';
 
 import { useHubTranslation } from '../registerHubTranslations';
-
-import { HomeSectionHead } from './HomeSectionHead';
 
 /** How many threads the card lists (board A01: four). */
 const threadLimit = 4;
@@ -33,17 +32,14 @@ export function HomeTalk() {
   if (threads === null && !loadFailed) return null;
   const shown = (threads ?? []).slice(0, threadLimit);
   return (
-    <section
-      aria-labelledby="home-talk"
-      className="flex flex-col gap-3 rounded-card border border-hairline bg-paper p-6"
+    <BoxCard
+      title={t('hub.talk.heading')}
+      titleAside={
+        <Link to="/forums" className="font-semibold text-link underline">
+          {t('hub.talk.together')}
+        </Link>
+      }
     >
-      <HomeSectionHead
-        headingId="home-talk"
-        heading={t('hub.talk.heading')}
-        linkTo="/forums"
-        linkWords={t('hub.talk.together')}
-        size="side"
-      />
       {loadFailed && <Notice tone="error">{t('hub.talk.loadFailed')}</Notice>}
       {!loadFailed && shown.length === 0 && (
         <p className="m-0 text-ink-muted">{t('hub.talk.empty')}</p>
@@ -65,6 +61,6 @@ export function HomeTalk() {
           ))}
         </ul>
       )}
-    </section>
+    </BoxCard>
   );
 }

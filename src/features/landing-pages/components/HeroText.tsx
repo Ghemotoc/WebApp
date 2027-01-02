@@ -99,7 +99,8 @@ function HeroNote({ hero, language }: Pick<HeroTextProps, 'hero' | 'language'>) 
 
 /**
  * The h1: the title, then its raspberry line, on its own line when it is a sentence of its own
- * (LANDING-FIX-1a, finding F7), else on the same line, as the older boards draw it.
+ * (LANDING-FIX-1a, finding F7), else on the same line, as the older boards draw it. The raspberry
+ * words are italic (S1-E20-29).
  *
  * @returns the heading
  */
@@ -110,12 +111,14 @@ export function HeroTitle({
 }: Pick<HeroTextProps, 'hero' | 'language' | 'titleSize'>) {
   const title = hero === undefined ? '' : wordsOf(hero, language, 'title');
   const accent = hero === undefined ? '' : wordsOf(hero, language, 'title_accent');
+  // The wider italic letters would break the word "emaranhada" on a phone of 320 px.
+  const size = accent === '' ? 'type-title' : 'headline-with-accent type-h2 min-[360px]:type-title';
   return (
-    <h1 className={`m-0 type-title break-words text-ink-heading ${titleSize}`}>
+    <h1 className={`m-0 break-words text-ink-heading ${size} ${titleSize}`}>
       {title}
       {/* The space keeps the two apart for screen readers either way. */}
       {accent !== '' && (
-        <span className={isAccentOwnSentence(title) ? 'block text-link' : 'text-link'}>
+        <span className={isAccentOwnSentence(title) ? 'block headline-accent' : 'headline-accent'}>
           {' '}
           {accent}
         </span>

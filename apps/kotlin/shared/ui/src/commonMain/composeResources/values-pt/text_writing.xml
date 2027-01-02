@@ -446,6 +446,7 @@
     <string name="writing__rating__13_plus">Para todos</string>
     <string name="writing__rating__16_plus">Jovens adultos</string>
     <string name="writing__rating__18_plus">Adultos</string>
+    <string name="writing__adultInApps__line">Nossos aplicativos não mostram aos leitores histórias Adultos.</string>
     <string name="writing__aiDisclosure__no_ai">Sem IA</string>
     <string name="writing__aiDisclosure__ai_brainstorming">IA para ideias ou para o esboço</string>
     <string name="writing__aiDisclosure__partly_ai_written">Escrita em parte por IA</string>

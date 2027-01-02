@@ -280,6 +280,7 @@ select results_eq(
        ('page_search_overrides', 0::bigint),
        ('paragraph_shares', 0::bigint),
        ('parental_consents', 0::bigint),
+       ('phone_addresses', 0::bigint),
        ('picture_checks', 0::bigint),
        -- Totals behind a key: visitors get them only through platform_totals() (S1-E1-17).
        ('platform_total_answers', 0::bigint),
@@ -292,6 +293,8 @@ select results_eq(
        -- The public forms' counts: nobody reads them (S1-E10-19).
        ('public_form_sends', 0::bigint),
        ('public_notices', 0::bigint),
+       ('push_daily_counts', 0::bigint),
+       ('push_outbox', 0::bigint),
        ('quote_cards', 0::bigint),
        -- A private reading goal is the reader's only (NEWLOOK reading goal).
        ('reading_goals', 0::bigint),

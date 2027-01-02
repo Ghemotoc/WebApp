@@ -1,7 +1,7 @@
 /**
  * Writes an SVG path so that Android 8 draws it right (S1-E16-39).
  *
- * Who calls it: app-icons.ts, for every shape it writes into Kotlin.
+ * Who calls it: app-icons.ts and app-forum-looks.ts, for every shape they write into Kotlin.
  * Why: after a closed outline (`z`), SVG counts a relative move (`m`) from that outline's first
  * point. Android 8 counts it from the last corner instead, so the second book of the Library icon
  * hung out at the bottom. 120 of our icons have such a move. A move to a fixed point (`M`) means

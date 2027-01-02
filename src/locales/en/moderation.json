@@ -784,6 +784,12 @@
     "tryAgainFor": "Try again, case {{reference}}",
     "deleted": "The file is deleted."
   },
+  "waitingLinkPictures": {
+    "waiting_one": "1 old link picture is not deleted yet after 30 minutes. It can still show a cover that was taken down. The site tries again every two minutes. If this line is still here in an hour, tell an owner.",
+    "waiting_few": "{{count}} old link pictures are not deleted yet after 30 minutes. They can still show covers that were taken down. The site tries again every two minutes. If this line is still here in an hour, tell an owner.",
+    "waiting_other": "{{count}} old link pictures are not deleted yet after 30 minutes. They can still show covers that were taken down. The site tries again every two minutes. If this line is still here in an hour, tell an owner.",
+    "failed": "We couldn't check whether old link pictures are still waiting to be deleted. Reload the page."
+  },
   "reversal": {
     "heading": "Reverse the decision",
     "intro": "Use this when the decision about the picture was wrong. The picture, the account, the record and an open appeal change together. The member gets one answer.",

@@ -16,6 +16,7 @@ class PersonCircleTest {
         assertEquals("LS", initialsOf("lia salt mine"))
         assertEquals("I", initialsOf(" inkwolf "))
         assertEquals("ȘȚ", initialsOf("ștefan țurcanu"))
+        assertEquals("क्षश", initialsOf("क्षमा शर्मा"))
         assertEquals("", initialsOf(""))
     }
 

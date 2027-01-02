@@ -15,6 +15,7 @@ import { Link } from 'react-router';
 
 import { useMyNames } from '@/features/account/hooks/useMyNames';
 import { displayName } from '@/features/account/lib/nameRules';
+import { firstLetterOf } from '@/lib/first-letter';
 
 import { useSession } from '../hooks/useSession';
 
@@ -31,7 +32,7 @@ function useAccountNames() {
   const name = names === null ? null : displayName(names.handle, names.penName);
   const handle =
     names === null || names.handle === null || names.handle === '' ? null : names.handle;
-  const initial = name === null ? '?' : ([...name][0] ?? '?');
+  const initial = name === null ? '?' : firstLetterOf(name) || '?';
   return { name, handle, initial };
 }
 

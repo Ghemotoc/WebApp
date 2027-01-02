@@ -123,11 +123,11 @@ async function boxOf(page: Page, name: string, role: 'region' | 'heading') {
 
 /**
  * Checks the story page's two columns (S1-E20-13, board R8-StoryPage): from 1024 px the Story
- * Atlas stands on the left, and the writer's box with the labels under it on the right; on a phone
+ * Atlas stands on the left, and the writer's box with the facts under it on the right; on a phone
  * the three stack in that order.
  */
 async function expectColumnOrder(page: Page, isWide: boolean) {
-  const labels = await boxOf(page, 'Labels from the writer', 'heading');
+  const labels = await boxOf(page, 'About this story', 'region');
   const world = await boxOf(page, 'From the Story Atlas', 'region');
   const writer = await boxOf(page, 'The writer', 'region');
   if (isWide) {

@@ -15,6 +15,7 @@
 import { SearchTitle } from '@/components/ui/SearchTitle';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { withBrand } from '@/features/website/lib/brandText';
+import { firstLetterOf } from '@/lib/first-letter';
 import { formatCalendarDate } from '@/lib/local-time';
 import { languageAttributes } from '@/lib/text-direction';
 
@@ -67,7 +68,7 @@ function AuthorBand({ author, guides }: { author: GuideAuthorEntry; guides: Guid
           aria-hidden="true"
           className="grid size-36 shrink-0 place-items-center rounded-full border-4 border-on-card bg-paper type-display-1 text-on-card"
         >
-          {name.charAt(0).toUpperCase()}
+          {firstLetterOf(name).toUpperCase()}
         </span>
         <header
           {...languageAttributes(author.languageCode)}
