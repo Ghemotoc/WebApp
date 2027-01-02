@@ -90597,7 +90597,20 @@ begin
     select chosen.entry_key as judged_key,
       chosen.language_code <> 'en'
         and english.entry_key is not null
-        and not public.cms_is_fully_translated(chosen.content, english.content) as shows_english
+        and not public.cms_is_fully_translated(chosen.content, coalesce(
+          -- S1-E11-122: a guide is compared with the English text of the day its translation was
+          -- published, so a newer and longer English guide doesn't push the translation away.
+          case when wanted_kind = 'guide' then (
+            select earlier.content
+            from public.cms_versions as earlier
+            where earlier.content_kind = 'guide' and earlier.entry_key = chosen.entry_key
+              and earlier.language_code = 'en' and earlier.market_code is not distinct from english.market_code
+              and earlier.status = 'published' and not earlier.is_removal
+              and earlier.show_from <= chosen.show_from and earlier.published_at <= chosen.published_at
+            order by earlier.show_from desc, earlier.published_at desc
+            limit 1
+          ) end,
+          english.content)) as shows_english
     from chosen
     left join english on english.entry_key = chosen.entry_key
   )
@@ -90634,7 +90647,7 @@ $$;
 ALTER FUNCTION "public"."website_content"("wanted_kind" "text", "visitor_country" "text", "wanted_language" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."website_content"("wanted_kind" "text", "visitor_country" "text", "wanted_language" "text") IS 'The live website content of one kind for a visitor''s country and language: the wanted language before English, the country''s wording before the shared page; a translation with anything missing gives way to the whole English page (S1-E11-06; LOCALISE-1; LOCALISE-2). Help pages carry their group and come in the order of the groups (S1-E20-04).';
+COMMENT ON FUNCTION "public"."website_content"("wanted_kind" "text", "visitor_country" "text", "wanted_language" "text") IS 'The live website content of one kind for a visitor''s country and language: the wanted language before English, the country''s wording before the shared page; a translation with anything missing gives way to the whole English page (S1-E11-06; LOCALISE-1; LOCALISE-2). Help pages carry their group and come in the order of the groups (S1-E20-04). A guide keeps its translation when a newer English one goes live (S1-E11-122).';
 
 
 
